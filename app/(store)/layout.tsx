@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     }
 };
 
-const SHOW_HALLOWEEN = true; // Cambiar a false para desactivar la decoración de Halloween
+const SHOW_HALLOWEEN = false; // Cambiar a false para desactivar la decoración de Halloween
 
 
 export default function StoreLayout({ children }: { children: React.ReactNode }) {
