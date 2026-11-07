@@ -24,8 +24,18 @@ export const metadata: Metadata = {
     authors: [{ name: "S&C Mobile", url: "https://sycmobile.pe" }],
     creator: "S&C Mobile",
     robots: {
-        index: true,
-        follow: true,
+        index: false,
+        follow: false,
+        noarchive: true,
+        nosnippet: true,
+        noimageindex: true,
+        googleBot: {
+            index: false,
+            follow: false,
+            noarchive: true,
+            nosnippet: true,
+            noimageindex: true,
+        },
     },
     openGraph: {
         title: "S&C Mobile - Tecnología Original",
