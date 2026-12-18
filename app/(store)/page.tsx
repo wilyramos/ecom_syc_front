@@ -31,7 +31,7 @@ export default function HomePage() {
                 <CarruselPrincipal />
             </section>
 
-                        <CategoriasDestacadasWrapper />
+            <CategoriasDestacadasWrapper />
             <VideosSection />
             <ProductosNuevos />
             <ColleccionesSection />

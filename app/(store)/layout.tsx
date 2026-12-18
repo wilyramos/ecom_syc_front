@@ -1,4 +1,3 @@
-
 import Footer from "@/components/home/Footer";
 import NavBar from "@/components/navigation/NavBar";
 import { metadata as globalMetadata } from "@/app/layout";
@@ -22,7 +21,6 @@ export const metadata: Metadata = {
   },
 };
 
-const SHOW_HALLOWEEN = false;
 const SHOW_CHRISTMAS = true;
 
 export default function StoreLayout({
@@ -33,7 +31,7 @@ export default function StoreLayout({
   return (
     <div
       className={`flex flex-col min-h-screen ${
-        SHOW_HALLOWEEN ? "halloween-theme" : ""
+        SHOW_CHRISTMAS ? "christmas-theme" : ""
       }`}
     >
       <TikTokPixel />
@@ -49,7 +47,6 @@ export default function StoreLayout({
       <Footer />
 
       <WhatsappButton />
-
 
       {SHOW_CHRISTMAS && <ChristmasExperience />}
     </div>
