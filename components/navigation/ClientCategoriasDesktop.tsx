@@ -3,9 +3,11 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import type { CategoryListResponse, CategoryResponse } from "@/src/schemas/category.schema";
+import type { CategoryResponse } from "@/src/schemas/category.schema";
 import type { Collection } from "@/src/schemas/collection.schema";
 import { routes } from "@/lib/routes";
+import { cn } from "@/lib/utils";
+import { buildCategoryTree } from "@/src/lib/category-tree";
 
 import {
     NavigationMenu,
@@ -14,7 +16,11 @@ import {
     NavigationMenuLink,
     NavigationMenuList,
     NavigationMenuTrigger,
+    navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+
+const itemText =
+    "text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]";
 
 export default function ClientCategoriasDesktop({
     categories,
@@ -23,82 +29,77 @@ export default function ClientCategoriasDesktop({
     categories: CategoryResponse[];
     collections?: Collection[];
 }) {
-    const grouped = React.useMemo(() => {
-        return categories.reduce((acc, category) => {
-            const parentId =
-                category.parent && typeof category.parent !== "string"
-                    ? category.parent._id
-                    : null;
-            const key = parentId ?? "root";
-            if (!acc[key]) acc[key] = [];
-            acc[key].push(category);
-            return acc;
-        }, {} as Record<string, CategoryListResponse>);
-    }, [categories]);
-
-    const rootCategories = grouped["root"] || [];
+    const tree = React.useMemo(() => buildCategoryTree(categories), [categories]);
 
     return (
         <NavigationMenu className="z-50 w-full max-w-none justify-start">
-            <NavigationMenuList className="flex items-center gap-1">
+            <NavigationMenuList className="gap-1">
+                {/* CATEGORÍAS */}
+                {tree.map(({ category, children }) => {
+                    const categoryHref = routes.catalog({ category: category.slug });
 
-                {/* 1. SECCIÓN DE CATEGORÍAS */}
-                {rootCategories.map((cat) => {
-                    const sub = grouped[cat._id] || [];
+                    // Sin subcategorías → link directo
+                    if (children.length === 0) {
+                        return (
+                            <NavigationMenuItem key={category._id}>
+                                <NavigationMenuLink
+                                    asChild
+                                    className={cn(navigationMenuTriggerStyle(), itemText)}
+                                >
+                                    <Link href={categoryHref}>{category.nombre}</Link>
+                                </NavigationMenuLink>
+                            </NavigationMenuItem>
+                        );
+                    }
+
+                    // Con subcategorías → dropdown
+                    const twoColumns = children.length > 5;
+
                     return (
-                        <NavigationMenuItem key={cat._id}>
-                            <NavigationMenuTrigger className="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">
-                                {cat.nombre}
+                        <NavigationMenuItem key={category._id}>
+                            <NavigationMenuTrigger className={itemText}>
+                                {category.nombre}
                             </NavigationMenuTrigger>
 
-                            {sub.length > 0 && (
-                                <NavigationMenuContent>
-                                    <div className="grid grid-cols-[240px_1fr]  bg-card overflow-hidden">
-
+                            <NavigationMenuContent>
+                                <div className={cn("p-3", twoColumns ? "w-[460px]" : "w-[260px]")}>
                                     
+                                    <div
+                                        className="my-2 h-px bg-[var(--color-border-subtle)]"
+                                        aria-hidden
+                                    />
 
-                                        {/* Panel derecho: Subcategorías */}
-                                        <div className="p-6 bg-card">
-                                            <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
-                                                {sub.map((subcat) => (
-                                                    <ListItem
-                                                        key={subcat._id}
-                                                        href={routes.catalog({ category: subcat.slug })}
-                                                        title={subcat.nombre}
-                                                        image={subcat.image}
-                                                    />
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </NavigationMenuContent>
-                            )}
+                                    <ul className={cn("grid gap-1", twoColumns && "grid-cols-2")}>
+                                        {children.map((sub) => (
+                                            <SubcategoryItem
+                                                key={sub._id}
+                                                href={routes.catalog({ category: sub.slug })}
+                                                title={sub.nombre}
+                                                image={sub.image}
+                                            />
+                                        ))}
+                                    </ul>
+                                </div>
+                            </NavigationMenuContent>
                         </NavigationMenuItem>
                     );
                 })}
 
-                {/* 2. SECCIÓN DE COLECCIONES */}
+                {/* COLECCIONES */}
                 {collections.map((col) => {
-                    const hasCustomColor = typeof col.color === "string" && col.color.trim().length > 0;
-                    const customColor = col.color ?? undefined;
+                    const color = col.color?.trim() ? col.color : undefined;
 
                     return (
                         <NavigationMenuItem key={col._id}>
                             <NavigationMenuLink asChild>
                                 <Link
                                     href={`/colecciones/${col.slug}`}
-                                    className="group flex items-center flex-row gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-[var(--color-bg-primary)]-secondary/60"
-                                    style={hasCustomColor ? {
-                                        color: customColor,
-                                        "--collection-hover-color": customColor,
-                                    } as React.CSSProperties : {
-                                        color: "currentColor"
-                                    }}
+                                    className="group flex-row items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--color-bg-secondary)]"
+                                    style={{ color: color ?? "currentColor" }}
                                 >
-                                    {/* Icono / Imagen forzado al lado izquierdo en la misma línea */}
-                                    <div
-                                        className="w-5 h-5 rounded-md flex-shrink-0 overflow-hidden border border-[var(--color-border-subtle)]/60 flex items-center justify-center bg-[var(--color-bg-primary)] transition-transform group-hover:scale-105"
-                                        style={hasCustomColor ? { borderColor: customColor } : undefined}
+                                    <span
+                                        className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)] transition-transform group-hover:scale-105"
+                                        style={color ? { borderColor: color } : undefined}
                                     >
                                         {col.image ? (
                                             <Image
@@ -106,41 +107,30 @@ export default function ClientCategoriasDesktop({
                                                 alt={col.name}
                                                 width={20}
                                                 height={20}
-                                                className="object-cover w-full h-full"
+                                                className="h-full w-full object-cover"
                                                 unoptimized
-                                                quality={5}
                                             />
                                         ) : col.icon ? (
-                                            <span
-                                                className="text-xs leading-none flex items-center justify-center"
-                                                style={hasCustomColor ? { color: customColor } : undefined}
-                                            >
-                                                {col.icon}
-                                            </span>
+                                            <span className="text-xs leading-none">{col.icon}</span>
                                         ) : (
-                                            <div
-                                                className="w-1.5 h-1.5 rounded-full"
-                                                style={hasCustomColor ? { backgroundColor: customColor } : { backgroundColor: "var(--muted-foreground)" }}
+                                            <span
+                                                className="h-1.5 w-1.5 rounded-full"
+                                                style={{ backgroundColor: color ?? "var(--muted-foreground)" }}
                                             />
                                         )}
-                                    </div>
-
-                                    {/* Nombre de la colección alineado horizontalmente */}
-                                    <span className="transition-colors duration-200 whitespace-nowrap">
-                                        {col.name}
                                     </span>
+                                    <span className="whitespace-nowrap">{col.name}</span>
                                 </Link>
                             </NavigationMenuLink>
                         </NavigationMenuItem>
                     );
                 })}
-
             </NavigationMenuList>
         </NavigationMenu>
     );
 }
 
-function ListItem({
+function SubcategoryItem({
     title,
     href,
     image,
@@ -151,31 +141,28 @@ function ListItem({
 }) {
     return (
         <li>
-            <NavigationMenuLink asChild>
-                <Link
-                    href={href}
-                    className="group flex items-center gap-1 transition-colors hover:bg-[var(--color-bg-primary)]-secondary"
-                >
-                    <div className="relative w-7 h-7 flex-shrink-0 bg-[var(--color-bg-primary)] overflow-hidden border border-[var(--color-border-subtle)] rounded transition-colors">
+            <NavigationMenuLink
+                asChild
+                className="group flex-row items-center justify-start gap-3 rounded-md p-2 text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-accent)] focus:bg-[var(--color-bg-secondary)] focus:text-[var(--color-accent)]"
+            >
+                <Link href={href}>
+                    <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)]">
                         {image ? (
                             <Image
                                 src={image}
-                                alt={title}
+                                alt=""
                                 fill
-                                className="object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
-                                sizes="28px"
-                                quality={10}
+                                sizes="36px"
+                                className="object-contain p-1"
                                 unoptimized
                             />
                         ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[var(--color-text-tertiary)] opacity-30 text-[7px] font-bold">
+                            <span className="flex h-full w-full items-center justify-center text-[8px] font-bold text-[var(--color-text-tertiary)] opacity-40">
                                 GP
-                            </div>
+                            </span>
                         )}
-                    </div>
-                    <span className="text-[13px] font-medium text-[var(--color-text-primary)] truncate group-hover:text-primary transition-colors">
-                        {title}
                     </span>
+                    <span className="truncate text-[13px] font-medium">{title}</span>
                 </Link>
             </NavigationMenuLink>
         </li>

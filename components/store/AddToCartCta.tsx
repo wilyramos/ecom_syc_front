@@ -40,6 +40,7 @@ export default function AddToCartCta({ state, onClick, disabled, compact }: AddT
             variant={state === "out" ? "outline" : "primary"}
             compact={compact}
             icon={icon}
+            className="bg-red-600 text-white hover:bg-red-700 disabled:bg-muted disabled:text-muted-foreground"
         >
             {LABEL[state]}
         </CtaButton>
