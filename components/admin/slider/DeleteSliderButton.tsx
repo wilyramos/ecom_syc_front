@@ -1,6 +1,6 @@
-// File: frontend/components/admin/slider/DeleteSliderButton.tsx
 "use client";
 
+// File: frontend/components/admin/slider/DeleteSliderButton.tsx
 import { deleteSliderBannerAction } from "@/actions/slider-actions";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";

@@ -1,5 +1,6 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
 import * as React from "react";
 import { format } from "date-fns";
 import { Eye, Receipt, Printer, RotateCcw, AlertTriangle, FileText } from "lucide-react";
@@ -223,7 +224,7 @@ export function SaleDetailsModal({ sale: initialSale }: Props) {
                     </DialogHeader>
 
                     <div className="py-4 space-y-3">
-                        <label className="text-sm font-medium">Motivo de la anulación:</label>
+                        <Label className="text-sm font-medium">Motivo de la anulación:</Label>
                         <Input
                             value={refundReason}
                             onChange={(e) => setRefundReason(e.target.value)}

@@ -1,28 +1,16 @@
-import ToastNotification from '@/components/ui/ToastNotification'
-import React from 'react'
-import { getCurrentUser } from '@/src/auth/currentUser'
+import type { ReactNode } from 'react'
 import { redirect } from 'next/navigation'
+import { getCurrentUser } from '@/src/auth/currentUser'
 
-
-export default async function layoutAuth({ children }: { children: React.ReactNode }) {
-
-    // Verifica si el usuario está autenticado
-    const user = await getCurrentUser();
-    // console.log("Usuario actual:", user);
-
-    if (user) {
-        // Si el usuario está autenticado, redirige a la página de inicio
-        redirect('/profile')
-    }
+export default async function AuthLayout({ children }: { children: ReactNode }) {
+    const user = await getCurrentUser()
+    if (user) redirect('/profile')
 
     return (
-        <>
-            <div className='flex flex-col items-center justify-center'>
-                <div className='w-full max-w-md py-20 flex-1 '>
-                    {children}
-                </div>
+        <main className="min-h-screen flex items-center justify-center px-4 py-12">
+            <div className="w-full max-w-sm">
+                {children}
             </div>
-            <ToastNotification />
-        </>
+        </main>
     )
 }

@@ -12,7 +12,7 @@ import { useCartStore } from "@/src/store/cartStore";
 import ItemCarrito from "../cart/ItemCarrito";
 import { toast } from "sonner";
 import { Button } from '@/components/ui/button';
-import { IoMdCart } from "react-icons/io";
+import CtaButton from "@/components/store/CtaButton";
 
 
 export default function ButtonShowCart() {
@@ -48,8 +48,8 @@ export default function ButtonShowCart() {
     return (
         <Sheet open={isCartOpen} onOpenChange={setCartOpen}>
             <SheetTrigger asChild>
-                <button className="relative p-2 rounded-full transition-all duration-300 hover:bg-[var(--color-bg-secondary)] group cursor-pointer active:scale-95">
-                    <IoMdCart
+                <Button variant="ghost" className="relative p-2 rounded-full transition-all duration-300 hover:bg-[var(--color-bg-secondary)] group cursor-pointer active:scale-95">
+                    <ShoppingCart
                         size={20}
                         className="text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors"
                     />
@@ -58,7 +58,7 @@ export default function ButtonShowCart() {
                             {carrito.length}
                         </span>
                     )}
-                </button>
+                </Button>
             </SheetTrigger>
 
             <SheetContent
@@ -115,19 +115,16 @@ export default function ButtonShowCart() {
                         </div>
 
                         <div className="grid gap-2">
-                            <Button
-                                onClick={handleCheckout}
-                                className="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-semibold transition-colors duration-200 shadow-sm flex items-center justify-center gap-2 h-10"
-                            >
-                                Pedir por WhatsApp <MessageCircle size={18} />
-                            </Button>
+                            <CtaButton onClick={handleCheckout} icon={<MessageCircle size={18} />}>
+                                Pedir por WhatsApp
+                            </CtaButton>
 
-                            <button
+                            <Button variant="ghost"
                                 onClick={() => setCartOpen(false)}
                                 className="w-full py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors duration-200"
                             >
                                 Continuar Explorando
-                            </button>
+                            </Button>
                         </div>
                     </div>
                 )}

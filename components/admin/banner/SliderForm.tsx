@@ -1,7 +1,8 @@
-// File: frontend/src/components/admin/banner/SliderForm.tsx
 "use client";
 
-import Alert from "@/components/ui/Alert";
+// File: frontend/src/components/admin/banner/SliderForm.tsx
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { AlertCircle } from "lucide-react";
 import { type SliderBanner } from "@/src/schemas/slider.schema";
 import GeneralSection from "./form-sections/GeneralSection";
 import PromoSection from "./form-sections/PromoSection";
@@ -25,7 +26,10 @@ export default function SliderForm({
     return (
         <div className="space-y-6">
             {generalError && (
-                <Alert variant="error" mode="banner">{generalError}</Alert>
+                <Alert variant="destructive">
+                    <AlertCircle />
+                    <AlertDescription>{generalError}</AlertDescription>
+                </Alert>
             )}
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">

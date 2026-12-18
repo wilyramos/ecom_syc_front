@@ -1,14 +1,11 @@
 import { getSale } from "@/src/services/sales"
-import {
-    FaFilePdf,
-    FaWhatsapp,
-    FaEnvelope,
-    FaTimesCircle, FaArrowLeft
-} from "react-icons/fa"
+import { FaWhatsapp } from "react-icons/fa";
 import Image from "next/image"
 import { format } from "date-fns"
 import { es } from "date-fns/locale"
 import Link from "next/link"
+import { Mail } from "lucide-react";
+import { ArrowLeft, CircleX, FileText } from "lucide-react";
 
 type Params = Promise<{ id: string }>
 
@@ -33,7 +30,7 @@ export default async function PageVenta({ params }: { params: Params }) {
                     href="/pos/ventas"
                     className="flex items-center gap-2 text-sm text-gray-600 hover:text-black"
                 >
-                    <FaArrowLeft /> Volver
+                    <ArrowLeft /> Volver
                 </Link>
             </div>
             <div className="flex justify-between items-start border-b pb-4">
@@ -66,14 +63,14 @@ export default async function PageVenta({ params }: { params: Params }) {
                                 className="p-2 rounded-lg border hover:bg-gray-100"
                                 title="Imprimir/Ver PDF"
                             >
-                                <FaFilePdf className="text-red-500" />
+                                <FileText className="text-red-500" />
                             </Link>
 
                             {/* Cancelar */}
                             <div
 
                             >
-                                <FaTimesCircle className="text-gray-600" />
+                                <CircleX className="text-gray-600" />
                                 {/* Cancelar la venta */}
                             </div>
 
@@ -95,7 +92,7 @@ export default async function PageVenta({ params }: { params: Params }) {
                                 className="p-2 rounded-lg border hover:bg-gray-100"
                                 title="Enviar por correo"
                             >
-                                <FaEnvelope className="text-blue-500" />
+                                <Mail className="text-blue-500" />
                             </a>
                         </div>
                     </div>

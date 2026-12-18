@@ -1,6 +1,6 @@
-// File: frontend/components/admin/collections/CollectionActionsMenu.tsx
 "use client";
 
+// File: frontend/components/admin/collections/CollectionActionsMenu.tsx
 import Link from "next/link";
 import { MoreVertical, Layers, Edit } from "lucide-react";
 import { Button } from "@/components/ui/button";

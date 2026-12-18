@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
 import { deleteCategoryAction, type ActionStateType } from "@/actions/category/category-action";
 import { Button } from "@/components/ui/button";

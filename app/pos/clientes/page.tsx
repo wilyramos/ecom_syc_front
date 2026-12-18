@@ -1,6 +1,6 @@
 import AddClientButton from "@/components/admin/clients/AddClientButton";
 import ClientsTable from "@/components/admin/clients/ClientsTable";
-import Pagination from "@/components/ui/Pagination";
+import Pagination from "@/components/ui/data-pagination";
 import { getUsers } from "@/src/services/users";
 
 

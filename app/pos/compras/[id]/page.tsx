@@ -1,8 +1,10 @@
 import { getPurchase } from "@/src/services/purchases";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import Link from "next/link";
-import { MdOutlineArrowBackIos } from "react-icons/md";
 import { formatDate } from "@/lib/utils";
+import { ChevronLeft } from "lucide-react";
 
 type Params = Promise<{ id: string }>;
 
@@ -28,7 +30,7 @@ export default async function PurchasePage({ params }: { params: Params }) {
                         href="/pos/compras"
                         className="flex items-center text-gray-600 hover:text-black"
                     >
-                        <MdOutlineArrowBackIos className="mr-1" />
+                        <ChevronLeft className="mr-1" />
                         <span className="text-sm font-medium">Volver</span>
                     </Link>
                 </nav>
@@ -63,61 +65,47 @@ export default async function PurchasePage({ params }: { params: Params }) {
 
                 {/* Tabla de productos */}
                 <div className="overflow-x-auto mt-6">
-                    <table className="w-full border-collapse text-sm">
-                        <thead className="bg-sky-100">
-                            <tr>
-                                <th className="px-2 py-1 text-left">#</th>
-                                <th className="px-2 py-1 text-left">Producto</th>
-                                <th className="px-2 py-1 text-center">Cantidad</th>
-                                <th className="px-2 py-1 text-center">Costo U.</th>
-                                <th className="px-2 py-1 text-center">Total</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead className="w-12">#</TableHead>
+                                <TableHead>Producto</TableHead>
+                                <TableHead className="text-center">Cantidad</TableHead>
+                                <TableHead className="text-center">Costo U.</TableHead>
+                                <TableHead className="text-right">Total</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
                             {purchase.items.map((item, i) => (
-                                <tr
-                                    key={item.productId?._id}
-                                    className="border-b border-slate-200 hover:bg-gray-50"
-                                >
-                                    <td className="px-2 py-2">{i + 1}</td>
-                                    <td className="px-2 py-2 flex items-center gap-2">
-                                        {item?.productId?.imagenes?.length ? (
-                                            <Image
-                                                src={item.productId!.imagenes![0]}
-                                                alt={item.productId?.nombre || "Sin nombre"}
-                                                width={35}
-                                                height={35}
-                                                className="rounded"
-                                            />
-                                        ) : (
-                                            <div className="w-8 h-8 bg-gray-200 rounded flex items-center justify-center text-gray-400 text-xs">
-                                                N/A
+                                <TableRow key={item.productId?._id ?? i}>
+                                    <TableCell>{i + 1}</TableCell>
+                                    <TableCell>
+                                        <div className="flex items-center gap-3">
+                                            {item?.productId?.imagenes?.length ? (
+                                                <Image
+                                                    src={item.productId!.imagenes![0]}
+                                                    alt={item.productId?.nombre || "Sin nombre"}
+                                                    width={35}
+                                                    height={35}
+                                                    className="rounded-md border"
+                                                />
+                                            ) : (
+                                                <Badge variant="outline" className="size-9 justify-center p-0 text-[9px]">N/A</Badge>
+                                            )}
+                                            <div className="min-w-0">
+                                                <p className="font-medium">{item.productId?.nombre}</p>
+                                                <p className="text-xs text-muted-foreground">SKU: {item.productId?.sku}</p>
+                                                <p className="text-xs text-muted-foreground">Cod: {item.productId?.barcode}</p>
                                             </div>
-                                        )}
-
-                                        <div>
-                                            <p className="font-medium">{item.productId?.nombre}</p>
-                                            <p className="text-xs text-gray-500">
-                                                SKU: {item.productId?.sku}
-                                            </p>
-                                            <p className="text-xs text-gray-400">
-                                                Cod: {item.productId?.barcode}
-                                            </p>
                                         </div>
-                                    </td>
-                                    <td className="px-2 py-2 text-center">
-                                        {item.quantity}
-                                    </td>
-                                    <td className="px-2 py-2 text-center">
-                                        S/ {item.priceUnit.toFixed(2)}
-                                    </td>
-                                    <td className="px-2 py-2 text-center font-semibold">
-                                        S/ {item.totalPrice?.toFixed(2)}
-                                    </td>
-                                </tr>
+                                    </TableCell>
+                                    <TableCell className="text-center">{item.quantity}</TableCell>
+                                    <TableCell className="text-center tabular-nums">S/ {item.priceUnit.toFixed(2)}</TableCell>
+                                    <TableCell className="text-right font-semibold tabular-nums">S/ {item.totalPrice?.toFixed(2)}</TableCell>
+                                </TableRow>
                             ))}
-                        </tbody>
-                    </table>
+                        </TableBody>
+                    </Table>
                 </div>
 
                 {/* Totales */}

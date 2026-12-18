@@ -98,7 +98,7 @@ export default function ComplementaryProductsSection({ initialItems = [] }: Prop
 
     return (
         <div className="space-y-4 p-6 border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] rounded-lg h-full">
-            <div className="flex items-center justify-between gap-2 border-b border-[var(--color-border-default)] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-default)] pb-4">
                 <div className="flex items-center gap-2">
                     <Package className="w-4 h-4 text-[var(--color-text-secondary)]" />
                     <LabelWithTooltip 

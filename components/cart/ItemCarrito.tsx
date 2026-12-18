@@ -1,8 +1,9 @@
+import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import type { CartItem } from "@/src/schemas";
 import { useCartStore } from "@/src/store/cartStore";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { MdOutlineImageNotSupported } from "react-icons/md";
+import { ImageOff } from "lucide-react";
 
 export default function ItemCarrito({ item }: { item: CartItem }) {
     const updateQuantity = useCartStore((state) => state.updateQuantity);
@@ -40,7 +41,7 @@ export default function ItemCarrito({ item }: { item: CartItem }) {
                         />
                     ) : (
                         <div className="flex items-center justify-center w-full h-full text-[var(--color-text-tertiary)]">
-                            <MdOutlineImageNotSupported size={16} />
+                            <ImageOff size={16} />
                         </div>
                     )}
                 </div>
@@ -58,23 +59,23 @@ export default function ItemCarrito({ item }: { item: CartItem }) {
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                             <div className="flex items-center gap-2">
-                                <button
+                                <Button variant="outline" size="icon-sm"
                                     onClick={() => updateQuantity(productId, item.cantidad - 1, variantId)}
                                     disabled={item.cantidad <= 1}
                                     className="w-5 h-5 flex items-center justify-center border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[var(--color-border-strong)] transition-colors"
                                 >
                                     <Minus size={8} strokeWidth={2.5} />
-                                </button>
+                                </Button>
                                 <span className="text-[12px] font-medium text-[var(--color-text-primary)] tabular-nums min-w-[12px] text-center">
                                     {item.cantidad}
                                 </span>
-                                <button
+                                <Button variant="outline" size="icon-sm"
                                     onClick={() => updateQuantity(productId, item.cantidad + 1, variantId)}
                                     disabled={item.cantidad >= stockMax}
                                     className="w-5 h-5 flex items-center justify-center border border-[var(--color-border-default)] bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] disabled:opacity-30 disabled:cursor-not-allowed hover:border-[var(--color-border-strong)] transition-colors"
                                 >
                                     <Plus size={8} strokeWidth={2.5} />
-                                </button>
+                                </Button>
                             </div>
                             
                             {/* Precio al costado de las cantidades */}
@@ -83,13 +84,13 @@ export default function ItemCarrito({ item }: { item: CartItem }) {
                             </span>
                         </div>
 
-                        <button
+                        <Button variant="ghost"
                             onClick={() => removeFromCart(productId, variantId)}
                             aria-label={`Eliminar ${item.nombre}`}
                             className="p-1 text-[var(--color-text-tertiary)] hover:text-red-500 transition-colors"
                         >
                             <Trash2 size={14} strokeWidth={1.5} />
-                        </button>
+                        </Button>
                     </div>
                 </div>
             </div>

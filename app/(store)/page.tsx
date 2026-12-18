@@ -22,31 +22,20 @@ export const metadata: Metadata = {
     },
 };
 
+// Cada bloque (StoreSection) gestiona su propio contenedor y espaciado,
+// así la página se mantiene homogénea y no depende de márgenes externos.
 export default function HomePage() {
     return (
-        <div className="flex flex-col bg-[var(--color-bg-primary)] min-h-screen">
-            {/* Carrusel Principal Hero */}
+        <div className="flex flex-col bg-[var(--color-bg-primary)]">
             <section className="w-full">
                 <CarruselPrincipal />
             </section>
 
-            {/* Secciones de Contenido con Espaciado Consistente */}
-            <div className="space-y-6 md:space-y-10 py-6 md:py-10">
-                <CategoriasDestacadasWrapper />
-
-                <VideosSection />
-                <ProductosNuevos />
-
-                <section className="bg-[var(--color-bg-secondary)] py-6 md:py-8">
-                    <ColleccionesSection />
-                </section>
-
-                <section className="py-4">
-                    <ProductosDestacados />
-                </section>
-
-                {/* <BrandsList /> */}
-            </div>
+                        <CategoriasDestacadasWrapper />
+            <VideosSection />
+            <ProductosNuevos />
+            <ColleccionesSection />
+            <ProductosDestacados />
         </div>
     );
 }

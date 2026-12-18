@@ -1,11 +1,12 @@
-//File: frontend/components/admin/products/ProductsFilters.tsx
-
 "use client";
+
+//File: frontend/components/admin/products/ProductsFilters.tsx
 
 import { useRouter } from "next/navigation";
 import { useColumnFilter } from "@/hooks/useColumnFilter";
 
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import {
     Select,
     SelectTrigger,
@@ -196,13 +197,9 @@ export default function ProductsFilters({
                 </Select>
 
                 {/* Botón: Limpiar todos los filtros */}
-                <button
-                    onClick={handleClearFilters}
-                    className="ml-auto text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer px-3 py-1.5 rounded hover:bg-muted/40"
-                    aria-label="Limpiar todos los filtros"
-                >
+                <Button variant="ghost" size="sm" className="ml-auto" onClick={handleClearFilters} aria-label="Limpiar todos los filtros">
                     Limpiar filtros
-                </button>
+                </Button>
             </div>
         </div>
     );

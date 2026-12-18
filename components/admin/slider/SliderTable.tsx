@@ -1,6 +1,6 @@
-// File: src/components/admin/slider/SliderTable.tsx
 "use client";
 
+// File: src/components/admin/slider/SliderTable.tsx
 import {
     useState, useCallback, useTransition,
     useRef, useEffect,
@@ -9,7 +9,9 @@ import { reorderSliderBannersAction, type ReorderItem } from "@/actions/slider-a
 import type { SliderBanner }  from "@/src/schemas/slider.schema";
 import BannerRow              from "./BannerRow";
 import EmptyStateSlider       from "./EmptyStateSlider";
-import Alert                  from "@/components/ui/Alert";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { AlertCircle, Info, X } from "lucide-react";
 import {
     Table, TableHeader, TableHead, TableBody,
 } from "@/components/ui/table";
@@ -81,14 +83,21 @@ export default function SliderTable({ banners }: SliderTableProps) {
     return (
         <div className="space-y-3">
             {errorMsg && (
-                <Alert variant="error" mode="banner" onDismiss={() => setErrorMsg(null)}>
-                    {errorMsg}
+                <Alert variant="destructive">
+                    <AlertCircle />
+                    <AlertDescription className="flex items-center justify-between gap-3">
+                        <span>{errorMsg}</span>
+                        <Button variant="ghost" size="icon-sm" aria-label="Cerrar" onClick={() => setErrorMsg(null)}>
+                            <X />
+                        </Button>
+                    </AlertDescription>
                 </Alert>
             )}
 
             {isPending && (
-                <Alert variant="info" mode="banner">
-                    Guardando nuevo orden…
+                <Alert>
+                    <Info />
+                    <AlertDescription>Guardando nuevo orden…</AlertDescription>
                 </Alert>
             )}
 

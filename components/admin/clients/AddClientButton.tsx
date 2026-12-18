@@ -1,5 +1,6 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
 import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createUserAction } from "@/actions/user/create-user-action";
@@ -11,9 +12,9 @@ import {
     SheetTrigger
 } from "@/components/ui/sheet";
 import { toast } from "sonner";
-import ErrorMessage from "@/components/ui/ErrorMessage";
-import { LuUserRoundPlus } from "react-icons/lu";
+import { FieldError } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
+import { UserRoundPlus } from "lucide-react";
 
 
 export default function AddClientButton() {
@@ -35,7 +36,7 @@ export default function AddClientButton() {
         <Sheet>
             <SheetTrigger asChild>
                 <Button className="flex items-center gap-2">
-                    <LuUserRoundPlus className="h-4 w-4" />
+                    <UserRoundPlus className="h-4 w-4" />
                     <span>Nuevo</span>
                 </Button>
             </SheetTrigger>
@@ -48,9 +49,9 @@ export default function AddClientButton() {
                 <form action={dispatch} className="mt-6 space-y-4 text-sm">
                     {/* Tipo de documento */}
                     <div className="flex items-center gap-4">
-                        <label htmlFor="tipoDocumento" className="w-40 text-gray-700 font-medium">
+                        <Label htmlFor="tipoDocumento" className="w-40 text-gray-700 font-medium">
                             Tipo de documento
-                        </label>
+                        </Label>
                         <select
                             id="tipoDocumento"
                             name="tipoDocumento"
@@ -67,9 +68,9 @@ export default function AddClientButton() {
 
                     {/* N° de documento */}
                     <div className="flex items-center gap-4">
-                        <label htmlFor="numeroDocumento" className="w-40 text-gray-700 font-medium">
+                        <Label htmlFor="numeroDocumento" className="w-40 text-gray-700 font-medium">
                             N° de documento
-                        </label>
+                        </Label>
                         <input
                             type="text"
                             id="numeroDocumento"
@@ -87,9 +88,9 @@ export default function AddClientButton() {
 
                     ].map(({ id, label, type }) => (
                         <div key={id} className="flex items-center gap-4">
-                            <label htmlFor={id} className="w-24 text-gray-700 font-bold">
+                            <Label htmlFor={id} className="w-24 text-gray-700 font-bold">
                                 {label}
-                            </label>
+                            </Label>
                             <input
                                 id={id}
                                 name={id}
@@ -112,7 +113,7 @@ export default function AddClientButton() {
                     {state.errors?.length > 0 && (
                         <div className="text-sm text-red-600 space-y-1">
                             {state.errors.map((e: string, i: number) => (
-                                <ErrorMessage key={i}>{e}</ErrorMessage>
+                                <FieldError key={i}>{e}</FieldError>
                             ))}
                         </div>
                     )}

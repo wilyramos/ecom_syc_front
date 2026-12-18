@@ -1,103 +1,83 @@
 import type { ProductsAPIResponse } from "@/src/schemas";
 import Link from "next/link";
 import Image from "next/image";
-import { XCircle, Star } from "lucide-react";
+import { Star, X } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 
 export default function ProductsTablePOS({ products }: { products?: ProductsAPIResponse | null }) {
-
     if (!products || products.products.length === 0) {
         return (
-            <div className="text-center py-12">
-                <p className="text-gray-500 text-sm">No se encontraron productos.</p>
-            </div>
+            <Empty>
+                <EmptyHeader>
+                    <EmptyTitle>No se encontraron productos</EmptyTitle>
+                    <EmptyDescription>Ajusta la búsqueda o los filtros.</EmptyDescription>
+                </EmptyHeader>
+            </Empty>
         );
     }
+
     return (
-        <div className="overflow-x-auto text-sm">
-            <table className="min-w-full divide-y divide-slate-200">
-                <thead className="bg-slate-50">
-                    <tr>
-                        <th className="px-4 py-2 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Producto</th>
-                        <th className="px-4 py-2 hidden md:table-cell text-left text-xs font-medium text-slate-500 uppercase tracking-wider">SKU</th>
-                        <th className="px-4 py-2 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Precio</th>
-                        <th className="px-4 py-2 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Stock</th>
-                        <th className="px-4 py-2 hidden md:table-cell text-center text-xs font-medium text-slate-500 uppercase tracking-wider">Activo</th>
-                        <th className="px-4 py-2 text-center text-xs font-medium text-slate-500 uppercase tracking-wider">Nuevo</th>
-                        <th className="px-4 py-2 hidden md:table-cell text-center text-xs font-medium text-slate-500 uppercase tracking-wider">Destacado</th>
-                    </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-slate-100">
+        <div className="overflow-x-auto rounded-md border">
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Producto</TableHead>
+                        <TableHead className="hidden md:table-cell">SKU</TableHead>
+                        <TableHead>Precio</TableHead>
+                        <TableHead>Stock</TableHead>
+                        <TableHead className="hidden text-center md:table-cell">Activo</TableHead>
+                        <TableHead className="text-center">Nuevo</TableHead>
+                        <TableHead className="hidden text-center md:table-cell">Destacado</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
                     {products.products.map((product) => (
-                        <tr key={product._id} className="hover:bg-slate-50 transition-colors">
-                            {/* Producto con imagen + nombre */}
-                            <td className="px-4 py-3 whitespace-nowrap">
-                                <Link
-                                    href={`/pos/productos/${product._id}`}
-                                    className="flex items-center gap-3 text-slate-700 hover:text-blue-600 transition-colors"
-                                >
+                        <TableRow key={product._id}>
+                            <TableCell>
+                                <Link href={`/pos/productos/${product._id}`} className="flex items-center gap-3 hover:underline">
                                     <Image
                                         src={product.imagenes?.[0] || "/logo.png"}
                                         alt={product.nombre}
                                         width={40}
                                         height={40}
-                                        className="rounded border object-cover"
+                                        className="size-10 rounded-md border object-cover"
                                     />
-                                    <div>
-                                        <p className="font-medium truncate max-w-xs">{product.nombre}</p>
-                                        <p className="text-xs text-slate-400">ID: {product._id.slice(-6)}</p>
+                                    <div className="min-w-0">
+                                        <p className="max-w-xs truncate font-medium">{product.nombre}</p>
+                                        <p className="text-xs text-muted-foreground">ID: {product._id.slice(-6)}</p>
                                     </div>
                                 </Link>
-                            </td>
+                            </TableCell>
 
-                            {/* SKU */}
-                            <td className="px-4 py-2 hidden md:table-cell uppercase text-slate-600">{product.sku}</td>
+                            <TableCell className="hidden uppercase text-muted-foreground md:table-cell">{product.sku}</TableCell>
 
-                            {/* Precio */}
-                            <td className="px-4 py-2 font-medium text-slate-700">S/ {product.precio?.toFixed(2)}</td>
+                            <TableCell className="tabular-nums">S/ {product.precio?.toFixed(2)}</TableCell>
 
-                            {/* Stock */}
-                            <td className="px-4 py-2">
-                                <span
-                                    className={`px-2 py-1 text-xs rounded-full ${product.stock ?? 0 > 0
-                                        ? "bg-emerald-100 text-emerald-700"
-                                        : "bg-rose-100 text-rose-700"
-                                        }`}
-                                >
-                                    {product.stock}
-                                </span>
-                            </td>
+                            <TableCell>
+                                <Badge variant={(product.stock ?? 0) > 0 ? "default" : "destructive"}>{product.stock ?? 0}</Badge>
+                            </TableCell>
 
-                            {/* Activo */}
-                            <td className="px-4 py-2 hidden md:table-cell text-center">
-                                {product.isActive ? (
-                                    <span className="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700">Activo</span>
-                                ) : (
-                                    <span className="px-2 py-1 text-xs rounded-full bg-rose-100 text-rose-700">Inactivo</span>
-                                )}
-                            </td>
+                            <TableCell className="hidden text-center md:table-cell">
+                                <Badge variant={product.isActive ? "default" : "destructive"}>{product.isActive ? "Activo" : "Inactivo"}</Badge>
+                            </TableCell>
 
-                            {/* Nuevo */}
-                            <td className="px-4 py-2 text-center">
-                                {product.esNuevo ? (
-                                    <span className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-700">Nuevo</span>
-                                ) : (
-                                    <span className="px-2 py-1 text-xs rounded-full bg-slate-100 text-slate-500">—</span>
-                                )}
-                            </td>
+                            <TableCell className="text-center">
+                                {product.esNuevo ? <Badge variant="secondary">Nuevo</Badge> : <span className="text-muted-foreground">—</span>}
+                            </TableCell>
 
-                            {/* Destacado */}
-                            <td className="px-4 py-2 hidden md:table-cell text-center">
+                            <TableCell className="hidden text-center md:table-cell">
                                 {product.esDestacado ? (
-                                    <Star className="text-amber-500 fill-amber-500 h-4 w-4 mx-auto" />
+                                    <Star className="mx-auto size-4 fill-current" aria-label="Destacado" />
                                 ) : (
-                                    <XCircle className="text-slate-400 h-4 w-4 mx-auto" />
+                                    <X className="mx-auto size-4 text-muted-foreground" aria-label="No destacado" />
                                 )}
-                            </td>
-
-                        </tr>
+                            </TableCell>
+                        </TableRow>
                     ))}
-                </tbody>
-            </table>
+                </TableBody>
+            </Table>
         </div>
     );
 }

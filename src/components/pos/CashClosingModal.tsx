@@ -1,8 +1,9 @@
+"use client";
+
 /* File: src/components/pos/CashClosingModal.tsx 
     @Description: Arqueo de caja industrial con diseño Flat y resumen de ventas detallado.
 */
-"use client";
-
+import { Skeleton } from "@/components/ui/skeleton";
 import React, { useActionState, useEffect, useState, startTransition } from 'react';
 import {
     Dialog,
@@ -107,9 +108,7 @@ export const CashClosingModal = ({ userId, shiftId, onClose }: { userId: string;
                     
                     {/* SECCIÓN 1: DESGLOSE TÉCNICO */}
                     {isLoading ? (
-                        <div className="h-20 flex items-center justify-center bg-gray-50 border border-dashed border-gray-200 animate-pulse">
-                            <Loader2 className="animate-spin text-gray-300" size={20} />
-                        </div>
+                        <Skeleton className="h-20 w-full" />
                     ) : (
                         <div className="grid grid-cols-3 gap-1 border border-gray-100 bg-gray-100">
                             <div className="bg-white p-4">

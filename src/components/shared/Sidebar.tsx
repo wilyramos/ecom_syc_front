@@ -1,9 +1,9 @@
+"use client";
+
 /* File: src/components/shared/Sidebar.tsx 
     @Author: whramos 
     @Description: Sidebar minimalista optimizado para Tailwind v4 con consumo semántico estricto.
 */
-
-"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";

@@ -1,8 +1,10 @@
-// File: frontend/components/collections/CollectionLayout.tsx
-
 "use client";
 
+// File: frontend/components/collections/CollectionLayout.tsx
+
 import type { CatalogResponse } from "@/src/schemas/catalog";
+import StoreContainer from "@/components/store/StoreContainer";
+import EmptyState from "@/components/store/EmptyState";
 import CollectionHero from "./CollectionHero";
 import CollectionSidebar from "./Collectionsidebar";
 import CollectionMobileFilters from "./CollectionMobileFilters";
@@ -31,10 +33,9 @@ export default function CollectionLayout({
         <>
             <CollectionHero context={context} />
 
-            <section className="container mx-auto px-4 md:px-6 max-w-[1440px] pb-10 text-foreground bg-background">
-
-                <div className="py-3 border-b border-border">
-                    <p className="text-xs text-muted-foreground">
+            <StoreContainer as="section" className="pb-16 md:pb-20 pt-6 md:pt-8">
+                <div className="flex items-center justify-between border-b border-[var(--color-border-subtle)] pb-4 mb-6">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-tertiary)]">
                         {isEmpty
                             ? "Sin productos en esta colección"
                             : `${pagination.totalItems} producto${pagination.totalItems !== 1 ? "s" : ""}`}
@@ -42,23 +43,20 @@ export default function CollectionLayout({
                 </div>
 
                 {isEmpty ? (
-                    <div className="py-20 text-center">
-                        <p className="text-sm text-muted-foreground">
-                            No hay productos disponibles con los filtros seleccionados.
-                        </p>
-                    </div>
+                    <EmptyState
+                        title="Sin productos por ahora"
+                        description="No hay productos disponibles con los filtros seleccionados."
+                    />
                 ) : (
-                    <div className="flex flex-col lg:grid lg:grid-cols-12 gap-2 relative">
-
-                        <aside className="hidden lg:block lg:col-span-3 xl:col-span-2 md:pr-6 border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
-                            <div className="sticky top-24">
+                    <div className="relative flex flex-col gap-10 lg:flex-row xl:gap-14">
+                        <aside className="hidden w-48 shrink-0 lg:block xl:w-56">
+                            <div className="sticky top-36">
                                 <CollectionSidebar filters={filters} />
                             </div>
                         </aside>
 
-                        <main className="lg:col-span-9 xl:col-span-10 flex flex-col">
-
-                            <div className="lg:hidden flex items-center justify-between sticky top-11 z-10 bg-background py-2 border-b border-border">
+                        <div className="flex min-w-0 flex-1 flex-col">
+                            <div className="sticky top-24 z-10 -mx-4 mb-6 flex items-center justify-between border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)]/90 px-4 py-3 backdrop-blur-xl lg:hidden md:-mx-8 md:px-8">
                                 <CollectionMobileFilters filters={filters} />
                                 <CatalogMobileSort />
                             </div>
@@ -66,17 +64,20 @@ export default function CollectionLayout({
                             <CatalogGrid products={products} isFallback={isFallback} />
 
                             {!isFallback && pagination.totalPages > 1 && (
-                                <div className="mt-auto pt-8 border-t border-border">
+                                <nav
+                                    aria-label="Paginación"
+                                    className="mt-10 border-t border-[var(--color-border-subtle)] pt-8"
+                                >
                                     <CatalogPagination
                                         currentPage={pagination.currentPage}
                                         totalPages={pagination.totalPages}
                                     />
-                                </div>
+                                </nav>
                             )}
-                        </main>
+                        </div>
                     </div>
                 )}
-            </section>
+            </StoreContainer>
         </>
     );
 }

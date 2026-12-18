@@ -1,6 +1,7 @@
-// File: src/components/banner/CarouselDot.tsx
 "use client";
 
+// File: src/components/banner/CarouselDot.tsx
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -35,23 +36,23 @@ export function CarouselDot({ onClick, active, autoPlaySpeed = 5000 }: DotProps)
     }, [active, autoPlaySpeed]);
 
     return (
-        <button
+        <Button variant="ghost"
             onClick={onClick}
             aria-label={active ? "Slide actual" : "Ir a slide"}
             className="group relative py-4 px-1 cursor-pointer outline-none" 
         >
             {/* Contenedor visual: más grande para mejor "clicabilidad" */}
             <div className={cn(
-                "h-1 rounded-full overflow-hidden transition-all duration-500 bg-white/20",
-                active ? "w-10 md:w-12 bg-white/30" : "w-6 md:w-8 group-hover:bg-white/50"
+                "h-1 rounded-full overflow-hidden transition-all duration-500 bg-[var(--color-bg-primary)]/20",
+                active ? "w-10 md:w-12 bg-[var(--color-bg-primary)]/30" : "w-6 md:w-8 group-hover:bg-[var(--color-bg-primary)]/50"
             )}>
                 {/* Barra de progreso interna */}
                 <div
                     ref={barRef}
-                    className="h-full bg-white origin-left will-change-transform"
+                    className="h-full bg-[var(--color-bg-primary)] origin-left will-change-transform"
                     style={{ transform: "scaleX(0)" }}
                 />
             </div>
-        </button>
+        </Button>
     );
 }

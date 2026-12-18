@@ -1,7 +1,8 @@
-// File: src/components/catalog/CatalogLayout.tsx
 "use client";
 
+// File: frontend/components/catalog/CatalogLayout.tsx
 import type { CatalogResponse } from "@/src/schemas/catalog";
+import StoreContainer from "@/components/store/StoreContainer";
 import CatalogHeader, { TitlePart } from "./CatalogHeader";
 import CatalogSidebar from "./CatalogSidebar";
 import CatalogMobileFilters from "./CatalogMobileFilters";
@@ -41,32 +42,25 @@ export default function CatalogLayout({
         return parts.length > 0 ? parts : [{ text: "Catálogo" }];
     };
 
-    const breadcrumbs = [
-        { label: "Inicio", href: "/" },
-        { label: "Catálogo", href: "/catalogo" },
-    ];
+    // El inicio lo añade el componente Breadcrumbs, no se repite aquí
+    const breadcrumbs = [{ label: "Catálogo", href: "/catalogo" }];
     if (context.categoryName) breadcrumbs.push({ label: context.categoryName, href: "#" });
     if (context.brandName) breadcrumbs.push({ label: context.brandName, href: "#" });
 
     return (
-        <section className="w-full max-w-screen-2xl mx-auto px-4 md:px-12 pb-20 animate-in fade-in duration-700">
+        <StoreContainer as="section" className="pb-10 md:pb-12 animate-in fade-in duration-700">
+            <CatalogHeader
+                title={getTitle()}
+                totalProducts={pagination.totalItems}
+                breadcrumbs={breadcrumbs}
+            />
 
-            {/* Header con espaciado amplio vertical */}
-            <header className="py-8 md:py-12">
-                <CatalogHeader
-                    title={getTitle()}
-                    totalProducts={pagination.totalItems}
-                    breadcrumbs={breadcrumbs}
-                />
-            </header>
-
-            <div className="flex flex-col lg:flex-row gap-10 xl:gap-16 relative">
-
-                {/* SIDEBAR: Más delgado y sin borde sólido, solo separación por aire */}
-                <aside className="hidden lg:block w-40 xl:w-52 shrink-0">
-                    <div className="sticky top-28">
-                        <div className="pb-4 mb-8 border-b border-[var(--color-border-subtle)]">
-                            <span className="text-md font-bold uppercase tracking-[0.2em] text-[var(--color-text-tertiary)]">
+            <div className="relative flex flex-col gap-6 lg:flex-row xl:gap-10">
+                {/* SIDEBAR DE FILTROS (solo escritorio) */}
+                <aside className="hidden w-48 shrink-0 lg:block xl:w-56">
+                    <div className="sticky top-36">
+                        <div className="mb-6 border-b border-[var(--color-border-subtle)] pb-4">
+                            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-text-tertiary)]">
                                 Filtros
                             </span>
                         </div>
@@ -74,30 +68,30 @@ export default function CatalogLayout({
                     </div>
                 </aside>
 
-                <main className="flex-1 flex flex-col min-w-0">
-
-                    {/* TOOLBAR MOBILE: Glassmorphism puro para fondos claros/oscuros */}
-                    <div className="lg:hidden flex items-center justify-between sticky top-20 z-20 px-2 py-3 bg-[var(--color-bg-primary)]/80 backdrop-blur-xl border-b border-[var(--color-border-subtle)] mb-6">
+                <div className="flex min-w-0 flex-1 flex-col">
+                    {/* TOOLBAR MÓVIL: filtros y orden, fija al hacer scroll */}
+                    <div className="sticky top-24 z-20 -mx-4 mb-6 flex items-center justify-between border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)]/90 px-4 py-3 backdrop-blur-xl lg:hidden md:-mx-8 md:px-8">
                         <CatalogMobileFilters filters={filters} />
                         <CatalogMobileSort />
                     </div>
 
-                    {/* GRILLA: El espaciado gap-x y gap-y es mayor para resaltar cada producto */}
-                    <div className="min-h-[600px]">
+                    <div className="min-h-[480px]">
                         <CatalogGrid products={products} isFallback={isFallback} />
                     </div>
 
-                    {/* PAGINACIÓN: Sutil y con aire superior */}
                     {!isFallback && pagination.totalPages > 1 && (
-                        <nav className="mt-20 pt-10 border-t border-[var(--color-border-subtle)]">
+                        <nav
+                            aria-label="Paginación"
+                            className="mt-10 border-t border-[var(--color-border-subtle)] pt-6"
+                        >
                             <CatalogPagination
                                 currentPage={pagination.currentPage}
                                 totalPages={pagination.totalPages}
                             />
                         </nav>
                     )}
-                </main>
+                </div>
             </div>
-        </section>
+        </StoreContainer>
     );
 }

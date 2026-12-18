@@ -1,9 +1,9 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useCatalogNav } from "./hooks/useCatalogNav";
 import CatalogSidebar from "./CatalogSidebar";
 import type { CatalogFilters } from "@/src/schemas/catalog";
-import { LuListFilter, LuX } from "react-icons/lu";
 import {
     Drawer,
     DrawerContent,
@@ -12,6 +12,7 @@ import {
     DrawerTrigger,
     DrawerClose,
 } from "@/components/ui/drawer";
+import { ListFilter, X } from "lucide-react";
 
 interface Props {
     filters: CatalogFilters;
@@ -24,7 +25,7 @@ export default function CatalogMobileFilters({ filters }: Props) {
         <Drawer>
             {/* Trigger */}
             <DrawerTrigger asChild>
-                <button
+                <Button variant="ghost"
                     className="
                         lg:hidden
                         flex items-center gap-2
@@ -38,13 +39,13 @@ export default function CatalogMobileFilters({ filters }: Props) {
                         hover:bg-[var(--color-bg-secondary)]
                     "
                 >
-                    <LuListFilter className="w-4 h-4 text-[var(--color-text-secondary)]" />
+                    <ListFilter className="w-4 h-4 text-[var(--color-text-secondary)]" />
                     Filtros
 
                     {hasFilters && (
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent-warm)] ml-1" />
                     )}
-                </button>
+                </Button>
             </DrawerTrigger>
 
             {/* Drawer */}
@@ -71,7 +72,7 @@ export default function CatalogMobileFilters({ filters }: Props) {
 
                     <div className="flex items-center gap-2">
                         {hasFilters && (
-                            <button
+                            <Button variant="ghost"
                                 onClick={clearFilters}
                                 className="
                                     text-[12px]
@@ -81,11 +82,11 @@ export default function CatalogMobileFilters({ filters }: Props) {
                                 "
                             >
                                 Limpiar
-                            </button>
+                            </Button>
                         )}
 
                         <DrawerClose asChild>
-                            <button
+                            <Button variant="ghost"
                                 className="
                                     p-1.5
                                     rounded-md
@@ -94,8 +95,8 @@ export default function CatalogMobileFilters({ filters }: Props) {
                                     transition-colors
                                 "
                             >
-                                <LuX className="w-4 h-4" />
-                            </button>
+                                <X className="w-4 h-4" />
+                            </Button>
                         </DrawerClose>
                     </div>
                 </DrawerHeader>

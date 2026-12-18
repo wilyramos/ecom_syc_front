@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
-import { FiSearch } from "react-icons/fi";
+import { Search } from "lucide-react";
 
 export default function ClientsTableFilters() {
     const router = useRouter();
@@ -48,7 +48,7 @@ export default function ClientsTableFilters() {
                         onChange={handleChange}
                         className="pl-8 py-2 w-full text-sm focus:outline-none focus:border-rose-600 focus:border-b-3 placeholder:text-gray-700"
                     />
-                    <FiSearch className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <Search className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-400" />
                 </div>
             </td>
             <td className="px-2 py-1">
@@ -61,7 +61,7 @@ export default function ClientsTableFilters() {
                         onChange={handleChange}
                         className="pl-8 py-2 border-b w-full text-sm focus:outline-none focus:border-gray-800 focus:border-b-3 placeholder:text-gray-700"
                     />
-                    <FiSearch className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <Search className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-400" />
                 </div>
             </td>
             <td className="px-2 py-1">
@@ -74,7 +74,7 @@ export default function ClientsTableFilters() {
                         onChange={handleChange}
                         className="pl-8 py-2 border-b w-full text-sm focus:outline-none focus:border-gray-800 focus:border-b-3 placeholder:text-gray-700"
                     />
-                    <FiSearch className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <Search className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-400" />
                 </div>
             </td>
             <td className="px-2 py-1">
@@ -87,7 +87,7 @@ export default function ClientsTableFilters() {
                         onChange={handleChange}
                         className="pl-8 py-2 border-b w-full text-sm focus:outline-none focus:border-gray-800 focus:border-b-3 placeholder:text-gray-700"
                     />
-                    <FiSearch className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <Search className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-400" />
                 </div>
             </td>
             <td className="px-2 py-1">
@@ -100,7 +100,7 @@ export default function ClientsTableFilters() {
                         onChange={handleChange}
                         className="pl-8 py-2 border-b w-full text-sm focus:outline-none focus:border-gray-800 focus:border-b-3 placeholder:text-gray-700"
                     />
-                    <FiSearch className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                    <Search className="absolute left-1.5 top-1/2 -translate-y-1/2 text-gray-400" />
                 </div>
             </td>
         </tr>

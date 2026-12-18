@@ -1,8 +1,8 @@
 "use client";
 
 import { Sale } from '@/src/schemas';
-import { FaEye, FaPrint } from 'react-icons/fa';
 import Link from 'next/link';
+import { Eye, Printer } from "lucide-react";
 
 export default function ActionsButtonsVentas({ venta }: { venta: Sale }) {
 
@@ -15,7 +15,7 @@ export default function ActionsButtonsVentas({ venta }: { venta: Sale }) {
         <div className="flex gap-1">
             {/* Ver Detalle */}
             <Link href={`/pos/ventas/${venta._id}`} className="p-2 rounded" title="Ver detalle">
-                <FaEye className="text-gray-600 hover:text-gray-950" />
+                <Eye className="text-gray-600 hover:text-gray-950" />
             </Link>
 
             {/* Imprimir */}
@@ -24,7 +24,7 @@ export default function ActionsButtonsVentas({ venta }: { venta: Sale }) {
                 className="p-2 rounded"
                 title="Imprimir"
             >
-                <FaPrint className="text-gray-600 hover:text-gray-950" />
+                <Printer className="text-gray-600 hover:text-gray-950" />
             </button>
 
             {/* Anular (solo si no está anulada) */}

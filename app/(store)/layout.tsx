@@ -1,45 +1,57 @@
-// File: frontend/app/(store)/layout.tsx
+
 import Footer from "@/components/home/Footer";
 import NavBar from "@/components/navigation/NavBar";
 import { metadata as globalMetadata } from "@/app/layout";
 import type { Metadata } from "next";
 import WhatsappButton from "@/components/home/WhatsappButton";
 import TikTokPixel from "@/components/tiktok/TikTokPixel";
-import HalloweenDecor from "@/src/components/halloween/HalloweenDecor";
+import ChristmasExperience from "@/src/components/christmas/ChristmasExperience";
 
 export const metadata: Metadata = {
-    ...globalMetadata,
-    title: {
-        default: "S&C Mobile",
-        template: "%s | S&C Mobile"
-    },
-    description: "Tienda online de tecnología, iPhones y accesorios originales en Perú. Garantía y soporte oficial.",
-    openGraph: {
-        ...globalMetadata.openGraph,
-        siteName: "S&C Mobile",
-        type: "website",
-    }
+  ...globalMetadata,
+  title: {
+    default: "S&C Mobile",
+    template: "%s | S&C Mobile",
+  },
+  description:
+    "Tienda online de tecnología, iPhones y accesorios originales en Perú. Garantía y soporte oficial.",
+  openGraph: {
+    ...globalMetadata.openGraph,
+    siteName: "S&C Mobile",
+    type: "website",
+  },
 };
 
-const SHOW_HALLOWEEN = false; // Cambiar a false para desactivar la decoración de Halloween
+const SHOW_HALLOWEEN = false;
+const SHOW_CHRISTMAS = true;
 
-
-export default function StoreLayout({ children }: { children: React.ReactNode }) {
+export default function StoreLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <div className={`flex flex-col min-h-screen ${SHOW_HALLOWEEN ? "halloween-theme" : ""}`}>
+    <div
+      className={`flex flex-col min-h-screen ${
+        SHOW_HALLOWEEN ? "halloween-theme" : ""
+      }`}
+    >
       <TikTokPixel />
-      <header className="fixed w-full top-0 z-50">
+
+      <header className="fixed top-0 z-50 w-full">
         <NavBar />
       </header>
 
-      <main className="flex-1 pt-20 md:pt-28">
+      <main className="flex-1 pt-24 md:pt-36">
         {children}
       </main>
 
       <Footer />
+
       <WhatsappButton />
 
-      {SHOW_HALLOWEEN && <HalloweenDecor />}
+
+      {SHOW_CHRISTMAS && <ChristmasExperience />}
     </div>
   );
 }

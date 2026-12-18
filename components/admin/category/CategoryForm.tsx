@@ -1,6 +1,6 @@
-// File: components/admin/category/CategoryForm.tsx
-
 "use client";
+
+// File: components/admin/category/CategoryForm.tsx
 
 import type { CategoryResponse } from "@/src/schemas/category.schema";
 import AttributeFields from "./AttributeFileds";

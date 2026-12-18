@@ -1,7 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import { LuX } from "react-icons/lu";
+import { X } from "lucide-react";
 
 export default function ActiveFiltersChips() {
     const params = useSearchParams();
@@ -34,24 +35,24 @@ export default function ActiveFiltersChips() {
     return (
         <div className="flex flex-wrap items-center gap-2 py-1 animate-in fade-in slide-in-from-left-2 duration-300">
             {entries.map(([key, value]) => (
-                <button
+                <Button variant="ghost"
                     key={`${key}-${value}`}
                     onClick={() => removeFilter(key)}
                     className="group flex items-center gap-2 px-3 py-1.5 text-[11px] font-bold border border-[var(--store-border)] rounded-full bg-[var(--store-bg)] text-[var(--store-text)] hover:bg-[var(--store-border)] transition-all duration-200 active:scale-95"
                 >
                     <span className="font-bold text-[8px] opacity-70">{formatValue(key)}:</span>
                     <span className="tracking-tight">{formatValue(value)}</span>
-                    <LuX className="w-3 h-3 opacity-40 group-hover:opacity-100 transition-opacity" />
-                </button>
+                    <X className="w-3 h-3 opacity-40 group-hover:opacity-100 transition-opacity" />
+                </Button>
             ))}
 
             {entries.length > 1 && (
-                <button
+                <Button variant="ghost"
                     onClick={clearAll}
                     className="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--store-primary)] hover:opacity-70 transition-opacity ml-2"
                 >
                     Limpiar todo
-                </button>
+                </Button>
             )}
         </div>
     );

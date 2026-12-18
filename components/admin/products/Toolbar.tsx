@@ -1,6 +1,6 @@
-//File: frontend/components/admin/products/Toolbar.tsx
-
 "use client";
+
+//File: frontend/components/admin/products/Toolbar.tsx
 
 import { useState, useEffect, useCallback } from "react";
 import {
@@ -81,17 +81,14 @@ const ColorPicker = ({ icon, color, onChange, title }: ColorPickerProps) => {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <button
-                    className="p-1.5 w-8 h-8 flex items-center justify-center rounded hover:bg-gray-100 relative"
-                    title={title}
-                >
+                <Button type="button" variant="ghost" size="icon-sm" className="relative" title={title}>
                     {icon}
                     {/* Línea de color debajo del icono */}
                     <span
                         className="absolute bottom-1 left-1 right-1 h-0.5 rounded-full"
                         style={{ backgroundColor: color !== "transparent" ? color : "#000" }}
                     />
-                </button>
+                </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="p-3 w-56 bg-white" align="start">
                 <div className="flex flex-col gap-3">
@@ -188,9 +185,6 @@ export default function Toolbar({ onToggleHTML, isHTMLMode }: {
     }, [editor, updateToolbar]);
 
     // Helpers
-    const btnClass = (active: boolean) =>
-        `p-1.5 w-8 h-8 flex items-center justify-center rounded transition-colors ${active ? "bg-black text-white" : "hover:bg-gray-100 text-gray-700"
-        }`;
 
     const insertImage = () => {
         if (!imageUrl.trim()) return;
@@ -248,33 +242,34 @@ export default function Toolbar({ onToggleHTML, isHTMLMode }: {
         <div className="flex flex-wrap gap-1 border-b bg-white p-2 sticky top-0 z-10 items-center select-none">
 
             {/* HTML Switch */}
-            <button
+            <Button
                 type="button"
-                className={btnClass(isHTMLMode)}
+                variant={isHTMLMode ? "secondary" : "ghost"}
+                size="icon-sm"
                 onClick={onToggleHTML}
                 title="Ver HTML"
             >
                 <Code size={16} />
-            </button>
+            </Button>
 
             <div className="w-[1px] h-6 bg-gray-200 mx-1" />
 
             {/* History */}
-            <button type="button" className={btnClass(false)} onClick={() => editor.dispatchCommand(UNDO_COMMAND, undefined)}>
+            <Button type="button" variant="ghost" size="icon-sm" onClick={() => editor.dispatchCommand(UNDO_COMMAND, undefined)}>
                 <Undo2 size={16} />
-            </button>
-            <button type="button" className={btnClass(false)} onClick={() => editor.dispatchCommand(REDO_COMMAND, undefined)}>
+            </Button>
+            <Button type="button" variant="ghost" size="icon-sm" onClick={() => editor.dispatchCommand(REDO_COMMAND, undefined)}>
                 <Redo2 size={16} />
-            </button>
+            </Button>
 
             <div className="w-[1px] h-6 bg-gray-200 mx-1" />
 
             {/* Headings */}
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <button className={btnClass(false)} title="Estilos de texto">
+                    <Button type="button" variant="ghost" size="icon-sm" title="Estilos de texto">
                         <Heading1 size={16} />
-                    </button>
+                    </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
                     <DropdownMenuItem onClick={() => formatHeading("h1")} className="text-3xl font-bold">Título 1</DropdownMenuItem>
@@ -287,15 +282,15 @@ export default function Toolbar({ onToggleHTML, isHTMLMode }: {
             </DropdownMenu>
 
             {/* Formato Básico */}
-            <button type="button" className={btnClass(isBold)} onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")}>
+            <Button type="button" variant={isBold ? "secondary" : "ghost"} size="icon-sm" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")}>
                 <Bold size={16} />
-            </button>
-            <button type="button" className={btnClass(isItalic)} onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic")}>
+            </Button>
+            <Button type="button" variant={isItalic ? "secondary" : "ghost"} size="icon-sm" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic")}>
                 <Italic size={16} />
-            </button>
-            <button type="button" className={btnClass(isUnderline)} onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline")}>
+            </Button>
+            <Button type="button" variant={isUnderline ? "secondary" : "ghost"} size="icon-sm" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline")}>
                 <Underline size={16} />
-            </button>
+            </Button>
 
             <div className="w-[1px] h-6 bg-gray-200 mx-1" />
 
@@ -320,37 +315,37 @@ export default function Toolbar({ onToggleHTML, isHTMLMode }: {
             <div className="w-[1px] h-6 bg-gray-200 mx-1" />
 
             {/* Alineación */}
-            <button type="button" className={btnClass(false)} onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "left")}>
+            <Button type="button" variant="ghost" size="icon-sm" onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "left")}>
                 <AlignLeft size={16} />
-            </button>
-            <button type="button" className={btnClass(false)} onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "center")}>
+            </Button>
+            <Button type="button" variant="ghost" size="icon-sm" onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "center")}>
                 <AlignCenter size={16} />
-            </button>
-            <button type="button" className={btnClass(false)} onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "right")}>
+            </Button>
+            <Button type="button" variant="ghost" size="icon-sm" onClick={() => editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "right")}>
                 <AlignRight size={16} />
-            </button>
+            </Button>
 
             <div className="w-[1px] h-6 bg-gray-200 mx-1" />
 
             {/* Listas */}
-            <button type="button" className={btnClass(false)} onClick={() => editor.dispatchCommand(INSERT_UNORDERED_LIST_COMMAND, undefined)}>
+            <Button type="button" variant="ghost" size="icon-sm" onClick={() => editor.dispatchCommand(INSERT_UNORDERED_LIST_COMMAND, undefined)}>
                 <List size={16} />
-            </button>
-            <button type="button" className={btnClass(false)} onClick={() => editor.dispatchCommand(INSERT_ORDERED_LIST_COMMAND, undefined)}>
+            </Button>
+            <Button type="button" variant="ghost" size="icon-sm" onClick={() => editor.dispatchCommand(INSERT_ORDERED_LIST_COMMAND, undefined)}>
                 <ListOrdered size={16} />
-            </button>
+            </Button>
 
             {/* Tabla */}
-            <button type="button" className={btnClass(false)} onClick={insertTable} title="Insertar Tabla">
+            <Button type="button" variant="ghost" size="icon-sm" onClick={insertTable} title="Insertar Tabla">
                 <TableIcon size={16} />
-            </button>
+            </Button>
 
             {/* Imagen */}
             <Dialog open={openImg} onOpenChange={setOpenImg}>
                 <DialogTrigger asChild>
-                    <button type="button" className={btnClass(false)}>
+                    <Button type="button" variant="ghost" size="icon-sm">
                         <ImageIcon size={16} />
-                    </button>
+                    </Button>
                 </DialogTrigger>
                 <DialogContent>
                     <DialogHeader>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { Search, History, Loader2, ArrowRight, X } from "lucide-react";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -166,7 +167,7 @@ export default function ButtonSearchFormStore({ isMobile = false, onSearchComple
 
                         {/* CLEAR */}
                         {query && !loading && (
-                            <button
+                            <Button variant="ghost"
                                 type="button"
                                 onClick={() => {
                                     setQuery("");
@@ -184,7 +185,7 @@ export default function ButtonSearchFormStore({ isMobile = false, onSearchComple
                             "
                             >
                                 <X size={14} strokeWidth={2.5} />
-                            </button>
+                            </Button>
                         )}
                     </div>
                 </div>
@@ -225,7 +226,7 @@ export default function ButtonSearchFormStore({ isMobile = false, onSearchComple
 
                                 <div className="flex flex-wrap gap-2">
                                     {(history.length > 0 ? history : DEFAULT_SUGGESTIONS).map((term, i) => (
-                                        <button
+                                        <Button variant="ghost"
                                             key={i}
                                             type="button"
                                             onClick={() => {
@@ -235,7 +236,7 @@ export default function ButtonSearchFormStore({ isMobile = false, onSearchComple
                                             className="px-3 py-1.5 bg-[var(--color-bg-tertiary)] hover:bg-[var(--color-surface-hover)] rounded-xl text-xs text-[var(--color-text-primary)] transition-colors"
                                         >
                                             {term}
-                                        </button>
+                                        </Button>
                                     ))}
                                 </div>
                             </div>

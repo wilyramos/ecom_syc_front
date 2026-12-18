@@ -178,7 +178,7 @@ function PaginationButton({
                 baseStyles,
                 isActive
                     ? "bg-[var(--store-text)] text-[var(--store-surface)] border-[var(--store-text)] shadow-sm pointer-events-none"
-                    : "bg-white text-[var(--store-text)] border-transparent hover:border-[var(--store-border)] hover:bg-gray-50 active:scale-95",
+                    : "bg-[var(--color-bg-primary)] text-[var(--store-text)] border-transparent hover:border-[var(--store-border)] hover:bg-[var(--color-bg-secondary)] active:scale-95",
                 className
             )}
             {...props}

@@ -39,12 +39,12 @@ export default function ProcesoCompraPage() {
     ];
 
     return (
-        <section className="max-w-3xl mx-auto px-4 py-12 text-foreground bg-background">
+        <section className="max-w-3xl mx-auto px-4 py-12 text-[var(--color-text-primary)] bg-[var(--color-bg-primary)]">
             <header className="mb-12">
                 <h1 className="text-3xl font-bold tracking-tight text-primary mb-2">
                     Proceso de Compra
                 </h1>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-[var(--color-text-tertiary)]">
                     Un flujo transparente y sencillo para recibir tu nuevo dispositivo de forma segura.
                 </p>
             </header>
@@ -56,7 +56,7 @@ export default function ProcesoCompraPage() {
                             <div className="absolute left-5 top-10 bottom-[-2rem] w-px bg-border" />
                         )}
 
-                        <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-muted border border-border flex items-center justify-center">
+                        <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-[var(--color-bg-secondary)] border border-[var(--color-border-subtle)] flex items-center justify-center">
                             <paso.icon className="w-5 h-5 text-primary" />
                         </div>
 
@@ -64,7 +64,7 @@ export default function ProcesoCompraPage() {
                             <h2 className="text-base font-semibold text-primary mb-1">
                                 {index + 1}. {paso.title}
                             </h2>
-                            <p className="text-sm text-muted-foreground leading-normal">
+                            <p className="text-sm text-[var(--color-text-tertiary)] leading-normal">
                                 {paso.description}
                             </p>
                         </div>
@@ -72,12 +72,12 @@ export default function ProcesoCompraPage() {
                 ))}
             </div>
 
-            <div className="mt-12 p-6 rounded-xl bg-card border border-border relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-4 opacity-5 text-foreground pointer-events-none">
+            <div className="mt-12 p-6 rounded-xl bg-card border border-[var(--color-border-subtle)] relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-4 opacity-5 text-[var(--color-text-primary)] pointer-events-none">
                     <ShieldCheck size={120} />
                 </div>
                 <h3 className="text-base font-bold text-primary mb-2">Garantía y tranquilidad</h3>
-                <p className="text-sm text-muted-foreground mb-4">
+                <p className="text-sm text-[var(--color-text-tertiary)] mb-4">
                     Verifica el estado del empaque al recibirlo y conserva tu comprobante de compra para cualquier gestión inmediata.
                 </p>
                 <Link 

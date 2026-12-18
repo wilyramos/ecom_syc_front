@@ -1,72 +1,77 @@
-import React from "react";
+import type { ReactNode } from "react";
+import Link from "next/link";
+import {
+    Breadcrumb,
+    BreadcrumbItem,
+    BreadcrumbLink,
+    BreadcrumbList,
+    BreadcrumbPage,
+    BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import BackButton from "@/components/ui/BackButton";
-import Breadcrumbs from "@/components/ui/Breadcrumbs";
 
-type BreadcrumbItem = {
-    label: string;
-    href: string;
-};
+type BreadcrumbEntry = { label: string; href: string };
 
 type AdminPageWrapperProps = {
     title: string;
-    children: React.ReactNode;
-    breadcrumbItems?: BreadcrumbItem[];
+    description?: string;
+    children: ReactNode;
+    breadcrumbItems?: BreadcrumbEntry[];
     breadcrumbCurrent?: string;
     showBackButton?: boolean;
-    actions?: React.ReactNode;
+    actions?: ReactNode;
 };
 
+/** Plantilla de página del admin: migas, título, acciones y contenido. Solo compone componentes de shadcn/ui. */
 export default function AdminPageWrapper({
     title,
+    description,
     children,
     breadcrumbItems = [],
     breadcrumbCurrent,
     showBackButton = true,
     actions,
 }: AdminPageWrapperProps) {
-    const hasBreadcrumb = breadcrumbItems.length > 0 || breadcrumbCurrent;
+    const hasBreadcrumb = breadcrumbItems.length > 0 || Boolean(breadcrumbCurrent);
 
     return (
-        <div className="w-full flex flex-col">
-            {/* ── HEADER ── */}
-            <header className="shrink-0 border-b border-[var(--color-border-default)] bg-[var(--color-bg-primary)] px-4 sm:px-6 lg:px-8 py-5">
-                <div className="max-w-[1400px] mx-auto space-y-3">
-                    {/* Breadcrumb */}
-                    {hasBreadcrumb && (
-                        <div className="text-sm">
-                            <Breadcrumbs
-                                items={breadcrumbItems}
-                                current={breadcrumbCurrent}
-                            />
-                        </div>
-                    )}
-
-                    {/* Title & Actions */}
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <h1 className="text-xl md:text-2xl font-bold tracking-tight text-[var(--color-text-primary)]">
-                            {title}
-                        </h1>
-
-                        <div className="flex items-center gap-3 self-end sm:self-auto">
-                            {actions && (
-                                <div className="flex items-center gap-2">
-                                    {actions}
-                                </div>
+        <div className="flex w-full min-w-0 flex-col gap-6">
+            <div className="flex flex-col gap-3">
+                {hasBreadcrumb && (
+                    <Breadcrumb>
+                        <BreadcrumbList>
+                            {breadcrumbItems.map((item) => (
+                                <BreadcrumbItem key={item.href}>
+                                    <BreadcrumbLink asChild>
+                                        <Link href={item.href}>{item.label}</Link>
+                                    </BreadcrumbLink>
+                                </BreadcrumbItem>
+                            )).flatMap((el, i) => (i === 0 ? [el] : [<BreadcrumbSeparator key={`sep-${i}`} />, el]))}
+                            {breadcrumbCurrent && (
+                                <>
+                                    <BreadcrumbSeparator />
+                                    <BreadcrumbItem>
+                                        <BreadcrumbPage>{breadcrumbCurrent}</BreadcrumbPage>
+                                    </BreadcrumbItem>
+                                </>
                             )}
-                            {actions && showBackButton && (
-                                <div className="h-5 w-px bg-[var(--color-border-default)] mx-1 hidden sm:block" />
-                            )}
-                            {showBackButton && <BackButton />}
-                        </div>
+                        </BreadcrumbList>
+                    </Breadcrumb>
+                )}
+
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-1">
+                        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+                        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                        {actions}
+                        {showBackButton && <BackButton />}
                     </div>
                 </div>
-            </header>
-
-            {/* ── CONTENT ── */}
-            {/* Aquí aplicamos el padding de manera unificada y controlada en toda la app */}
-            <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
-                {children}
             </div>
+
+            <div className="w-full">{children}</div>
         </div>
     );
 }

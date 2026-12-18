@@ -1,6 +1,6 @@
-// File: frontend/src/components/admin/banner/EditSliderBannerForm.tsx
 "use client";
 
+// File: frontend/src/components/admin/banner/EditSliderBannerForm.tsx
 import { useActionState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";

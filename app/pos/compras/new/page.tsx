@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { MdOutlineArrowBackIos } from "react-icons/md";
 import ProductSearchInputPurchase from "@/components/POS/compras/ProductSearchInputPurchase";
 import NewPurchaseForm from "@/components/POS/compras/NewPurchaseForm";
 import { getAllProductsSlug } from "@/src/services/products";
 import ProductResultsPurchase from "@/components/POS/compras/ProductResultsPurchase";
+import { ChevronLeft } from "lucide-react";
 
 type SearchParams = Promise<{
     q?: string;
@@ -22,7 +22,7 @@ export default async function NewPurchasePage({ searchParams }: { searchParams: 
                         href="/pos/compras"
                         className="flex items-center text-gray-600 hover:text-black"
                     >
-                        <MdOutlineArrowBackIos className="mr-1" />
+                        <ChevronLeft className="mr-1" />
                         <span className="text-sm font-medium">Volver</span>
                     </Link>
                 </nav>

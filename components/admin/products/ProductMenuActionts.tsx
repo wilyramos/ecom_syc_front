@@ -1,47 +1,46 @@
-'use client'
+"use client";
 
-import Link from 'next/link'
-import { SlOptions } from "react-icons/sl"
-import { RiEditLine, RiExternalLinkLine } from "react-icons/ri"
-import DeleteProductForm from './DeleteProductButton'
+import Link from "next/link";
+import { ExternalLink, MoreHorizontal, Pencil } from "lucide-react";
+import DeleteProductForm from "./DeleteProductButton";
+import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
-    DropdownMenuContent, DropdownMenuSeparator,
-    DropdownMenuTrigger
-} from "@/components/ui/dropdown-menu"
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface Props {
-    productId: string
-    isFeatured?: boolean
-    productSlug?: string
+    productId: string;
+    productSlug?: string;
 }
 
 export default function ProductMenuAction({ productId, productSlug }: Props) {
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger className="p-1.5 rounded-sm text-muted-foreground hover:text-foreground hover:bg-background-secondary/80 transition-colors outline-none cursor-pointer">
-                <SlOptions className="w-3.5 h-3.5" />
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon-sm" aria-label="Acciones del producto">
+                    <MoreHorizontal />
+                </Button>
             </DropdownMenuTrigger>
 
-            <DropdownMenuContent className="w-44">
-                <Link
-                    href={`/admin/products/${productId}`}
-                    className="flex items-center gap-2 px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-background-secondary/60 transition-colors outline-none"
-                >
-                    <RiEditLine className="w-4 h-4 text-muted-foreground/70" />
-                    <span>Editar</span>
-                </Link>
+            <DropdownMenuContent align="end" className="w-44">
+                <DropdownMenuItem asChild>
+                    <Link href={`/admin/products/${productId}`}>
+                        <Pencil />
+                        Editar
+                    </Link>
+                </DropdownMenuItem>
 
                 {productSlug && (
-                    <Link
-                        href={`/productos/${productSlug}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-background-secondary/60 transition-colors outline-none"
-                    >
-                        <RiExternalLinkLine className="w-4 h-4 text-muted-foreground/70" />
-                        <span>Ver en tienda</span>
-                    </Link>
+                    <DropdownMenuItem asChild>
+                        <Link href={`/productos/${productSlug}`} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink />
+                            Ver en tienda
+                        </Link>
+                    </DropdownMenuItem>
                 )}
 
                 <DropdownMenuSeparator />
@@ -51,5 +50,5 @@ export default function ProductMenuAction({ productId, productSlug }: Props) {
                 </div>
             </DropdownMenuContent>
         </DropdownMenu>
-    )
+    );
 }

@@ -1,6 +1,6 @@
-// File: frontend/components/admin/collections/ProductAssignmentPanel.tsx
-
 "use client";
+
+// File: frontend/components/admin/collections/ProductAssignmentPanel.tsx
 
 import { useTransition, useState, useCallback, useEffect } from "react";
 import { addProductsToCollectionAction } from "@/src/actions/collection-action";

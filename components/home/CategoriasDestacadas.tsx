@@ -17,9 +17,7 @@ export default function ClientCarouselCategorias({ categorias }: { categorias: C
     };
 
     return (
-        <section className="w-full max-w-screen-2xl mx-auto px-4 md:px-12">
-         
-
+        <div className="w-full">
             <Carousel
                 responsive={responsive}
                 infinite
@@ -68,6 +66,6 @@ export default function ClientCarouselCategorias({ categorias }: { categorias: C
                     </Link>
                 ))}
             </Carousel>
-        </section>
+        </div>
     );
 }

@@ -1,6 +1,6 @@
-// File: frontend/components/admin/collections/delete-button.tsx
-
 "use client";
+
+// File: frontend/components/admin/collections/delete-button.tsx
 
 import { useState, useTransition } from "react";
 import { deleteCollectionAction } from "@/src/actions/collection-action";

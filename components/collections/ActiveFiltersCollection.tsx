@@ -1,7 +1,8 @@
-// File: frontend/components/collections/ActiveFiltersCollection.tsx
-
 "use client";
 
+// File: frontend/components/collections/ActiveFiltersCollection.tsx
+
+import { Button } from "@/components/ui/button";
 import { useCollectionNav } from "./hooks/useCollectionNav";
 import { X, RotateCcw } from "lucide-react";
 
@@ -21,16 +22,16 @@ export default function ActiveFiltersCollection() {
     return (
         <div className="mb-6 select-none">
             <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] uppercase tracking-[0.08em] font-bold text-muted-foreground">
+                <span className="text-[11px] uppercase tracking-[0.08em] font-bold text-[var(--color-text-tertiary)]">
                     Filtros activos
                 </span>
-                <button
+                <Button variant="ghost"
                     onClick={clearFilters}
-                    className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-action-cta transition-colors duration-150 outline-none"
+                    className="flex items-center gap-1 text-[11px] font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-accent)] transition-colors duration-150 outline-none"
                 >
                     <RotateCcw className="w-3 h-3" />
                     Limpiar
-                </button>
+                </Button>
             </div>
 
             <div className="flex flex-wrap gap-1.5">
@@ -79,21 +80,21 @@ export default function ActiveFiltersCollection() {
                 })}
             </div>
 
-            <div className="mt-5 border-t border-border" />
+            <div className="mt-5 border-t border-[var(--color-border-subtle)]" />
         </div>
     );
 }
 
 function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
     return (
-        <button
+        <Button variant="ghost"
             onClick={onRemove}
-            className="group inline-flex items-center gap-2 pl-3 pr-2 py-1.5 text-[12px] font-medium text-foreground bg-background-secondary border border-border rounded-sm hover:border-muted-foreground hover:bg-background transition-colors duration-150 outline-none"
+            className="group inline-flex items-center gap-2 pl-3 pr-2 py-1.5 text-[12px] font-medium text-[var(--color-text-primary)] bg-[var(--color-bg-primary)]-secondary border border-[var(--color-border-subtle)] rounded-sm hover:border-muted-foreground hover:bg-[var(--color-bg-primary)] transition-colors duration-150 outline-none"
         >
             <span className="capitalize truncate max-w-[160px] leading-none">
                 {label}
             </span>
-            <X className="w-3 h-3 flex-shrink-0 text-muted-foreground group-hover:text-foreground transition-colors duration-150" />
-        </button>
+            <X className="w-3 h-3 flex-shrink-0 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)] transition-colors duration-150" />
+        </Button>
     );
 }

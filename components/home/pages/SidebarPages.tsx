@@ -2,12 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-    RiServiceLine, RiServiceFill,
-    RiFileShieldLine, RiFileShieldFill,
-    RiExternalLinkLine
-} from "react-icons/ri";
-import { MdCookie, MdOutlineCookie } from "react-icons/md";
+import { Cookie } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { ShieldCheck, Wrench } from "lucide-react";
 
 export default function SidebarPages() {
     const pathname = usePathname();
@@ -16,20 +13,20 @@ export default function SidebarPages() {
         {
             name: "Términos y Condiciones",
             href: "/terminos",
-            icon: RiServiceLine,
-            iconFill: RiServiceFill
+            icon: Wrench,
+            iconFill: Wrench
         },
         {
             name: "Política de privacidad",
             href: "/hc/politicas-de-privacidad",
-            icon: RiFileShieldLine,
-            iconFill: RiFileShieldFill
+            icon: ShieldCheck,
+            iconFill: ShieldCheck
         },
         {
             name: "Política de cookies",
             href: "/cookies",
-            icon: MdOutlineCookie,
-            iconFill: MdCookie
+            icon: Cookie,
+            iconFill: Cookie
         },
     ];
 
@@ -76,7 +73,7 @@ export default function SidebarPages() {
                             <span className="text-xs font-bold text-[var(--store-text)]">
                                 Centro de ayuda
                             </span>
-                            <RiExternalLinkLine className="w-4 h-4 text-[var(--store-text-muted)] group-hover:text-[var(--store-primary)] group-hover:rotate-12 transition-all" />
+                            <ExternalLink className="w-4 h-4 text-[var(--store-text-muted)] group-hover:text-[var(--store-primary)] group-hover:rotate-12 transition-all" />
                         </Link>
                     </div>
                 </nav>
@@ -109,7 +106,7 @@ export default function SidebarPages() {
                         href="/hc"
                         className="flex flex-col items-center justify-center gap-1 w-full h-full text-[var(--store-text-muted)] active:text-[var(--store-primary)]"
                     >
-                        <RiExternalLinkLine className="w-5 h-5" />
+                        <ExternalLink className="w-5 h-5" />
                         <span className="text-[9px] font-bold tracking-tight">Ayuda</span>
                     </Link>
                 </nav>

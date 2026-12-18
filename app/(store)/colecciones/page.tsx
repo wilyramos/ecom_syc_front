@@ -3,6 +3,10 @@ import Image from "next/image";
 import { getActiveCollections } from "@/src/services/collection-service";
 import type { Metadata } from "next";
 import type { Collection } from "@/src/schemas/collection.schema";
+import StoreSection from "@/components/store/StoreSection";
+import PageHeader from "@/components/store/PageHeader";
+import ProductGrid from "@/components/store/ProductGrid";
+import EmptyState from "@/components/store/EmptyState";
 
 export const metadata: Metadata = {
     title: "Colecciones | S&C Mobile",
@@ -15,7 +19,7 @@ function CollectionCard({ col }: { col: Collection }) {
     return (
         <Link
             href={`/colecciones/${col.slug}`}
-            className="group relative block aspect-[16/9] overflow-hidden rounded-lg border border-[var(--color-border-subtle)] transition-all duration-200 hover:shadow-md"
+            className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-[var(--store-border)] transition-shadow duration-300 hover:shadow-lg hover:shadow-black/5 md:aspect-[16/10]"
             style={{ backgroundColor: col.color ?? "var(--color-bg-secondary)" }}
         >
             {heroImage && (
@@ -29,25 +33,20 @@ function CollectionCard({ col }: { col: Collection }) {
                 />
             )}
 
-            {/* Gradiente sutil inferior para legibilidad del texto */}
+            {/* Gradiente inferior para legibilidad del texto */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
-            {/* Contenido superpuesto */}
-            <div className="absolute inset-0 flex flex-col justify-end p-3 z-10">
-                <div className="flex items-center gap-1.5 min-w-0">
+            <div className="absolute inset-0 z-10 flex flex-col justify-end p-3 md:p-4">
+                <div className="flex min-w-0 items-center gap-1.5">
                     {col.icon && (
-                        <span className="text-sm shrink-0" aria-hidden="true">
+                        <span className="shrink-0 text-sm" aria-hidden="true">
                             {col.icon}
                         </span>
                     )}
-                    <p className="text-sm font-bold text-white truncate leading-tight">
-                        {col.name}
-                    </p>
+                    <p className="truncate text-sm font-bold leading-tight text-white">{col.name}</p>
                 </div>
                 {col.description && (
-                    <p className="text-[11px] text-white/80 line-clamp-1 mt-0.5">
-                        {col.description}
-                    </p>
+                    <p className="mt-0.5 line-clamp-1 text-[11px] text-white/80">{col.description}</p>
                 )}
             </div>
         </Link>
@@ -58,25 +57,25 @@ export default async function CollectionsIndexPage() {
     const collections = await getActiveCollections();
 
     return (
-        <section className="container mx-auto px-4 md:px-6 max-w-[1440px] py-8 space-y-6">
-            <div>
-                <h1 className="text-2xl font-bold text-foreground mb-1">Colecciones</h1>
-                <p className="text-sm text-muted-foreground">
-                    Explora nuestras selecciones temáticas
-                </p>
-            </div>
+        <StoreSection className="min-h-[60vh]">
+            <PageHeader
+                breadcrumbs={[{ label: "Colecciones", href: "/colecciones" }]}
+                title="Colecciones"
+                description="Explora nuestras selecciones temáticas."
+            />
 
             {collections.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                    No hay colecciones disponibles por el momento.
-                </p>
+                <EmptyState
+                    title="Sin colecciones por ahora"
+                    description="No hay colecciones disponibles por el momento."
+                />
             ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {collections.map(col => (
+                <ProductGrid>
+                    {collections.map((col) => (
                         <CollectionCard key={col._id} col={col} />
                     ))}
-                </div>
+                </ProductGrid>
             )}
-        </section>
+        </StoreSection>
     );
 }

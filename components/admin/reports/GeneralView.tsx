@@ -1,7 +1,7 @@
 import { HeadingH3 } from "@/components/ui/Heading";
 import Link from "next/link";
-import { GoLinkExternal } from "react-icons/go";
 import renderSummaryItem from "./renderSummaryItem";
+import { ExternalLink } from "lucide-react";
 
 
 export default function GeneralView() {
@@ -28,7 +28,7 @@ export default function GeneralView() {
                         href="/admin/reports/orders"
                         className="text-gray-400 hover:text-gray-600 transition-colors"
                     >
-                        <GoLinkExternal size={18} />
+                        <ExternalLink size={18} />
                     </Link>
 
                     {/* Tooltip */}

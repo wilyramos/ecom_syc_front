@@ -1,6 +1,6 @@
-// File: components/admin/category/CategoryTable.tsx
-
 "use client";
+
+// File: components/admin/category/CategoryTable.tsx
 
 import type { CategoryListResponse, CategoryResponse } from "@/src/schemas/category.schema";
 import Link from "next/link";
@@ -82,8 +82,8 @@ export default function CategoryTable({ categories }: Props) {
                                     <TableRow>
                                         <TableHead className="pl-5">Subcategoría</TableHead>
                                         <TableHead>Descripción</TableHead>
-                                        <TableHead>Estado</TableHead>
-                                        <TableHead className="text-right pr-5">Acciones</TableHead>
+                                        <TableHead className="w-[120px]">Estado</TableHead>
+                                        <TableHead className="w-[90px] text-right pr-5">Acciones</TableHead>
                                     </TableRow>
                                 </TableHeader>
 
@@ -116,7 +116,7 @@ function SubcategoryRow({ sub }: { sub: CategoryResponse }) {
     return (
         <TableRow>
             <TableCell className="pl-5 font-medium">{sub.nombre}</TableCell>
-            <TableCell className="text-muted-foreground text-sm">
+            <TableCell className="max-w-xs whitespace-normal break-words text-muted-foreground text-sm">
                 {sub.descripcion || "—"}
             </TableCell>
             <TableCell>

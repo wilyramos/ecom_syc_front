@@ -1,12 +1,17 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
 import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createPurchaseAction } from "@/actions/pos/add-purchase-action";
 import { toast } from "sonner";
 import { usePurchaseStore, PurchaseItem } from "@/src/store/purchaseStore";
 import Image from "next/image";
-import { MdDelete } from "react-icons/md";
+import { Trash2 } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function NewPurchaseForm() {
     const router = useRouter();
@@ -75,99 +80,83 @@ export default function NewPurchaseForm() {
 
                 {/* Tabla de productos */}
                 <div className="overflow-x-auto">
-                    <table className="w-full border-collapse  text-sm">
-                        <thead className="bg-sky-100">
-                            <tr className="">
-                                <th className=" px-2 py-1 text-left roun">#</th>
-                                <th className=" px-2 py-1 text-left">Producto</th>
-                                <th className=" px-2 py-1 text-center">Cantidad</th>
-                                <th className=" px-2 py-1 text-center">Costo U.</th>
-                                <th className=" px-2 py-1 text-center">Total</th>
-                                <th className=" px-2 py-1 text-center">Acción</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead className="w-12">#</TableHead>
+                                <TableHead>Producto</TableHead>
+                                <TableHead className="text-center">Cantidad</TableHead>
+                                <TableHead className="text-center">Costo U.</TableHead>
+                                <TableHead className="text-center">Total</TableHead>
+                                <TableHead className="text-center">Acción</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
                             {items.length > 0 ? (
                                 items.map((item, i) => (
-                                    <tr key={item.productId} className="hover:bg-gray-50 border-b-1 border-slate-200">
-                                        <td className=" px-2 py-1">{i + 1}</td>
-                                        <td className=" px-2 py-1 flex items-center gap-2">
-                                            {item.imagen ? (
-                                                <Image
-                                                    src={item.imagen}
-                                                    alt={item.nombre}
-                                                    width={30}
-                                                    height={30}
-                                                    className="rounded"
-                                                />
-                                            ) : (
-                                                <div className="w-8 h-8 bg-gray-200 rounded flex items-center justify-center text-gray-400 text-xs">
-                                                    N/A
-                                                </div>
-                                            )}
-                                            <span className="font-medium">{item.nombre}</span>
-                                        </td>
-                                        <td className=" px-2 py-1 text-center">
-                                            <input
+                                    <TableRow key={item.productId}>
+                                        <TableCell>{i + 1}</TableCell>
+                                        <TableCell>
+                                            <div className="flex items-center gap-3">
+                                                {item.imagen ? (
+                                                    <Image src={item.imagen} alt={item.nombre} width={30} height={30} className="rounded-md border" />
+                                                ) : (
+                                                    <Badge variant="outline" className="size-8 justify-center p-0 text-[9px]">N/A</Badge>
+                                                )}
+                                                <span className="font-medium">{item.nombre}</span>
+                                            </div>
+                                        </TableCell>
+                                        <TableCell className="text-center">
+                                            <Input
                                                 type="number"
                                                 min={1}
                                                 value={item.cantidad}
-                                                onChange={(e) =>
-                                                    handleItemChange(item, "cantidad", Number(e.target.value))
-                                                }
-                                                className="w-16 border rounded px-1 py-0.5 text-center"
+                                                onChange={(e) => handleItemChange(item, "cantidad", Number(e.target.value))}
+                                                className="mx-auto w-20 text-center"
                                             />
-                                        </td>
-                                        <td className=" px-2 py-1 text-center">
-                                            <input
+                                        </TableCell>
+                                        <TableCell className="text-center">
+                                            <Input
                                                 type="number"
                                                 value={item.costo || ""}
-                                                onChange={(e) =>
-                                                    updateItem(
-                                                        item.productId,
-                                                        item.cantidad,
-                                                        Number(e.target.value) || 0
-                                                    )
-                                                }
+                                                onChange={(e) => updateItem(item.productId, item.cantidad, Number(e.target.value) || 0)}
                                                 placeholder="0.00"
-                                                className="w-20 border rounded px-1 py-0.5 text-center"
+                                                className="mx-auto w-24 text-center"
                                             />
-                                        </td>
-                                        <td className=" px-2 py-1 text-center">
-                                            <input
+                                        </TableCell>
+                                        <TableCell className="text-center">
+                                            <Input
                                                 type="number"
                                                 step="0.01"
                                                 value={item.total || ""}
-                                                onChange={(e) =>
-                                                    handleItemChange(item, "total", Number(e.target.value))
-                                                }
+                                                onChange={(e) => handleItemChange(item, "total", Number(e.target.value))}
                                                 placeholder="0.00"
-                                                className="w-24 border rounded px-1 py-0.5 text-center"
+                                                className="mx-auto w-28 text-center"
                                             />
-                                        </td>
-                                        <td className=" px-2 py-1 text-center">
-                                            <button
+                                        </TableCell>
+                                        <TableCell className="text-center">
+                                            <Button
                                                 type="button"
+                                                variant="ghost"
+                                                size="icon-sm"
+                                                aria-label={"Quitar " + item.nombre}
                                                 onClick={() => removeItem(item.productId)}
-                                                className="text-red-500 hover:text-red-600"
+                                                className="text-destructive hover:text-destructive"
                                             >
-                                                <MdDelete />
-                                            </button>
-                                        </td>
-                                    </tr>
+                                                <Trash2 />
+                                            </Button>
+                                        </TableCell>
+                                    </TableRow>
                                 ))
                             ) : (
-                                <tr>
-                                    <td
-                                        colSpan={6}
-                                        className=" px-2 py-6 text-center text-gray-400 italic"
-                                    >
+                                <TableRow>
+                                    <TableCell colSpan={6} className="py-6 text-center italic text-muted-foreground">
                                         No hay productos agregados
-                                    </td>
-                                </tr>
+                                    </TableCell>
+                                </TableRow>
                             )}
-                        </tbody>
-                    </table>
+                        </TableBody>
+                    </Table>
                 </div>
 
                 {/* Total general */}
@@ -180,9 +169,9 @@ export default function NewPurchaseForm() {
 
                 {/* Proveedor */}
                 <div className="pt-4 border-t">
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <Label className="block text-sm font-medium text-gray-700 mb-1">
                         Proveedor
-                    </label>
+                    </Label>
                     <input
                         type="text"
                         value={supplier}

@@ -13,8 +13,8 @@ export default function PaymentMethodsAccordion({ order }: { order: TOrderPopula
     const itemBaseClass = "group border border-[var(--color-border-subtle)] rounded-xl bg-transparent overflow-hidden transition-all duration-300";
     const triggerClass = "px-5 py-5 hover:no-underline hover:bg-[var(--color-bg-secondary)] transition-colors";
     const contentClass = "border-t border-[var(--color-border-subtle)] bg-transparent";
-    const textTitleClass = "text-sm font-semibold text-foreground";
-    const textSubtitleClass = "text-xs text-muted-foreground font-medium mt-0.5";
+    const textTitleClass = "text-sm font-semibold text-[var(--color-text-primary)]";
+    const textSubtitleClass = "text-xs text-[var(--color-text-tertiary)] font-medium mt-0.5";
     return (
         <section className="w-full">
             <p className="text-sm text-[var(--store-text-muted)] mb-4">

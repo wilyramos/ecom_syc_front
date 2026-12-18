@@ -1,6 +1,7 @@
-// File: src/components/banner/CarouselArrow.tsx
 "use client";
 
+// File: src/components/banner/CarouselArrow.tsx
+import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +12,7 @@ interface ArrowProps {
 
 export function CarouselArrow({ onClick, direction }: ArrowProps) {
     return (
-        <button
+        <Button variant="ghost"
             onClick={onClick}
             className={cn(
                 "absolute top-1/2 -translate-y-1/2 z-20",
@@ -29,6 +30,6 @@ export function CarouselArrow({ onClick, direction }: ArrowProps) {
                     <ChevronRight strokeWidth={1} className="w-10 h-10 md:w-14 md:h-14 transition-transform duration-500 group-hover:translate-x-1" />
                 )}
             </div>
-        </button>
+        </Button>
     );
 }

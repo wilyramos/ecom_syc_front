@@ -3,6 +3,8 @@ import ProductDetails from '@/components/home/product/ProductDetails';
 import ProductosRelated from '@/components/home/product/ProductosRelated';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import RecentViewed from '@/components/home/product/RecentViewed';
+import StoreContainer from '@/components/store/StoreContainer';
+import EmptyState from '@/components/store/EmptyState';
 import type { ProductWithCategoryResponse } from '@/src/schemas';
 import { routes } from "@/lib/routes";
 
@@ -14,10 +16,12 @@ export default async function ProductPageServer({ producto }: Props) {
 
     if (!producto) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[50vh] text-center py-10 space-y-4">
-                <h1 className="text-2xl font-bold text-[var(--store-text)]">Producto no encontrado</h1>
-                <p className="text-[var(--store-text-muted)]">El producto que buscas no existe o ha sido retirado.</p>
-            </div>
+            <StoreContainer className="py-24">
+                <EmptyState
+                    title="Producto no encontrado"
+                    description="El producto que buscas no existe o ha sido retirado."
+                />
+            </StoreContainer>
         );
     }
 
@@ -63,30 +67,21 @@ export default async function ProductPageServer({ producto }: Props) {
                 {producto.nombre} - S&C Mobile, tu tienda de confianza en Cañete para celulares y accesorios
             </h1>
 
-            <section className="container mx-auto px-4 md:px-12 pt-8 md:pt-12">
-                {/* Navegación de migas de pan */}
+            <StoreContainer as="section" className="pt-4 md:pt-6 pb-6 md:pb-8">
                 <Breadcrumbs
                     items={breadcrumbSegments}
-                    current={producto.nombre} // El nombre del producto es el último nivel (texto no clicable)
+                    current={producto.nombre}
+                    className="px-0 mb-6 md:mb-8"
                 />
 
-                <div className="flex flex-col lg:flex-row gap-12">
-                    <div className="w-full">
-                        <ProductDetails producto={producto} />
-                    </div>
+                <ProductDetails producto={producto} />
+            </StoreContainer>
 
-                </div>
-            </section>
+            {/* Productos relacionados (StoreSection propia) */}
+            <ProductosRelated slug={producto.slug} />
 
-            {/* Productos Relacionados (Por Línea/Marca) */}
-            <section className="container mx-auto px-4 md:px-12 py-4 ">
-                <ProductosRelated slug={producto.slug} />
-            </section>
-
-            {/* Vistos Recientemente (Client Component) */}
-            <section className="container mx-auto px-4 md:px-12 py-4 border-t border-[var(--color-border-subtle)]">
-                <RecentViewed currentProduct={producto} />
-            </section>
+            {/* Vistos recientemente (StoreSection propia, Client Component) */}
+            <RecentViewed currentProduct={producto} />
         </>
     );
 }

@@ -25,16 +25,16 @@ export default function Pagination({
 
     return (
         <div className="flex justify-center md:justify-end mt-8">
-            <nav className="flex items-center gap-1 rounded-full bg-white/70 backdrop-blur
-                      px-2 py-1 shadow-sm border border-gray-200">
+            <nav className="flex items-center gap-1 rounded-full bg-[var(--color-bg-primary)]/70 backdrop-blur
+                      px-2 py-1 shadow-sm border border-[var(--color-border-subtle)]">
 
                 {/* Prev */}
                 {currentPage > 1 && (
                     <Link
                         href={{ pathname, query: getQuery(currentPage - 1) }}
                         className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center
-                       rounded-full text-gray-500 hover:bg-gray-100
-                       hover:text-black transition"
+                       rounded-full text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)]
+                       hover:text-[var(--color-text-primary)] transition"
                     >
                         ‹
                     </Link>
@@ -51,8 +51,8 @@ export default function Pagination({
                             className={`flex items-center justify-center rounded-full font-medium transition
                 h-8 w-8 text-xs md:h-9 md:w-9 md:text-sm
                 ${isActive
-                                    ? "bg-black text-white shadow"
-                                    : "text-gray-500 hover:bg-gray-100 hover:text-black"
+                                    ? "bg-[var(--color-bg-inverse)] text-white shadow"
+                                    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)]"
                                 }`}
                         >
                             {page}
@@ -65,8 +65,8 @@ export default function Pagination({
                     <Link
                         href={{ pathname, query: getQuery(currentPage + 1) }}
                         className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center
-                       rounded-full text-gray-500 hover:bg-gray-100
-                       hover:text-black transition"
+                       rounded-full text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)]
+                       hover:text-[var(--color-text-primary)] transition"
                     >
                         ›
                     </Link>

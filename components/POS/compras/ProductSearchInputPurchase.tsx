@@ -1,11 +1,11 @@
-//File: frontend/components/POS/compras/ProductSearchInputPurchase.tsx
-
 "use client";
+
+//File: frontend/components/POS/compras/ProductSearchInputPurchase.tsx
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import { useDebouncedCallback } from "use-debounce";
-import { FiSearch } from "react-icons/fi";
+import { Search } from "lucide-react";
 
 export default function ProductSearchInputPurchase() {
 
@@ -46,7 +46,7 @@ export default function ProductSearchInputPurchase() {
                     }}
                     className="w-full bg-gray-100 py-2 pl-10 pr-4 focus:outline-none placeholder:font-bold placeholder:text-sm"
                 />
-                <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
             </div>
         </div>
     );

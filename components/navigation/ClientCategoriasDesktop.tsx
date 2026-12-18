@@ -87,7 +87,7 @@ export default function ClientCategoriasDesktop({
                             <NavigationMenuLink asChild>
                                 <Link
                                     href={`/colecciones/${col.slug}`}
-                                    className="group flex items-center flex-row gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-background-secondary/60"
+                                    className="group flex items-center flex-row gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-[var(--color-bg-primary)]-secondary/60"
                                     style={hasCustomColor ? {
                                         color: customColor,
                                         "--collection-hover-color": customColor,
@@ -97,7 +97,7 @@ export default function ClientCategoriasDesktop({
                                 >
                                     {/* Icono / Imagen forzado al lado izquierdo en la misma línea */}
                                     <div
-                                        className="w-5 h-5 rounded-md flex-shrink-0 overflow-hidden border border-border/60 flex items-center justify-center bg-background transition-transform group-hover:scale-105"
+                                        className="w-5 h-5 rounded-md flex-shrink-0 overflow-hidden border border-[var(--color-border-subtle)]/60 flex items-center justify-center bg-[var(--color-bg-primary)] transition-transform group-hover:scale-105"
                                         style={hasCustomColor ? { borderColor: customColor } : undefined}
                                     >
                                         {col.image ? (
@@ -154,9 +154,9 @@ function ListItem({
             <NavigationMenuLink asChild>
                 <Link
                     href={href}
-                    className="group flex items-center gap-1 transition-colors hover:bg-background-secondary"
+                    className="group flex items-center gap-1 transition-colors hover:bg-[var(--color-bg-primary)]-secondary"
                 >
-                    <div className="relative w-7 h-7 flex-shrink-0 bg-background overflow-hidden border border-border rounded transition-colors">
+                    <div className="relative w-7 h-7 flex-shrink-0 bg-[var(--color-bg-primary)] overflow-hidden border border-[var(--color-border-subtle)] rounded transition-colors">
                         {image ? (
                             <Image
                                 src={image}
@@ -168,12 +168,12 @@ function ListItem({
                                 unoptimized
                             />
                         ) : (
-                            <div className="w-full h-full flex items-center justify-center text-muted-foreground opacity-30 text-[7px] font-bold">
+                            <div className="w-full h-full flex items-center justify-center text-[var(--color-text-tertiary)] opacity-30 text-[7px] font-bold">
                                 GP
                             </div>
                         )}
                     </div>
-                    <span className="text-[13px] font-medium text-foreground truncate group-hover:text-primary transition-colors">
+                    <span className="text-[13px] font-medium text-[var(--color-text-primary)] truncate group-hover:text-primary transition-colors">
                         {title}
                     </span>
                 </Link>

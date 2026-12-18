@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react';
 import { Play } from 'lucide-react';
+import StoreSection from '@/components/store/StoreSection';
 
 export default function VideosSection() {
   const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
@@ -36,7 +37,7 @@ export default function VideosSection() {
   };
 
   return (
-    <section className="w-full max-w-screen-2xl mx-auto px-4 md:px-12">
+    <StoreSection>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
         {videos.map((video) => {
           const isPlaying = !!playingVideos[video.id];
@@ -45,7 +46,7 @@ export default function VideosSection() {
             <div key={video.id} className="flex flex-col gap-3 group">
               {/* Contenedor del Video */}
               <div
-                className="aspect-video rounded-2xl overflow-hidden relative cursor-pointer bg-[var(--color-bg-secondary)] shadow-sm border border-gray-100 transition-all duration-300 group-hover:shadow-md"
+                className="aspect-video rounded-2xl overflow-hidden relative cursor-pointer bg-[var(--color-bg-secondary)] shadow-sm border border-[var(--store-border)] transition-all duration-300 group-hover:shadow-md"
                 onClick={() => !isPlaying && handlePlayVideo(video.id)}
               >
                 <video
@@ -64,8 +65,8 @@ export default function VideosSection() {
 
                 {/* Play Overlay */}
                 {!isPlaying && (
-                  <div className="absolute inset-0 bg-black/10 flex items-center justify-center transition-all duration-300 group-hover:bg-black/20 z-10">
-                    <div className="w-16 h-16 rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md flex items-center justify-center shadow-md transform transition-all duration-300 group-hover:scale-105 group-hover:bg-white/20 group-hover:border-white/50">
+                  <div className="absolute inset-0 bg-[var(--color-bg-inverse)]/10 flex items-center justify-center transition-all duration-300 group-hover:bg-[var(--color-bg-inverse)]/20 z-10">
+                    <div className="w-16 h-16 rounded-full border border-[var(--color-border-subtle)]/30 bg-[var(--color-bg-primary)]/10 text-white backdrop-blur-md flex items-center justify-center shadow-md transform transition-all duration-300 group-hover:scale-105 group-hover:bg-[var(--color-bg-primary)]/20 group-hover:border-[var(--color-border-subtle)]/50">
                       <Play size={24} fill="currentColor" className="ml-1" />
                     </div>
                   </div>
@@ -80,6 +81,6 @@ export default function VideosSection() {
           );
         })}
       </div>
-    </section>
+    </StoreSection>
   );
 }

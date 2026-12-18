@@ -22,7 +22,8 @@ export default async function pageProductosPOS({ searchParams }: { searchParams:
     });
 
     return (
-        <>
+        <div className="flex flex-col gap-6">
+            <h1 className="text-2xl font-semibold tracking-tight">Productos</h1>
             {/* <ProductSearchInput /> */}
             <ProductsTablePOS products={productsData} />
             <div className="pt-2">
@@ -33,6 +34,6 @@ export default async function pageProductosPOS({ searchParams }: { searchParams:
                     pathname={`/pos/productos?page=${currentPage}&limit=${itemsPerPage}`}
                 />
             </div>
-        </>
+        </div>
     )
 }

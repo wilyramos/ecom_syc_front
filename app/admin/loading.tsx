@@ -1,10 +1,5 @@
-import React from 'react'
-import SpinnerLoading from '@/components/ui/SpinnerLoading'
+import { AdminPageSkeleton } from "@/components/skeletons/admin-page-skeleton";
 
-export default function loading() {
-    return (
-        <div>
-            <SpinnerLoading />
-        </div>
-    )
+export default function Loading() {
+    return <AdminPageSkeleton variant="dashboard" />;
 }

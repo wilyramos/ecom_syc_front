@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useForm, Controller } from 'react-hook-form'
 import { useCheckoutStore } from '@/src/store/checkoutStore'
 import type { CheckoutRegister, User } from '@/src/schemas'
-import ErrorMessage from '../ui/ErrorMessage'
+import { FieldError } from '@/components/ui/field'
 import { EditUserAction } from '@/actions/user/edit-user-action'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
@@ -80,7 +80,7 @@ export default function IdentificacionForm({ user }: Props) {
                         placeholder="Escribe tu nombre"
                     />
                     <div className="h-6 overflow-hidden">
-                        {errors.nombre && <ErrorMessage>Campo requerido</ErrorMessage>}
+                        {errors.nombre && <FieldError>Campo requerido</FieldError>}
                     </div>
                 </div>
 
@@ -94,7 +94,7 @@ export default function IdentificacionForm({ user }: Props) {
                         placeholder="Escribe tus apellidos"
                     />
                     <div className="h-6 overflow-hidden">
-                        {errors.apellidos && <ErrorMessage>Campo requerido</ErrorMessage>}
+                        {errors.apellidos && <FieldError>Campo requerido</FieldError>}
                     </div>
                 </div>
             </div>
@@ -134,7 +134,7 @@ export default function IdentificacionForm({ user }: Props) {
                         placeholder="00000000"
                     />
                     <div className="h-6 overflow-hidden">
-                        {errors.numeroDocumento && <ErrorMessage>Documento inválido</ErrorMessage>}
+                        {errors.numeroDocumento && <FieldError>Documento inválido</FieldError>}
                     </div>
                 </div>
             </div>
@@ -150,7 +150,7 @@ export default function IdentificacionForm({ user }: Props) {
                     placeholder="999999999"
                 />
                 <div className="h-6 overflow-hidden">
-                    {errors.telefono && <ErrorMessage>9 dígitos numéricos</ErrorMessage>}
+                    {errors.telefono && <FieldError>9 dígitos numéricos</FieldError>}
                 </div>
             </div>
 

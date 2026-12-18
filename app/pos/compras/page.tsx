@@ -1,8 +1,7 @@
 import { getPurchases } from "@/src/services/purchases";
 import ComprasTable from "@/components/POS/compras/ComprasTable";
-import Pagination from "@/components/ui/Pagination";
+import Pagination from "@/components/ui/data-pagination";
 import Link from "next/link";
-import { HeadingH2 } from "@/components/ui/Heading";
 
 type SearchParams = Promise<{
     page?: string;
@@ -34,7 +33,7 @@ export default async function ComprasPage({ searchParams }: { searchParams: Sear
     return (
         <div>
             <div className="flex justify-between items-center border-b pb-2 border-gray-300">
-                <HeadingH2>Compras</HeadingH2>
+                <h1 className="text-2xl font-semibold tracking-tight">Compras</h1>
 
                 <div>
                     <Link href="/pos/compras/new" className="bg-rose-600 text-white px-4 py-2 rounded-2xl hover:bg-rose-700 transition font-bold">

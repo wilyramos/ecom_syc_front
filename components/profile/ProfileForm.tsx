@@ -30,14 +30,14 @@ export default function ProfileForm({ user }: { user: User }) {
 
     if (!user) {
         return (
-            <div className="bg-white p-8 rounded-2xl shadow-lg max-w-3xl mx-auto">
+            <div className="bg-[var(--color-bg-primary)] p-8 rounded-2xl shadow-lg max-w-3xl mx-auto">
                 <p className="text-red-500">No se ha encontrado el usuario.</p>
             </div>
         );
     }
 
     return (
-        <div className="bg-white p-8 max-w-3xl mx-auto">
+        <div className="bg-[var(--color-bg-primary)] p-8 max-w-3xl mx-auto">
             <form 
                 className="grid grid-cols-1 md:grid-cols-2 gap-6"
                 noValidate
@@ -45,7 +45,7 @@ export default function ProfileForm({ user }: { user: User }) {
             >
                 {/* Nombre */}
                 <div className="flex flex-col gap-1">
-                    <Label htmlFor="nombre" className="text-sm text-gray-600 font-old">Nombre</Label>
+                    <Label htmlFor="nombre" className="text-sm text-[var(--color-text-secondary)] font-old">Nombre</Label>
                     <Input
                         type="text"
                         id="nombre"
@@ -56,7 +56,7 @@ export default function ProfileForm({ user }: { user: User }) {
 
                 {/* Apellidos */}
                 <div className="flex flex-col gap-1">
-                    <Label htmlFor="apellidos" className="text-sm text-gray-600 font-old">Apellidos</Label>
+                    <Label htmlFor="apellidos" className="text-sm text-[var(--color-text-secondary)] font-old">Apellidos</Label>
                     <Input
                         type="text"
                         id="apellidos"
@@ -67,7 +67,7 @@ export default function ProfileForm({ user }: { user: User }) {
 
                 {/* Tipo de documento */}
                 <div className="flex flex-col gap-1 w-full">
-                    <Label htmlFor="tipoDocumento" className="text-sm text-gray-600 font-old">Tipo de documento</Label>
+                    <Label htmlFor="tipoDocumento" className="text-sm text-[var(--color-text-secondary)] font-old">Tipo de documento</Label>
                     <Select name="tipoDocumento" defaultValue={user?.tipoDocumento || "DNI"} >
                         <SelectTrigger className="w-full">
                             <SelectValue placeholder="Seleccionar" />
@@ -82,7 +82,7 @@ export default function ProfileForm({ user }: { user: User }) {
 
                 {/* Número de documento */}
                 <div className="flex flex-col gap-1">
-                    <Label htmlFor="numeroDocumento" className="text-sm text-gray-600 font-old">Número de documento</Label>
+                    <Label htmlFor="numeroDocumento" className="text-sm text-[var(--color-text-secondary)] font-old">Número de documento</Label>
                     <Input
                         type="text"
                         id="numeroDocumento"
@@ -93,7 +93,7 @@ export default function ProfileForm({ user }: { user: User }) {
 
                 {/* Teléfono */}
                 <div className="flex flex-col gap-1">
-                    <Label htmlFor="telefono" className="text-sm text-gray-600 font-old">Teléfono</Label>
+                    <Label htmlFor="telefono" className="text-sm text-[var(--color-text-secondary)] font-old">Teléfono</Label>
                     <Input
                         type="text"
                         id="telefono"
@@ -104,7 +104,7 @@ export default function ProfileForm({ user }: { user: User }) {
 
                 {/* Email */}
                 <div className="flex flex-col gap-1">
-                    <Label htmlFor="email" className="text-sm text-gray-600 font-old">Email</Label>
+                    <Label htmlFor="email" className="text-sm text-[var(--color-text-secondary)] font-old">Email</Label>
                     <Input
                         type="email"
                         id="email"

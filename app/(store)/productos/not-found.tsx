@@ -5,40 +5,40 @@ import { Store, Home } from 'lucide-react';
 
 export default function NotFound() {
     return (
-        <main className="max-w-screen-2xl mx-auto px-4 py-2">
+        <div className="max-w-screen-2xl mx-auto px-4 py-2">
 
-            <div className="flex items-center text-sm text-gray-500 pb-2">
-                <Link href="/" className="hover:text-gray-900">Inicio</Link>
+            <div className="flex items-center text-sm text-[var(--color-text-secondary)] pb-2">
+                <Link href="/" className="hover:text-[var(--color-text-primary)]">Inicio</Link>
                 <span className="mx-2">/</span>
-                <Link href="/productos" className="hover:text-gray-900">Productos</Link>
+                <Link href="/catalogo" className="hover:text-[var(--color-text-primary)]">Productos</Link>
                 <span className="mx-2">/</span>
-                <span className="text-gray-900 font-medium">No encontrado</span>
+                <span className="text-[var(--color-text-primary)] font-medium">No encontrado</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
 
                 <div className="md:col-span-3">
-                    <div className="w-full aspect-square md:aspect-video bg-white">
-                        <span className="text-sm font-medium uppercase tracking-wider text-gray-300 flex items-center justify-center h-full">
+                    <div className="w-full aspect-square md:aspect-video bg-[var(--color-bg-primary)]">
+                        <span className="text-sm font-medium uppercase tracking-wider text-[var(--color-text-tertiary)] flex items-center justify-center h-full">
                             image not found
                         </span>
                     </div>
                 </div>
 
                 <div className="md:col-span-2">
-                    <div className="bg-white p-4 h-full flex flex-col">
+                    <div className="bg-[var(--color-bg-primary)] p-4 h-full flex flex-col">
 
                         <header className="border-b pb-4 space-y-2">
                             <div className="flex justify-between text-xs uppercase">
-                                <span className="font-bold text-gray-600">S&C Mobile</span>
-                                <span className="text-gray-400">ERROR: 404</span>
+                                <span className="font-bold text-[var(--color-text-secondary)]">S&C Mobile</span>
+                                <span className="text-[var(--color-text-tertiary)]">ERROR: 404</span>
                             </div>
 
-                            <h1 className="text-xl font-medium text-gray-800">
+                            <h1 className="text-xl font-medium text-[var(--color-text-primary)]">
                                 Este producto no está disponible
                             </h1>
 
-                            <p className="text-3xl text-gray-300">
+                            <p className="text-3xl text-[var(--color-text-tertiary)]">
                                 <span className="text-sm mr-1">S/</span>--.--
                             </p>
 
@@ -47,15 +47,15 @@ export default function NotFound() {
                             </span>
                         </header>
 
-                        <p className="text-sm text-gray-600 py-4">
+                        <p className="text-sm text-[var(--color-text-secondary)] py-4">
                             Puede que el enlace sea incorrecto o que el producto haya sido retirado.
                         </p>
 
                         <div className="mt-auto space-y-3 pt-4">
-                            <p className="text-sm font-medium text-gray-700">Te sugerimos:</p>
+                            <p className="text-sm font-medium text-[var(--color-text-secondary)]">Te sugerimos:</p>
 
                             <div className="flex flex-col sm:flex-row gap-3">
-                                <Link href="/productos" className="flex-1">
+                                <Link href="/catalogo" className="flex-1">
                                     <Button
                                         variant="default"
                                         size="sm"
@@ -82,6 +82,6 @@ export default function NotFound() {
                     </div>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

@@ -1,5 +1,6 @@
-// frontend/src/components/MercadoPagoProvider.tsx
 "use client";
+
+// frontend/src/components/MercadoPagoProvider.tsx
 import { initMercadoPago } from "@mercadopago/sdk-react";
 import { useEffect } from "react";
 import { useRef } from "react";

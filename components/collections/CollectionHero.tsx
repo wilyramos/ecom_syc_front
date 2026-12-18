@@ -1,10 +1,12 @@
-//File: frontend/components/collections/CollectionHero.tsx
-
 "use client";
+
+//File: frontend/components/collections/CollectionHero.tsx
 
 import Image from "next/image";
 import Link from "next/link";
 import type { CatalogResponse } from "@/src/schemas/catalog";
+import StoreContainer from "@/components/store/StoreContainer";
+import { cn } from "@/lib/utils";
 
 interface Props {
     context: CatalogResponse["context"];
@@ -13,11 +15,11 @@ interface Props {
 export default function CollectionHero({ context }: Props) {
     const { collectionName, collectionDesc, collectionImage, collectionColor, collectionIcon } = context;
     const hasImage = Boolean(collectionImage);
-    
-    // Nueva lógica: Determinar si el fondo es oscuro para saber qué color de texto usar
-    // Si no hay imagen, el texto debe ser oscuro sobre fondos claros. 
-    const textColorClass = hasImage ? "text-white" : "text-foreground";
-    const subtextColorClass = hasImage ? "text-white/80" : "text-muted-foreground";
+
+    // Con imagen el texto va en blanco sobre degradado oscuro; sin imagen, en oscuro sobre el color de la colección
+    const titleClass = hasImage ? "text-white" : "text-[var(--color-text-primary)]";
+    const subtextClass = hasImage ? "text-white/80" : "text-[var(--color-text-secondary)]";
+    const navClass = hasImage ? "text-white/70" : "text-[var(--color-text-tertiary)]";
 
     return (
         <div className="relative w-full overflow-hidden" style={{ minHeight: "220px" }}>
@@ -31,29 +33,36 @@ export default function CollectionHero({ context }: Props) {
                     sizes="100vw"
                 />
             ) : (
-                <div 
-                    className="absolute inset-0" 
-                    style={{ backgroundColor: collectionColor || "#f4f4f5" }} 
+                <div
+                    className="absolute inset-0"
+                    style={{ backgroundColor: collectionColor || "var(--color-bg-secondary)" }}
                 />
             )}
 
             {hasImage && <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />}
 
-            <div className="relative z-10 container mx-auto px-4 py-12 flex flex-col justify-end gap-2" style={{ minHeight: "220px" }}>
-                <nav className={`flex items-center gap-1.5 text-xs ${hasImage ? "text-white/70" : "text-muted-foreground"}`}>
-                    <Link href="/" className="hover:text-action-cta transition-colors">Inicio</Link> / 
-                    <Link href="/colecciones" className="hover:text-action-cta transition-colors">Colecciones</Link> / 
-                    <span className={`font-medium ${textColorClass}`}>{collectionName}</span>
+            <StoreContainer
+                className="relative z-10 flex flex-col justify-end gap-2 py-10 md:py-14"
+                style={{ minHeight: "220px" }}
+            >
+                <nav aria-label="Breadcrumb" className={cn("flex flex-wrap items-center gap-1.5 text-xs", navClass)}>
+                    <Link href="/" className="transition-colors hover:text-[var(--color-accent)]">Inicio</Link>
+                    <span aria-hidden="true">/</span>
+                    <Link href="/colecciones" className="transition-colors hover:text-[var(--color-accent)]">Colecciones</Link>
+                    <span aria-hidden="true">/</span>
+                    <span className={cn("font-medium", titleClass)} aria-current="page">{collectionName}</span>
                 </nav>
-                
+
                 <div className="flex items-center gap-3">
-                    {collectionIcon && <span className="text-4xl">{collectionIcon}</span>}
-                    <h1 className={`text-4xl md:text-5xl font-bold tracking-tight ${textColorClass}`}>
+                    {collectionIcon && <span className="text-4xl" aria-hidden="true">{collectionIcon}</span>}
+                    <h1 className={cn("text-3xl md:text-5xl font-bold tracking-tight leading-tight", titleClass)}>
                         {collectionName}
                     </h1>
                 </div>
-                {collectionDesc && <p className={`max-w-xl text-sm md:text-base ${subtextColorClass}`}>{collectionDesc}</p>}
-            </div>
+                {collectionDesc && (
+                    <p className={cn("max-w-xl text-sm md:text-base", subtextClass)}>{collectionDesc}</p>
+                )}
+            </StoreContainer>
         </div>
     );
 }

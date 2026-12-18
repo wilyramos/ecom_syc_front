@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import ResetPasswordForm from './ResetPasswordForm'
 import { useSearchParams } from 'next/navigation'
+import { Spinner } from '@/components/ui/spinner'
 
 export default function PasswordResetHandler() {
   const searchParams = useSearchParams()
@@ -18,7 +19,7 @@ export default function PasswordResetHandler() {
   if (isLoading) {
     return (
       <div className="text-center text-white mt-10">
-        <p className="text-gray-400 animate-pulse">Cargando...</p>
+        <Spinner className="mx-auto size-8" aria-label="Cargando" />
       </div>
     )
   }
@@ -26,7 +27,7 @@ export default function PasswordResetHandler() {
   if (!token) {
     return (
       <div className="text-center text-white mt-10">
-        <p className="text-gray-400">No se proporcionó un token válido en la URL.</p>
+        <p className="text-[var(--color-text-tertiary)]">No se proporcionó un token válido en la URL.</p>
       </div>
     )
   }

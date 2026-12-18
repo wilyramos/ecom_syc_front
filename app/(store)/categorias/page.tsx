@@ -1,9 +1,10 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { getAllSubcategories } from "@/src/services/categorys";
 import CategoryCard from "@/components/category/category-card";
-import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import Link from "next/link";
-import React from "react";
+import StoreSection from "@/components/store/StoreSection";
+import PageHeader from "@/components/store/PageHeader";
+import SectionHeader from "@/components/store/SectionHeader";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -25,68 +26,51 @@ export default async function CategoriesPage() {
         itemListElement: subcategories.map((c, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            url: `${process.env.NEXT_PUBLIC_BASE_URL}/categoria/${c.slug}`,
+            url: `${process.env.NEXT_PUBLIC_BASE_URL}${routes.catalog({ category: c.slug })}`,
         })),
     };
 
+    const sortedIndex = [...subcategories].sort((a, b) => a.nombre.localeCompare(b.nombre));
+
     return (
-        <main className="bg-[var(--color-bg-primary)] min-h-screen py-8">
+        <>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
 
-            <div className="max-w-screen-2xl mx-auto px-4">
-                <Breadcrumbs
-                    items={[
-                        { label: "Inicio", href: "/" },
-                        { label: "Categorías", href: "/categorias" },
-                    ]}
+            <StoreSection className="min-h-[60vh]">
+                <PageHeader
+                    breadcrumbs={[{ label: "Categorías", href: "/categorias" }]}
+                    title="Categorías"
+                    description="Navega por nuestras subcategorías."
                 />
 
-                <header className="mt-6 mb-10">
-                    <h1 className="text-3xl font-semibold text-[var(--color-text-primary)]">
-                        Categorías
-                    </h1>
-                    <p className="text-[var(--color-text-secondary)] mt-2 max-w-xl">
-                        Navega por nuestras subcategorías.
-                    </p>
-                </header>
-
-                {/* Grid */}
-                <section>
-                    <h2 className="text-xs uppercase tracking-widest text-[var(--color-text-tertiary)] mb-6">
-                        Catálogo
-                    </h2>
-
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <section aria-labelledby="catalogo-categorias" className="mb-14">
+                    <h2 id="catalogo-categorias" className="sr-only">Catálogo</h2>
+                    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:grid-cols-5">
                         {subcategories.map((c) => (
                             <CategoryCard key={c._id} category={c} />
                         ))}
                     </div>
                 </section>
 
-                {/* Sitemap */}
-                <section className="mt-16 pt-8 border-t border-[var(--color-border-subtle)]">
-                    <h2 className="text-xs uppercase tracking-widest text-[var(--color-text-tertiary)] mb-6">
-                        Índice
-                    </h2>
-
-                    <div className="columns-2 md:columns-3 lg:columns-4 gap-8 space-y-3">
-                        {[...subcategories]
-                            .sort((a, b) => a.nombre.localeCompare(b.nombre))
-                            .map((c) => (
-                                <Link
-                                    key={c._id}
-                                    href={routes.catalog({ category: c.slug })}
-                                    className="block text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-accent-warm)]"
-                                >
-                                    {c.nombre}
-                                </Link>
-                            ))}
+                {/* Índice alfabético (enlaces de texto) */}
+                <section aria-labelledby="indice-categorias" className="border-t border-[var(--color-border-subtle)] pt-10">
+                    <SectionHeader title="Índice" />
+                    <div className="columns-2 gap-8 md:columns-3 lg:columns-4">
+                        {sortedIndex.map((c) => (
+                            <Link
+                                key={c._id}
+                                href={routes.catalog({ category: c.slug })}
+                                className="mb-3 block break-inside-avoid text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
+                            >
+                                {c.nombre}
+                            </Link>
+                        ))}
                     </div>
                 </section>
-            </div>
-        </main>
+            </StoreSection>
+        </>
     );
 }

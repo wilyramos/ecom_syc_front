@@ -3,10 +3,10 @@ import { getOrder } from "@/src/services/orders";
 import Link from "next/link";
 import { formatDate } from "@/lib/utils";
 import PaymentStatusBadge from "@/components/ui/PaymentStatusBadge";
-import { BsArrowLeft } from "react-icons/bs";
 import OrderStepper from "@/components/ui/OrderStepper";
 import Image from "next/image";
 import NotFound from "./not-found";
+import { ArrowLeft } from "lucide-react";
 
 type Params = Promise<{ id: string }>;
 
@@ -21,7 +21,7 @@ export default async function OrderProfilePage({ params }: { params: Params }) {
     if (!order) {
         return (
             <div className="p-6 text-center">
-                <h1 className="text-gray-600 text-lg">Pedido no encontrado</h1>
+                <h1 className="text-[var(--color-text-secondary)] text-lg">Pedido no encontrado</h1>
                 <Link
                     href="/profile/orders"
                     className="text-blue-600 mt-3 inline-block text-sm underline"
@@ -40,8 +40,8 @@ export default async function OrderProfilePage({ params }: { params: Params }) {
             {/* Header */}
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-900">Pedido #{order.orderNumber}</h1>
-                    <p className="text-sm text-gray-500">
+                    <h1 className="text-2xl font-bold text-[var(--color-text-primary)]">Pedido #{order.orderNumber}</h1>
+                    <p className="text-sm text-[var(--color-text-secondary)]">
                         Creado el {formatDate(order.createdAt)}
                     </p>
                 </div>
@@ -49,25 +49,25 @@ export default async function OrderProfilePage({ params }: { params: Params }) {
                     href="/profile/orders"
                     className="flex items-center text-blue-600 text-sm hover:underline"
                 >
-                    <BsArrowLeft className="mr-1" /> Volver a pedidos
+                    <ArrowLeft className="mr-1" /> Volver a pedidos
                 </Link>
             </div>
 
             {/* Progreso */}
-            <section className="bg-white border rounded-xl p-4 ">
-                <h2 className="text-base font-semibold text-gray-900 mb-3">Progreso del pedido</h2>
+            <section className="bg-[var(--color-bg-primary)] border rounded-xl p-4 ">
+                <h2 className="text-base font-semibold text-[var(--color-text-primary)] mb-3">Progreso del pedido</h2>
                 <OrderStepper status={order.status} />
             </section>
 
             {/* Grid estado/envío/totales */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {/* Estado y pago */}
-                <div className="bg-white border rounded-xl p-5  space-y-3">
-                    <h2 className="text-base font-semibold text-gray-900">Estado del pago</h2>
+                <div className="bg-[var(--color-bg-primary)] border rounded-xl p-5  space-y-3">
+                    <h2 className="text-base font-semibold text-[var(--color-text-primary)]">Estado del pago</h2>
                     <div className="flex items-center gap-2 text-sm">
                         <PaymentStatusBadge status={order.payment.status} />
                     </div>
-                    <div className="text-sm text-gray-600 pt-2 space-y-1">
+                    <div className="text-sm text-[var(--color-text-secondary)] pt-2 space-y-1">
                         <p>
                             Método: <strong>{transaction?.paymentMethodType ?? order.payment.method}</strong>
                         </p>
@@ -94,9 +94,9 @@ export default async function OrderProfilePage({ params }: { params: Params }) {
                 </div>
 
                 {/* Dirección de envío */}
-                <div className="bg-white border rounded-xl p-5 ">
-                    <h2 className="text-base font-semibold text-gray-900 mb-2">Dirección de envío</h2>
-                    <div className="text-sm text-gray-700 leading-6">
+                <div className="bg-[var(--color-bg-primary)] border rounded-xl p-5 ">
+                    <h2 className="text-base font-semibold text-[var(--color-text-primary)] mb-2">Dirección de envío</h2>
+                    <div className="text-sm text-[var(--color-text-secondary)] leading-6">
                         <p>
                             {order.shippingAddress.direccion}, {order.shippingAddress.numero}
                         </p>
@@ -105,7 +105,7 @@ export default async function OrderProfilePage({ params }: { params: Params }) {
                         </p>
                         <p>{order.shippingAddress.departamento}</p>
                         {order.shippingAddress.referencia && (
-                            <p className="text-gray-500 italic">
+                            <p className="text-[var(--color-text-secondary)] italic">
                                 Referencia: {order.shippingAddress.referencia}
                             </p>
                         )}
@@ -113,9 +113,9 @@ export default async function OrderProfilePage({ params }: { params: Params }) {
                 </div>
 
                 {/* Totales */}
-                <div className="bg-white border rounded-xl p-5 ">
-                    <h2 className="text-base font-semibold text-gray-900 mb-2">Resumen</h2>
-                    <div className="text-sm space-y-1 text-gray-600">
+                <div className="bg-[var(--color-bg-primary)] border rounded-xl p-5 ">
+                    <h2 className="text-base font-semibold text-[var(--color-text-primary)] mb-2">Resumen</h2>
+                    <div className="text-sm space-y-1 text-[var(--color-text-secondary)]">
                         <div className="flex justify-between">
                             <span>Subtotal:</span>
                             <span>S/ {order.subtotal.toFixed(2)}</span>
@@ -124,7 +124,7 @@ export default async function OrderProfilePage({ params }: { params: Params }) {
                             <span>Envío:</span>
                             <span>S/ {order.shippingCost.toFixed(2)}</span>
                         </div>
-                        <div className="flex justify-between font-semibold text-gray-900 pt-2 border-t">
+                        <div className="flex justify-between font-semibold text-[var(--color-text-primary)] pt-2 border-t">
                             <span>Total:</span>
                             <span>S/ {order.totalPrice.toFixed(2)}</span>
                         </div>
@@ -134,8 +134,8 @@ export default async function OrderProfilePage({ params }: { params: Params }) {
 
             {/* Productos */}
             {/* Productos */}
-            <div className="bg-white border rounded-xl p-5 ">
-                <h2 className="text-base font-semibold text-gray-900 mb-4">Productos comprados</h2>
+            <div className="bg-[var(--color-bg-primary)] border rounded-xl p-5 ">
+                <h2 className="text-base font-semibold text-[var(--color-text-primary)] mb-4">Productos comprados</h2>
                 <ul className="divide-y divide-gray-200">
                     {order.items.map((item, i) => {
                         const variant = item.variantAttributes || {};
@@ -155,7 +155,7 @@ export default async function OrderProfilePage({ params }: { params: Params }) {
                         return (
                             <li key={i} className="flex items-center justify-between py-4">
                                 <div className="flex items-center gap-4">
-                                    <div className="rounded-md overflow-hidden bg-gray-100 border">
+                                    <div className="rounded-md overflow-hidden bg-[var(--color-bg-secondary)] border">
                                         {imageSrc ? (
                                             <Image
                                                 src={imageSrc}
@@ -165,25 +165,25 @@ export default async function OrderProfilePage({ params }: { params: Params }) {
                                                 className="w-14 h-14 object-cover"
                                             />
                                         ) : (
-                                            <div className="w-14 h-14 bg-gray-200 flex items-center justify-center">
-                                                <span className="text-gray-500">Sin imagen</span>
+                                            <div className="w-14 h-14 bg-[var(--color-bg-tertiary)] flex items-center justify-center">
+                                                <span className="text-[var(--color-text-secondary)]">Sin imagen</span>
                                             </div>
                                         )}
                                     </div>
                                     <div className="flex flex-col">
-                                        <p className="text-sm font-medium text-gray-900">
+                                        <p className="text-sm font-medium text-[var(--color-text-primary)]">
                                             {nombreProducto}
                                         </p>
 
                                         {variantText && (
-                                            <p className="text-xs text-gray-500">{variantText}</p>
+                                            <p className="text-xs text-[var(--color-text-secondary)]">{variantText}</p>
                                         )}
 
-                                        <p className="text-xs text-gray-500">Cantidad: {item.quantity}</p>
+                                        <p className="text-xs text-[var(--color-text-secondary)]">Cantidad: {item.quantity}</p>
                                     </div>
                                 </div>
 
-                                <div className="text-sm font-semibold text-gray-800">
+                                <div className="text-sm font-semibold text-[var(--color-text-primary)]">
                                     S/ {item.price.toFixed(2)}
                                 </div>
                             </li>

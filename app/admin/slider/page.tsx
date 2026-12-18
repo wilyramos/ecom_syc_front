@@ -4,7 +4,7 @@ import AdminPageWrapper  from "@/components/admin/AdminPageWrapper";
 import NuevoBanner       from "@/components/admin/slider/NuevoBanner";
 import SliderFilters     from "@/components/admin/slider/SliderFilters";
 import SliderTable       from "@/components/admin/slider/SliderTable";
-import Pagination        from "@/components/ui/Pagination";
+import Pagination        from "@/components/ui/data-pagination";
 
 interface SearchParams {
     page?:     string;

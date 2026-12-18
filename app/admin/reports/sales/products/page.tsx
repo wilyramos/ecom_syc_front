@@ -1,6 +1,6 @@
 
 import { Suspense } from 'react';
-import SpinnerLoading from '@/components/ui/SpinnerLoading';
+import { ReportContentSkeleton } from "@/components/skeletons/admin-page-skeleton";
 import SalesReportProductAdmin from '@/components/admin/reports/SalesReportProductAdmin';
 
 
@@ -17,7 +17,7 @@ export default async function ProductsReportsSalesPage({searchParams}: SalesRepo
     return (
         <div className="">
             {/* Resumen de métricas */}
-            <Suspense fallback={<SpinnerLoading />}>
+            <Suspense fallback={<ReportContentSkeleton />}>
                 <SalesReportProductAdmin
                     startDate={startDate}
                     endDate={endDate}

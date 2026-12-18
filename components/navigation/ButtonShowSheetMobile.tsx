@@ -1,6 +1,6 @@
-// frontend/components/navigation/ButtonShowSheetMobile.tsx
 "use client";
 
+// frontend/components/navigation/ButtonShowSheetMobile.tsx
 import {
     Sheet,
     SheetContent,
@@ -48,9 +48,9 @@ export default function ButtonShowSheetMobile({ categories }: Props) {
     return (
         <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-                <button className="p-2 text-[var(--color-text-primary)] active:scale-95 transition-transform outline-none hover:bg-[var(--color-surface-hover)]">
+                <Button variant="ghost" className="p-2 text-[var(--color-text-primary)] active:scale-95 transition-transform outline-none hover:bg-[var(--color-surface-hover)]">
                     <Menu size={26} strokeWidth={1.5} />
-                </button>
+                </Button>
             </SheetTrigger>
 
             <SheetContent
@@ -123,7 +123,7 @@ export default function ButtonShowSheetMobile({ categories }: Props) {
                 <div className="mt-auto border-t border-[var(--color-border-subtle)] p-6">
                     <Button
                         asChild
-                        variant="accent"
+                        variant="primary"
                         className="w-full bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-text-inverse)]"
                     >
                         <Link href="/auth/registro" className="flex items-center justify-center gap-2">

@@ -1,9 +1,9 @@
 import { Suspense } from "react";
-import SpinnerLoading from "@/components/ui/SpinnerLoading";
+import { TableSkeleton } from "@/components/skeletons/table-skeleton";
 import AddClientButton from "@/components/admin/clients/AddClientButton";
 import ClientsTable from "@/components/admin/clients/ClientsTable";
 import { getUsers } from "@/src/services/users";
-import Pagination from "@/components/ui/Pagination";
+import Pagination from "@/components/ui/data-pagination";
 import AdminPageWrapper from "@/components/admin/AdminPageWrapper";
 
 
@@ -42,7 +42,7 @@ export default async function AdminClientsPage({ searchParams }: { searchParams:
             >
 
                 <div className="mt-4">
-                    <Suspense fallback={<SpinnerLoading />}>
+                    <Suspense fallback={<TableSkeleton columns={6} />}>
 
                         {clients && clients.users ? (
 

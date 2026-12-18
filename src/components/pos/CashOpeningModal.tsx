@@ -1,6 +1,6 @@
-/* File: src/components/pos/CashOpeningModal.tsx */
 "use client";
 
+/* File: src/components/pos/CashOpeningModal.tsx */
 import React, { useState, useActionState, useEffect } from "react";
 import {
     Dialog,

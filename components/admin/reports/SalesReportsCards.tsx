@@ -1,9 +1,8 @@
 import renderSummaryItem from './renderSummaryItem';
 import { getSummarySales } from '@/src/services/sales';
-import { FiDollarSign, FiPackage, FiShoppingCart, FiTrendingUp } from 'react-icons/fi';
-import { GoLinkExternal } from "react-icons/go";
 import Link from 'next/link';
 import { HeadingH3 } from '@/components/ui/Heading';
+import { DollarSign, ExternalLink, Package, ShoppingCart, TrendingUp } from "lucide-react";
 
 export default async function SalesReportsCards() {
     // Fechas: último mes
@@ -29,7 +28,7 @@ export default async function SalesReportsCards() {
                         href="/admin/reports/sales"
                         className="text-gray-400 hover:text-gray-600 transition-colors"
                     >
-                        <GoLinkExternal size={18} />
+                        <ExternalLink size={18} />
                     </Link>
 
                     {/* Tooltip */}
@@ -41,10 +40,10 @@ export default async function SalesReportsCards() {
 
             {/* Cards */}
             <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-                {renderSummaryItem("Ingresos totales", salesSummary?.totalSales || 0, <FiDollarSign />)}
-                {renderSummaryItem("Ventas realizadas", salesSummary?.numberSales || 0, <FiPackage />)}
-                {renderSummaryItem("Margen de ganancia", salesSummary?.margin || 0, <FiTrendingUp />)}
-                {renderSummaryItem("Unidades vendidas", salesSummary?.totalUnitsSold || 0, <FiShoppingCart />)}
+                {renderSummaryItem("Ingresos totales", salesSummary?.totalSales || 0, <DollarSign />)}
+                {renderSummaryItem("Ventas realizadas", salesSummary?.numberSales || 0, <Package />)}
+                {renderSummaryItem("Margen de ganancia", salesSummary?.margin || 0, <TrendingUp />)}
+                {renderSummaryItem("Unidades vendidas", salesSummary?.totalUnitsSold || 0, <ShoppingCart />)}
             </div>
         </section>
     );

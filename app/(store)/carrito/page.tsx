@@ -1,13 +1,10 @@
 import ResumenCarrito from "@/components/cart/ResumenCarrito";
-
+import StoreSection from "@/components/store/StoreSection";
 
 export default function CarritoPage() {
-
     return (
-        <main className="mx-auto md:py-6">
-            <section className="lg:col-span-2 p-4">
-                <ResumenCarrito />
-            </section>
-        </main>
+        <StoreSection className="min-h-[60vh]">
+            <ResumenCarrito />
+        </StoreSection>
     );
 }

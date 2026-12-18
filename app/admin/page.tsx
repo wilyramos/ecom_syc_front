@@ -1,62 +1,63 @@
 import Link from "next/link";
-import {
-    LayoutDashboard,
-    Package2,
-    Users2,
-    ReceiptText,
-    BadgeDollarSign,
-    Tag,
-    Layers,
-    Shapes,
-    BarChart3,
-    Users,
-    ShieldAlert,
-    Store
-} from "lucide-react";
+import { ChevronRight, ShieldAlert } from "lucide-react";
 import AdminPageWrapper from "@/components/admin/AdminPageWrapper";
+import { ADMIN_NAV, TONES, type NavItem } from "@/components/admin/admin-nav";
+import { cn } from "@/lib/utils";
 
+// Accesos que no están en el menú lateral pero sí en el dashboard.
+const EXTRAS: Record<string, NavItem[]> = {
+    Gestión: [
+        {
+            href: "/admin/users/roles",
+            label: "Roles y permisos",
+            description: "Define qué puede hacer cada rol",
+            icon: ShieldAlert,
+        },
+    ],
+};
 
-export default async function AdminPage() {
-    const links = [
-        { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-        { href: "/admin/products", label: "Productos", icon: Package2 },
-        { href: "/admin/clients", label: "Clientes", icon: Users2 },
-        { href: "/admin/orders", label: "Órdenes", icon: ReceiptText },
-        { href: "/admin/slider", label: "Slider", icon: BadgeDollarSign },
-        { href: "/admin/brands", label: "Marcas", icon: Tag },
-        { href: "/admin/lines", label: "Líneas", icon: Layers },
-        { href: "/admin/products/category", label: "Categorías", icon: Shapes },
-        { href: "/admin/reports", label: "Reportes", icon: BarChart3 },
-        { href: "/admin/users", label: "Lista de usuarios", icon: Users },
-        { href: "/admin/users/roles", label: "Roles y permisos", icon: ShieldAlert },
-        { href: "/pos", label: "POS", icon: Store },
-    ];
-
+export default function AdminPage() {
     return (
-        <AdminPageWrapper
-            title="Panel de administración"
-            showBackButton={false}
-        >
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                {links.map(({ href, label, icon: Icon }) => (
-                    <Link
-                        key={href}
-                        href={href}
-                        className="
-                            group flex flex-col items-center gap-3 p-6 rounded-lg transition-colors duration-200
-                            bg-[var(--color-bg-primary)] 
-                            border border-[var(--color-border-default)] 
-                            text-[var(--color-text-primary)]
-                            hover:bg-[var(--color-surface-hover)]
-                            active:bg-[var(--color-surface-active)]
-                        "
-                    >
-                        <Icon className="h-8 w-8 text-[var(--color-text-secondary)] transition-colors group-hover:text-[var(--color-accent)]" />
-                        <span className="text-sm font-medium text-center line-clamp-2">
-                            {label}
-                        </span>
-                    </Link>
-                ))}
+        <AdminPageWrapper title="Panel de administración" showBackButton={false}>
+            <div className="grid gap-8 lg:grid-cols-2">
+                {ADMIN_NAV.map((group) => {
+                    const tone = TONES[group.tone];
+                    const items = [
+                        ...group.items.filter((item) => item.href !== "/admin"),
+                        ...(EXTRAS[group.label] ?? []),
+                    ];
+
+                    return (
+                        <section key={group.label} aria-labelledby={`section-${group.tone}`} className="flex flex-col gap-3">
+                            <h2 id={`section-${group.tone}`} className="flex items-center gap-2 text-sm font-semibold">
+                                <span className={cn("size-2 rounded-full", tone.dot)} aria-hidden />
+                                {group.label}
+                            </h2>
+                            <div className="grid gap-2">
+                                {items.map(({ href, label, description, icon: Icon }) => (
+                                    <Link
+                                        key={href}
+                                        href={href}
+                                        className={cn(
+                                            "group flex items-center gap-4 rounded-xl border bg-card p-4 transition-colors",
+                                            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                            tone.hover,
+                                        )}
+                                    >
+                                        <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-lg", tone.chip)}>
+                                            <Icon className="size-5" />
+                                        </span>
+                                        <span className="flex min-w-0 flex-1 flex-col">
+                                            <span className="truncate text-sm font-medium">{label}</span>
+                                            <span className="truncate text-xs text-muted-foreground">{description}</span>
+                                        </span>
+                                        <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                                    </Link>
+                                ))}
+                            </div>
+                        </section>
+                    );
+                })}
             </div>
         </AdminPageWrapper>
     );

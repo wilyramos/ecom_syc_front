@@ -95,7 +95,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
             itemListElement: data.products.map((p, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
-                url: `${baseUrl}/producto/${p.slug}`,
+                url: `${baseUrl}/productos/${p.slug}`,
                 name: p.nombre,
             })),
         },

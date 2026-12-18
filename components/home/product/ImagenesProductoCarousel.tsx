@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useState, useMemo, MouseEvent } from "react";
 import Image from "next/image";
 import { ImageOff, ChevronLeft, ChevronRight } from "lucide-react";
@@ -72,7 +73,7 @@ export default function ImagenesProductoCarousel({ images }: { images: string[] 
                     onMouseMove={handleZoomMouseMove}
                     onMouseLeave={handleZoomMouseLeave}
                     className={cn(
-                        "w-full h-full relative overflow-hidden",
+                        "w-full h-full relative overflow-hidden p-3 md:p-6",
                         zoomState.active ? "cursor-zoom-out" : "cursor-zoom-in"
                     )}
                 >
@@ -95,20 +96,26 @@ export default function ImagenesProductoCarousel({ images }: { images: string[] 
                 {/* Flechas de Navegación */}
                 {uniqueImages.length > 1 && !zoomState.active && (
                     <>
-                        <button
+                        <Button
                             type="button"
+                            variant="floating"
+                            size="icon"
                             onClick={prevImage}
-                            className="absolute left-3 top-1/2 -translate-y-1/2 bg-[var(--color-bg-primary)]/90 hover:bg-[var(--color-bg-primary)] border border-[var(--color-border-default)] p-2 rounded-full shadow transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 z-10 text-[var(--color-text-primary)]"
+                            className="absolute left-3 top-1/2 -translate-y-1/2"
+                            aria-label="Imagen anterior"
                         >
                             <ChevronLeft size={20} />
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="button"
+                            variant="floating"
+                            size="icon"
                             onClick={nextImage}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 bg-[var(--color-bg-primary)]/90 hover:bg-[var(--color-bg-primary)] border border-[var(--color-border-default)] p-2 rounded-full shadow transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 z-10 text-[var(--color-text-primary)]"
+                            className="absolute right-3 top-1/2 -translate-y-1/2"
+                            aria-label="Siguiente imagen"
                         >
                             <ChevronRight size={20} />
-                        </button>
+                        </Button>
                     </>
                 )}
             </div>
@@ -117,15 +124,17 @@ export default function ImagenesProductoCarousel({ images }: { images: string[] 
             {uniqueImages.length > 1 && (
                 <div className="flex flex-row gap-2 overflow-x-auto pb-1 pt-0.5 scrollbar-none justify-start sm:justify-center md:justify-start w-full snap-x snap-mandatory">
                     {uniqueImages.map((img, idx) => (
-                        <button
+                        <Button
                             key={`thumb-${idx}`}
                             type="button"
+                            variant="ghost"
+                            size="icon"
                             onClick={() => {
                                 setSelectedIndex(idx);
                                 setZoomState({ x: 0, y: 0, active: false });
                             }}
                             className={cn(
-                                "relative w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 flex-shrink-0 rounded-xl overflow-hidden bg-[var(--color-bg-secondary)] border-2 transition-all snap-start",
+                                "relative p-0 w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 flex-shrink-0 rounded-xl overflow-hidden bg-[var(--color-bg-primary)] border-2 transition-all snap-start hover:opacity-100",
                                 selectedIndex === idx 
                                     ? "border-[var(--color-accent)] ring-1 ring-[var(--color-accent)]" 
                                     : "border-[var(--color-border-subtle)] hover:border-[var(--color-border-strong)]"
@@ -135,11 +144,11 @@ export default function ImagenesProductoCarousel({ images }: { images: string[] 
                                 src={img}
                                 alt={`Miniatura ${idx + 1}`}
                                 fill
-                                className="object-cover p-1"
+                                className="object-contain p-1.5"
                                 sizes="(max-width: 480px) 48px, (max-width: 640px) 56px, (max-width: 768px) 64px, 80px"
                                 unoptimized
                             />
-                        </button>
+                        </Button>
                     ))}
                 </div>
             )}

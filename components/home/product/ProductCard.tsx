@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -8,8 +9,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import ColorCircle from "@/components/ui/ColorCircle";
 import type { TApiProduct } from "@/src/schemas";
 import { cn } from "@/lib/utils";
-import { MdOutlineImageNotSupported } from "react-icons/md";
 import AddToCartButton from "./AddToCartButton";
+import { ImageOff } from "lucide-react";
 
 export default function ProductCard({ product }: { product: TApiProduct }) {
     const searchParams = useSearchParams();
@@ -116,7 +117,7 @@ export default function ProductCard({ product }: { product: TApiProduct }) {
 
     return (
         <div
-            className="group relative flex flex-col h-full w-full overflow-hidden rounded-lg border border-gray-200 bg-white hover:shadow-md transition-shadow duration-300"
+            className="group relative flex flex-col h-full w-full overflow-hidden rounded-xl border border-[var(--store-border)] bg-[var(--store-surface)] transition-shadow duration-300 hover:shadow-lg hover:shadow-black/5"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
             onMouseDown={handleMouseDown}
@@ -129,7 +130,7 @@ export default function ProductCard({ product }: { product: TApiProduct }) {
             />
 
             {/* Contenedor de Imagen */}
-            <div className="relative w-full aspect-square overflow-hidden bg-gray-50 shrink-0 z-10 pointer-events-none select-none">
+            <div className="relative w-full aspect-square overflow-hidden bg-[var(--store-surface)] shrink-0 z-10 pointer-events-none select-none">
                 {previewImages.length > 0 ? (
                     <div
                         className="flex w-full h-full transition-transform duration-300 ease-out"
@@ -142,7 +143,7 @@ export default function ProductCard({ product }: { product: TApiProduct }) {
                                     alt={`${product.nombre} - vista ${idx + 1}`}
                                     fill
                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                    className="object-contain mix-blend-multiply p-2"
+                                    className="object-contain p-3 md:p-4"
                                     quality={85}
                                     unoptimized
                                 />
@@ -150,59 +151,65 @@ export default function ProductCard({ product }: { product: TApiProduct }) {
                         ))}
                     </div>
                 ) : (
-                    <div className="flex items-center justify-center w-full h-full text-gray-300">
-                        <MdOutlineImageNotSupported size={40} strokeWidth={1} />
+                    <div className="flex items-center justify-center w-full h-full text-[var(--store-text-muted)] opacity-50">
+                        <ImageOff size={40} strokeWidth={1} />
                     </div>
                 )}
 
                 {/* Flechas Laterales */}
                 {previewImages.length > 1 && (
                     <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-between px-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        <button
+                        <Button
+                            type="button"
+                            variant="floating"
+                            size="icon-sm"
                             onClick={(e) => { e.preventDefault(); prevImage(); }}
-                            className="p-1 rounded-full bg-white/90 text-gray-700 shadow-sm hover:bg-white hover:text-black hover:scale-105 pointer-events-auto transition-all"
-                            type="button"
+                            className="pointer-events-auto"
                             aria-label="Imagen anterior"
-                        >
+                            >
                             <ChevronLeft size={18} strokeWidth={2.5} />
-                        </button>
-                        <button
-                            onClick={(e) => { e.preventDefault(); nextImage(); }}
-                            className="p-1 rounded-full bg-white/90 text-gray-700 shadow-sm hover:bg-white hover:text-black hover:scale-105 pointer-events-auto transition-all"
+                            </Button>
+                        <Button
                             type="button"
+                            variant="floating"
+                            size="icon-sm"
+                            onClick={(e) => { e.preventDefault(); nextImage(); }}
+                            className="pointer-events-auto"
                             aria-label="Siguiente imagen"
-                        >
+                            >
                             <ChevronRight size={18} strokeWidth={2.5} />
-                        </button>
+                            </Button>
                     </div>
                 )}
             </div>
 
             {/* Contenedor de Información (Padding y espaciados reducidos) */}
-            <div className="flex flex-col flex-grow p-2.5 relative z-10 pointer-events-none">
+            <div className="flex flex-col flex-grow p-3 md:p-4 relative z-10 pointer-events-none">
 
                 {/* Colores */}
                 <div className="h-[20px] flex items-center justify-start pointer-events-auto mb-1">
                     {uniqueColors.length > 0 && (
                         <div className="flex gap-1 transition-all duration-300">
                             {uniqueColors.slice(0, 4).map((c, index) => (
-                                <button
+                                <Button
                                     key={index}
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon-sm"
                                     onClick={(e) => { e.preventDefault(); handleColorSelect(c); }}
                                     className={cn(
-                                        "rounded-full transition-transform duration-200 border-2",
+                                        "h-auto w-auto rounded-full border-2 p-0.5 hover:bg-transparent hover:shadow-none transition-transform duration-200",
                                         selectedColor === c
-                                            ? "border-gray-400 scale-110"
+                                            ? "border-[var(--store-text-muted)] scale-110"
                                             : "border-transparent hover:scale-110"
                                     )}
-                                    type="button"
                                     aria-label={`Seleccionar color ${c}`}
                                 >
                                     <ColorCircle color={c} size={12} />
-                                </button>
+                                </Button>
                             ))}
                             {uniqueColors.length > 4 && (
-                                <span className="text-[10px] text-gray-500 font-medium ml-0.5">
+                                <span className="text-[10px] text-[var(--store-text-muted)] font-medium ml-0.5">
                                     +{uniqueColors.length - 4}
                                 </span>
                             )}
@@ -211,25 +218,25 @@ export default function ProductCard({ product }: { product: TApiProduct }) {
                 </div>
 
                 {/* Título - Altura fija para evitar desajustes en el Grid */}
-                <h3 className="text-xs sm:text-sm font-medium text-gray-800 capitalize leading-tight line-clamp-2 h-[32px] sm:h-[40px] mb-1 group-hover:text-blue-600 transition-colors">
+                <h3 className="text-xs sm:text-sm font-medium text-[var(--store-text)] capitalize leading-tight line-clamp-2 min-h-[32px] sm:min-h-[40px] mb-1.5 group-hover:text-[var(--store-primary)] transition-colors">
                     {product.nombre}
                 </h3>
 
                 {/* Precios empujados al fondo por mt-auto */}
                 <div className="flex flex-col mt-auto mb-2">
                     <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
-                        <span className="text-sm sm:text-base font-bold text-gray-900 leading-none">
+                        <span className="text-sm sm:text-base font-bold text-[var(--store-text)] leading-none">
                             S/ {precio.toFixed(2)}
                         </span>
 
                         {product.precioComparativo && product.precioComparativo > precio && (
-                            <span className="text-[10px] sm:text-xs text-gray-400 line-through font-medium leading-none">
+                            <span className="text-[10px] sm:text-xs text-[var(--store-text-muted)] line-through font-medium leading-none">
                                 S/ {product.precioComparativo.toFixed(2)}
                             </span>
                         )}
 
                         {discountedPrice > 0 && (
-                            <span className="px-1 py-0.5 bg-red-50 text-red-600 rounded-[3px] text-[9px] sm:text-[10px] font-bold uppercase leading-none">
+                            <span className="px-1.5 py-0.5 bg-[var(--color-error-light)] text-[var(--color-error)] rounded-md text-[9px] sm:text-[10px] font-bold uppercase leading-none">
                                 -{Math.round(discountedPrice)}%
                             </span>
                         )}

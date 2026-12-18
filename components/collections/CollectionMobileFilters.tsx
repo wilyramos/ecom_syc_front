@@ -1,11 +1,11 @@
-// File: frontend/components/collections/CollectionMobileFilters.tsx
-
 "use client";
 
+// File: frontend/components/collections/CollectionMobileFilters.tsx
+
+import { Button } from "@/components/ui/button";
 import { useCollectionNav } from "./hooks/useCollectionNav";
 import CollectionSidebar from "@/components/catalog/CatalogSidebar";
 import type { CatalogFilters } from "@/src/schemas/catalog";
-import { LuListFilter, LuX } from "react-icons/lu";
 import {
     Drawer,
     DrawerContent,
@@ -14,6 +14,7 @@ import {
     DrawerTrigger,
     DrawerClose,
 } from "@/components/ui/drawer";
+import { ListFilter, X } from "lucide-react";
 
 interface Props {
     filters: CatalogFilters;
@@ -25,33 +26,33 @@ export default function CollectionMobileFilters({ filters }: Props) {
     return (
         <Drawer>
             <DrawerTrigger asChild>
-                <button className="lg:hidden flex items-center gap-2 px-3 py-2 text-[13px] font-medium rounded-md border border-border bg-background text-foreground transition-colors hover:bg-background-secondary active:scale-95 outline-none">
-                    <LuListFilter className="w-4 h-4 text-muted-foreground" />
+                <Button variant="ghost" className="lg:hidden flex items-center gap-2 px-3 py-2 text-[13px] font-medium rounded-md border border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-primary)]-secondary active:scale-95 outline-none">
+                    <ListFilter className="w-4 h-4 text-[var(--color-text-tertiary)]" />
                     Filtros
                     {hasFilters && (
                         <span className="w-1.5 h-1.5 rounded-full bg-action-cta ml-1 animate-pulse" />
                     )}
-                </button>
+                </Button>
             </DrawerTrigger>
 
-            <DrawerContent className="h-[88vh] bg-background flex flex-col border-t border-border">
-                <DrawerHeader className="px-4 py-3 flex items-center justify-between border-b border-border shrink-0">
-                    <DrawerTitle className="text-sm font-semibold text-foreground">
+            <DrawerContent className="h-[88vh] bg-[var(--color-bg-primary)] flex flex-col border-t border-[var(--color-border-subtle)]">
+                <DrawerHeader className="px-4 py-3 flex items-center justify-between border-b border-[var(--color-border-subtle)] shrink-0">
+                    <DrawerTitle className="text-sm font-semibold text-[var(--color-text-primary)]">
                         Filtros
                     </DrawerTitle>
                     <div className="flex items-center gap-4">
                         {hasFilters && (
-                            <button
+                            <Button variant="ghost"
                                 onClick={clearFilters}
-                                className="text-[12px] font-semibold text-muted-foreground hover:text-action-cta transition-colors outline-none"
+                                className="text-[12px] font-semibold text-[var(--color-text-tertiary)] hover:text-[var(--color-accent)] transition-colors outline-none"
                             >
                                 Limpiar todo
-                            </button>
+                            </Button>
                         )}
                         <DrawerClose asChild>
-                            <button className="p-1.5 rounded-md text-muted-foreground hover:bg-background-secondary hover:text-foreground transition-colors outline-none">
-                                <LuX className="w-4 h-4" />
-                            </button>
+                            <Button variant="ghost" className="p-1.5 rounded-md text-[var(--color-text-tertiary)] hover:bg-[var(--color-bg-primary)]-secondary hover:text-[var(--color-text-primary)] transition-colors outline-none">
+                                <X className="w-4 h-4" />
+                            </Button>
                         </DrawerClose>
                     </div>
                 </DrawerHeader>

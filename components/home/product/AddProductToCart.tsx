@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import { ProductWithCategoryResponse, VariantCart } from "@/src/schemas";
 import { useCartStore } from "@/src/store/cartStore";
-import { FaPlus } from "react-icons/fa";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import AddToCartCta from "@/components/store/AddToCartCta";
 
 // Definición estricta de la API del Pixel de TikTok
 interface TikTokPixel {
@@ -97,16 +96,11 @@ export default function AddProductToCart({ product, variant }: Props) {
 
     return (
         <div className="w-full">
-            <Button
+            <AddToCartCta
+                state={isOutOfStock ? "out" : "ready"}
                 onClick={handleClick}
                 disabled={isVisuallyDisabled}
-                variant={isOutOfStock ? "destructive" : "accent"}
-                size="default"
-                className="w-full"
-            >
-                <FaPlus size={14} />
-                {isOutOfStock ? "Sin stock" : "Añadir al carrito"}
-            </Button>
+            />
         </div>
     );
 }

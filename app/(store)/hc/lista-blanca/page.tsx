@@ -18,9 +18,9 @@ const BLOQUEOS = [
 
 export default function ListaBlancaPage() {
     return (
-        <div className="min-h-screen bg-background text-foreground">
+        <div className="min-h-screen bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
             {/* ── HERO ── */}
-            <section className="relative border-b border-border overflow-hidden">
+            <section className="relative border-b border-[var(--color-border-subtle)] overflow-hidden">
                 <div className="absolute left-0 top-0 h-full w-1 bg-destructive" />
                 <div className="max-w-4xl mx-auto px-6 py-16 md:py-20 relative z-10">
                     <div className="flex flex-col gap-4 max-w-2xl">
@@ -28,8 +28,8 @@ export default function ListaBlancaPage() {
                             ¿Tu celular está en la<br />
                             <span className="text-destructive">Lista Blanca?</span>
                         </h1>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                            Solo los equipos registrados en el <strong className="text-foreground">RENTESEG de OSIPTEL</strong> operan legalmente en Perú. Sin este registro, tu equipo corre riesgo de bloqueo permanente.
+                        <p className="text-sm text-[var(--color-text-tertiary)] leading-relaxed">
+                            Solo los equipos registrados en el <strong className="text-[var(--color-text-primary)]">RENTESEG de OSIPTEL</strong> operan legalmente en Perú. Sin este registro, tu equipo corre riesgo de bloqueo permanente.
                         </p>
                     </div>
                 </div>
@@ -38,10 +38,10 @@ export default function ListaBlancaPage() {
             {/* ── CONTENIDO ── */}
             <div className="max-w-4xl mx-auto px-6 py-14 space-y-6">
                 {/* ¿Qué es RENTESEG? */}
-                <div className="rounded-lg border border-border bg-muted/50 p-6">
+                <div className="rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-bg-secondary)]/50 p-6">
                     <h2 className="text-base font-bold mb-2 text-primary">¿Qué es el RENTESEG?</h2>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                        El <strong className="text-foreground">Registro Nacional de Equipos Terminales Móviles para la Seguridad</strong> es el sistema oficial del Estado peruano que controla la operatividad de los dispositivos en redes móviles para combatir el robo y la ilegalidad.
+                    <p className="text-sm text-[var(--color-text-tertiary)] leading-relaxed">
+                        El <strong className="text-[var(--color-text-primary)]">Registro Nacional de Equipos Terminales Móviles para la Seguridad</strong> es el sistema oficial del Estado peruano que controla la operatividad de los dispositivos en redes móviles para combatir el robo y la ilegalidad.
                     </p>
                     <div className="mt-4 flex items-center gap-2 px-4 py-2 rounded-md text-[11px] font-bold w-fit bg-accent/10 text-accent-foreground">
                         Todos nuestros equipos cumplen esta normativa.
@@ -49,7 +49,7 @@ export default function ListaBlancaPage() {
                 </div>
 
                 {/* Bloqueos */}
-                <div className="rounded-lg p-6 space-y-6 bg-card border border-border">
+                <div className="rounded-lg p-6 space-y-6 bg-card border border-[var(--color-border-subtle)]">
                     <div className="flex items-center gap-2">
                         <Smartphone size={16} className="text-primary" />
                         <h3 className="text-xs font-bold uppercase tracking-widest text-card-foreground">
@@ -58,11 +58,11 @@ export default function ListaBlancaPage() {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {BLOQUEOS.map(({ tag, desc }) => (
-                            <div key={tag} className="flex flex-col gap-1.5 rounded-md p-3 bg-muted/40 border border-border">
+                            <div key={tag} className="flex flex-col gap-1.5 rounded-md p-3 bg-[var(--color-bg-secondary)]/40 border border-[var(--color-border-subtle)]">
                                 <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-destructive text-primary-foreground w-fit">
                                     {tag}
                                 </span>
-                                <p className="text-xs text-muted-foreground">{desc}</p>
+                                <p className="text-xs text-[var(--color-text-tertiary)]">{desc}</p>
                             </div>
                         ))}
                     </div>
@@ -70,9 +70,9 @@ export default function ListaBlancaPage() {
 
                 {/* CTA */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <Link href="https://checacelnoregistrado.osiptel.gob.pe/" target="_blank" className="rounded-lg border border-border p-5 flex flex-col justify-between gap-4 hover:border-primary transition-colors bg-card">
+                    <Link href="https://checacelnoregistrado.osiptel.gob.pe/" target="_blank" className="rounded-lg border border-[var(--color-border-subtle)] p-5 flex flex-col justify-between gap-4 hover:border-primary transition-colors bg-card">
                         <div>
-                            <p className="text-[10px] font-bold uppercase text-muted-foreground mb-1">Portal oficial</p>
+                            <p className="text-[10px] font-bold uppercase text-[var(--color-text-tertiary)] mb-1">Portal oficial</p>
                             <p className="text-sm font-semibold text-card-foreground">Más información en OSIPTEL</p>
                         </div>
                         <span className="text-xs font-bold text-primary flex items-center gap-1">
@@ -91,7 +91,7 @@ export default function ListaBlancaPage() {
                     </Link>
                 </div>
 
-                <p className="text-[10px] text-center text-muted-foreground pt-4">
+                <p className="text-[10px] text-center text-[var(--color-text-tertiary)] pt-4">
                     Normativa vigente del MTC y OSIPTEL. SYC Mobile Perú · San Vicente de Cañete.
                 </p>
             </div>

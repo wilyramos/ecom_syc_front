@@ -1,7 +1,7 @@
 import { getMetricsSales, getSummarySales } from "@/src/services/sales";
 import ChartsSales from "./ChartsSales";
 import renderSummaryItem from "./renderSummaryItem";
-import { FiDollarSign, FiTrendingUp, FiPackage, FiShoppingCart } from "react-icons/fi";
+import { DollarSign, Package, ShoppingCart, TrendingUp } from "lucide-react";
 
 
 
@@ -28,10 +28,10 @@ export default async function SalesReportsResultsAdmin({ startDate, endDate }: S
         <>
             <div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                    {renderSummaryItem("Suma de ventas", salesSummary?.totalSales || 0, <FiDollarSign />)}
-                    {renderSummaryItem("Numero de ventas", salesSummary?.numberSales || 0, <FiPackage />)}
-                    {renderSummaryItem("Margen", salesSummary?.margin || 0, <FiTrendingUp />)}
-                    {renderSummaryItem("Total unidades", salesSummary?.totalUnitsSold || 0, <FiShoppingCart />)}
+                    {renderSummaryItem("Suma de ventas", salesSummary?.totalSales || 0, <DollarSign />)}
+                    {renderSummaryItem("Numero de ventas", salesSummary?.numberSales || 0, <Package />)}
+                    {renderSummaryItem("Margen", salesSummary?.margin || 0, <TrendingUp />)}
+                    {renderSummaryItem("Total unidades", salesSummary?.totalUnitsSold || 0, <ShoppingCart />)}
 
                 </div>
 

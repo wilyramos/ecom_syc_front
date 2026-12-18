@@ -16,16 +16,16 @@ export default function PreguntasFrecuentesPage() {
     return (
         <section className="max-w-3xl mx-auto px-4 py-10 space-y-10">
             <header className="text-center space-y-2">
-                <h1 className="text-3xl font-bold text-foreground">Preguntas Frecuentes</h1>
-                <p className="text-sm text-muted-foreground">Todo lo que necesitas saber sobre tus compras.</p>
+                <h1 className="text-3xl font-bold text-[var(--color-text-primary)]">Preguntas Frecuentes</h1>
+                <p className="text-sm text-[var(--color-text-tertiary)]">Todo lo que necesitas saber sobre tus compras.</p>
             </header>
 
-            <div className="bg-card border border-border rounded-lg p-2">
+            <div className="bg-card border border-[var(--color-border-subtle)] rounded-lg p-2">
                 <Accordion type="single" collapsible className="w-full">
                     {faqs.map((faq, i) => (
                         <AccordionItem key={i} value={`i-${i}`} className="border-b last:border-0 px-4">
                             <AccordionTrigger className="text-sm font-semibold hover:no-underline">{faq.q}</AccordionTrigger>
-                            <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
+                            <AccordionContent className="text-xs text-[var(--color-text-tertiary)] leading-relaxed">
                                 {faq.a}
                             </AccordionContent>
                         </AccordionItem>
@@ -34,17 +34,17 @@ export default function PreguntasFrecuentesPage() {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
-                <Link href="/hc/contacto-y-soporte" className="p-6 bg-card border border-border rounded-lg space-y-3 hover:border-primary transition-colors">
+                <Link href="/hc/contacto-y-soporte" className="p-6 bg-card border border-[var(--color-border-subtle)] rounded-lg space-y-3 hover:border-primary transition-colors">
                     <MessageCircle className="text-primary" size={24} />
                     <h3 className="font-bold text-sm">¿Aún tienes dudas?</h3>
-                    <p className="text-xs text-muted-foreground">Asesoría personalizada en tiempo real.</p>
+                    <p className="text-xs text-[var(--color-text-tertiary)]">Asesoría personalizada en tiempo real.</p>
                     <span className="flex items-center gap-1 text-xs font-bold text-primary">Chatear <ArrowRight size={14} /></span>
                 </Link>
 
-                <Link href="/hc/garantias-y-devoluciones" className="p-6 bg-foreground text-background rounded-lg space-y-3 hover:opacity-90">
+                <Link href="/hc/garantias-y-devoluciones" className="p-6 bg-[var(--color-bg-inverse)] text-[var(--color-text-inverse)] rounded-lg space-y-3 hover:opacity-90">
                     <ShieldCheck size={24} />
                     <h3 className="font-bold text-sm">Garantía S&C Mobile</h3>
-                    <p className="text-xs text-background/70">Respaldo oficial y soporte técnico local.</p>
+                    <p className="text-xs text-[var(--color-text-inverse)]/70">Respaldo oficial y soporte técnico local.</p>
                     <span className="flex items-center gap-1 text-xs font-bold">Ver términos <ArrowRight size={14} /></span>
                 </Link>
             </div>

@@ -3,7 +3,7 @@
 import { ProductWithCategoryResponse, VariantCart } from "@/src/schemas";
 import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import CtaButton from "@/components/store/CtaButton";
 
 // Definición estricta de la API del Pixel de TikTok
 interface TikTokPixel {
@@ -76,22 +76,12 @@ export default function ShopNowButton({ product, variant, disabled }: Props) {
     };
 
     return (
-        <Button
-            onClick={handleWhatsAppRedirect}
-            disabled={isVisuallyDisabled}
-            className={`w-full gap-2 transition-transform active:scale-95 ${stock <= 0
-                ? "bg-[var(--color-error-light)] text-[var(--color-error)]"
-                : "bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-lg shadow-green-500/20"
-                }`}
-        >
-            {stock <= 0 ? (
-                "Agotado"
-            ) : (
-                <>
-                    <FaWhatsapp size={20} />
-                    <span className="font-bold">Comprar por WhatsApp</span>
-                </>
-            )}
-        </Button>
+        stock <= 0 ? (
+            <CtaButton variant="outline" disabled>Agotado</CtaButton>
+        ) : (
+            <CtaButton onClick={handleWhatsAppRedirect} disabled={isVisuallyDisabled} icon={<FaWhatsapp size={18} />}>
+                Comprar por WhatsApp
+            </CtaButton>
+        )
     );
 }

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Camera } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import BarcodeScanner from "./BarcodeScanner";
 
 interface BarcodeFilterInputProps {
@@ -10,36 +11,31 @@ interface BarcodeFilterInputProps {
     onChange: (value: string) => void;
 }
 
-export default function BarcodeFilterInput({
-    value,
-    onChange,
-}: BarcodeFilterInputProps) {
+export default function BarcodeFilterInput({ value, onChange }: BarcodeFilterInputProps) {
     const [isScannerOpen, setIsScannerOpen] = useState(false);
 
     return (
         <>
-            <div className="relative flex items-center w-[160px]">
+            <div className="relative flex w-[200px] items-center">
                 <Input
                     placeholder="Código de barras…"
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
-                    className="h-8 text-[13px] font-mono pr-8 w-full"
+                    className="w-full pr-10 font-mono"
                 />
-                <button
+                <Button
                     type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    className="absolute right-1"
                     onClick={() => setIsScannerOpen(true)}
-                    className="absolute right-2 text-action-cta hover:text-action-cta/80 transition-colors cursor-pointer"
-                    title="Escanear con cámara"
+                    aria-label="Escanear con cámara"
                 >
-                    <Camera className="w-4 h-4" />
-                </button>
+                    <Camera />
+                </Button>
             </div>
 
-            <BarcodeScanner
-                isOpen={isScannerOpen}
-                onClose={() => setIsScannerOpen(false)}
-                onBarcodeDetected={onChange}
-            />
+            <BarcodeScanner isOpen={isScannerOpen} onClose={() => setIsScannerOpen(false)} onBarcodeDetected={onChange} />
         </>
     );
 }

@@ -1,14 +1,15 @@
-'use client'
+"use client"
 
-import { useState, useEffect } from "react"
-import { useActionState } from "react"
+import { useActionState, useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
-import { toast } from "react-toastify"
-import { FiEye, FiEyeOff } from "react-icons/fi"
+import { Eye, EyeOff } from "lucide-react"
+import { toast } from "sonner"
 
 import { authenticateUserAction } from "@/actions/authenticate-user-action"
-import { Input } from "../ui/input"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
 interface AuthState {
     errors: string[]
@@ -17,133 +18,93 @@ interface AuthState {
 
 export default function LoginForm() {
     const searchParams = useSearchParams()
-    const redirectTo = searchParams.get("redirect") || "/profile"
+    const redirectParam = searchParams.get("redirect")
+    const redirectTo = redirectParam || "/profile"
 
-    const [state, dispatch] = useActionState<AuthState, FormData>(
+    const [state, dispatch, isPending] = useActionState<AuthState, FormData>(
         authenticateUserAction,
         { errors: [], success: "" }
     )
 
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
     const [showPassword, setShowPassword] = useState(false)
-    // const [isPending, startTransition] = useTransition()
 
     useEffect(() => {
-        state.errors.forEach(error => toast.error(error))
+        state.errors.forEach((error) => toast.error(error))
         if (state.success) toast.success(state.success)
     }, [state])
 
-    // const handleGoogleLoginSuccess = ({ credential }: CredentialResponse) => {
-    //     if (!credential) return toast.error("Token de Google no recibido")
-
-    //     startTransition(async () => {
-    //         const result = await googleLoginAction({ credential, redirectTo })
-    //         if (result?.error) toast.error(result.error)
-    //     })
-    // }
+    const registerHref = redirectParam
+        ? `/auth/registro?redirect=${encodeURIComponent(redirectParam)}`
+        : "/auth/registro"
 
     return (
-        <div className="mt-4 space-y-5 text-gray-700">
-            
-            {/* Google Login */}
-            {/* <div className="flex justify-center">
-                <GoogleLogin
-                    onSuccess={handleGoogleLoginSuccess}
-                    onError={() => toast.error("Error al iniciar sesión con Google")}
-                    size="large"
-                    shape="circle"
-                />
-            </div> */}
-
-            {/* Divider */}
-            <div className="relative text-center text-sm text-black my-6">
-                <hr className="border-gray-300 mb-2" />
-                <span className="bg-gray-100 px-2 absolute -top-3 left-1/2 -translate-x-1/2">
-                    O bien
-                </span>
-            </div>
-
-            {/* Formulario */}
-            <form noValidate action={dispatch}>
-                
-                {/* Email */}
-                <label className="text-sm">
-                    Email
+        <div className="space-y-6">
+            <form noValidate action={dispatch} className="space-y-4">
+                <div className="space-y-1.5">
+                    <Label htmlFor="email" className="text-sm font-medium text-[var(--color-text-primary)]">
+                        Correo electrónico
+                    </Label>
                     <Input
+                        id="email"
                         type="email"
                         name="email"
                         placeholder="tu@email.com"
-                        className="mt-1"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        autoComplete="email"
+                        required
                     />
-                </label>
+                </div>
 
-                {/* Password */}
-                <label className="text-sm block mt-4">
-                    Contraseña
+                <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                        <Label htmlFor="password" className="text-sm font-medium text-[var(--color-text-primary)]">
+                            Contraseña
+                        </Label>
+                        <Link
+                            href="/auth/forgot-password"
+                            className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:underline"
+                        >
+                            ¿Olvidaste tu contraseña?
+                        </Link>
+                    </div>
                     <div className="relative">
                         <Input
+                            id="password"
                             type={showPassword ? "text" : "password"}
                             name="password"
-                            placeholder="********"
-                            className="mt-1 w-full px-4 py-3 font-medium"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="••••••••"
+                            autoComplete="current-password"
+                            className="pr-10"
                             required
                         />
-
-                        <button
+                        <Button
                             type="button"
-                            onClick={() => setShowPassword(!showPassword)}
-                            className="absolute top-1/2 right-4 -translate-y-1/2 text-xl text-gray-500 hover:text-gray-700 hover:bg-gray-100 p-1.5 rounded-full transition-all"
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                            onClick={() => setShowPassword((prev) => !prev)}
+                            className="absolute right-1 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)] hover:bg-transparent"
                         >
-                            {showPassword ? <FiEyeOff /> : <FiEye />}
-                        </button>
+                            {showPassword ? <EyeOff /> : <Eye />}
+                        </Button>
                     </div>
-                </label>
+                </div>
 
                 <input type="hidden" name="redirect" value={redirectTo} />
 
-                {/* Submit */}
-                <button
-                    type="submit"
-                    className="w-full bg-black hover:bg-gray-700 text-white py-2 rounded mt-4 transition-colors"
-                >
-                    Iniciar Sesión
-                </button>
+                <Button type="submit" size="lg" className="w-full" disabled={isPending}>
+                    {isPending ? "Iniciando sesión..." : "Iniciar sesión"}
+                </Button>
             </form>
 
-            {/* Links */}
-            <nav className="flex justify-between text-xs text-gray-600 my-4">
-                
-                {/* Register */}
-                <p>
-                    ¿No tienes cuenta?{" "}
-                    <Link
-                        href={
-                            searchParams.get("redirect")
-                                ? `/auth/registro?redirect=${searchParams.get("redirect")}`
-                                : "/auth/registro"
-                        }
-                        className="text-black font-semibold hover:underline"
-                    >
-                        Regístrate
-                    </Link>
-                </p>
-
-                {/* Reset password */}
-                <p>
-                    ¿Olvidaste tu contraseña?{" "}
-                    <Link
-                        href="/auth/forgot-password"
-                        className="text-black font-semibold hover:underline"
-                    >
-                        Recuperar acceso
-                    </Link>
-                </p>
-            </nav>
+            <p className="text-center text-sm text-[var(--color-text-secondary)]">
+                ¿No tienes cuenta?{" "}
+                <Link
+                    href={registerHref}
+                    className="font-medium text-[var(--color-text-primary)] hover:underline"
+                >
+                    Regístrate
+                </Link>
+            </p>
         </div>
     )
 }

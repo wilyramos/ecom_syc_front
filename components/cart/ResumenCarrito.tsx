@@ -1,12 +1,14 @@
-// File: components/cart/ResumenCarrito.tsx
 "use client";
 
+import { Label } from "@/components/ui/label";
+// File: components/cart/ResumenCarrito.tsx
 import { useCartStore } from "@/src/store/cartStore";
 import ItemCarrito from "./ItemCarrito";
 import { useRouter } from "next/navigation";
-import { FaShoppingCart } from "react-icons/fa";
-import { HeadingH1 } from "../ui/Heading";
 import { Button } from "../ui/button";
+import PageHeader from "../store/PageHeader";
+import EmptyState from "../store/EmptyState";
+import { ShoppingCart } from "lucide-react";
 
 export default function ResumenCarrito() {
     const { cart } = useCartStore();
@@ -16,30 +18,28 @@ export default function ResumenCarrito() {
 
     if (cart.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center py-20 text-center">
-                <FaShoppingCart size={50} className="text-[var(--color-border-default)] mb-4" />
-                <p className="text-[var(--color-text-secondary)] mb-6 text-sm">Tu carrito está vacío.</p>
-                <button
-                    onClick={() => router.push("/productos")}
-                    className="bg-[var(--color-bg-inverse)] text-[var(--color-text-inverse)] px-6 py-2.5 rounded-full hover:bg-[var(--color-action-primary)] transition-colors text-sm font-medium"
-                >
-                    Seguir comprando
-                </button>
-            </div>
+            <EmptyState
+                icon={<ShoppingCart size={22} />}
+                title="Tu carrito está vacío"
+                description="Explora el catálogo y agrega los productos que te interesen."
+                action={
+                    <Button onClick={() => router.push("/catalogo")} variant="primary" className="rounded-full px-6">
+                        Seguir comprando
+                    </Button>
+                }
+            />
         );
     }
 
     return (
-        <div className="max-w-6xl mx-auto py-1 md:py-8">
-            <HeadingH1 className="text-lg md:text-2xl text-[var(--color-text-primary)]">
-                Resumen del carrito
-            </HeadingH1>
+        <div className="flex flex-col">
+            <PageHeader
+                title="Resumen del carrito"
+                meta={`${totalUnidades} ${totalUnidades === 1 ? "producto" : "productos"} en tu carrito`}
+                className="pb-6 md:pb-8"
+            />
 
-            <p className="text-xs md:text-sm text-[var(--color-text-secondary)] mb-4 md:mb-8">
-                {totalUnidades} {totalUnidades === 1 ? "producto" : "productos"} en tu carrito.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 md:gap-6 gap-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-6">
 
                 {/* LISTA DE PRODUCTOS */}
                 <div className="md:col-span-2 bg-[var(--color-bg-primary)] rounded-xl p-2 md:p-4 border border-[var(--color-border-subtle)]">
@@ -78,9 +78,9 @@ export default function ResumenCarrito() {
 
                     {/* CUPÓN */}
                     <div className="pt-1 md:pt-2">
-                        <label className="text-xs md:text-sm text-[var(--color-text-secondary)] mb-1 block">
+                        <Label className="text-xs md:text-sm text-[var(--color-text-secondary)] mb-1 block">
                             ¿Tienes un cupón?
-                        </label>
+                        </Label>
                         <div className="flex items-center gap-2">
                             <input
                                 type="text"
@@ -88,9 +88,9 @@ export default function ResumenCarrito() {
                                 disabled
                                 className="flex-1 border border-[var(--color-border-default)] bg-[var(--color-bg-secondary)] rounded-lg px-3 py-2 text-xs text-[var(--color-text-primary)] placeholder-[var(--color-text-tertiary)] focus:outline-none opacity-70"
                             />
-                            <button className="text-xs text-[var(--color-text-secondary)] border border-[var(--color-border-default)] px-3 py-2 rounded-lg bg-[var(--color-bg-tertiary)] hover:bg-[var(--color-surface-hover)] transition-colors">
+                            <Button variant="outline" size="sm" className="text-xs text-[var(--color-text-secondary)] border border-[var(--color-border-default)] px-3 py-2 rounded-lg bg-[var(--color-bg-tertiary)] hover:bg-[var(--color-surface-hover)] transition-colors">
                                 Aplicar
-                            </button>
+                            </Button>
                         </div>
                     </div>
 
@@ -98,7 +98,7 @@ export default function ResumenCarrito() {
                         Verifica tus productos antes de continuar.
                     </p>
 
-                    <Button onClick={() => router.push("/checkout/profile")} variant="accent">
+                    <Button onClick={() => router.push("/checkout/profile")} variant="primary">
                         Finalizar Compra
                     </Button>
                 </div>

@@ -1,9 +1,12 @@
 import { Metadata } from "next";
 import { getProductsMainPage } from "@/src/services/products";
-// import FilterSidebar from "@/components/filters/filter-sidebar";
-import ProductGrid from "@/components/product/product-grid";
-import Pagination from "@/components/ui/Pagination";
-import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import ProductCard from "@/components/home/product/ProductCard";
+import ProductGrid from "@/components/store/ProductGrid";
+import StoreSection from "@/components/store/StoreSection";
+import PageHeader from "@/components/store/PageHeader";
+import EmptyState from "@/components/store/EmptyState";
+import Pagination from "@/components/ui/data-pagination";
+import { SearchX } from "lucide-react";
 
 // 1. Tipado de Props (Next.js 15 utiliza Promesas para params)
 interface SearchPageProps {
@@ -57,14 +60,15 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
     if (!data) {
         return (
-            <div className="container mx-auto px-4 py-20 text-center">
-                <h2 className="text-xl font-bold text-[var(--store-text)]">
-                    Error al cargar los productos
-                </h2>
-                <p className="text-[var(--store-text-muted)]">Por favor, intenta de nuevo más tarde.</p>
-            </div>
+            <StoreSection>
+                <EmptyState
+                    title="Error al cargar los productos"
+                    description="Por favor, intenta de nuevo más tarde."
+                />
+            </StoreSection>
         );
     }
+
     const itemListSchema = {
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -77,85 +81,53 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         })),
     };
 
-    // 5. DEFINICIÓN DE BREADCRUMBS
-    const breadcrumbSegments = [{ label: "Catálogo", href: "/productos" }];
+    // 5. DEFINICIÓN DE BREADCRUMBS (el inicio lo añade el componente Breadcrumbs)
+    const breadcrumbs = [{ label: "Catálogo", href: "/catalogo" }];
     if (params.category) {
-        breadcrumbSegments.push({ label: params.category, href: `/search?category=${params.category}` });
+        breadcrumbs.push({ label: params.category, href: `/search?category=${params.category}` });
     }
 
     return (
-        <div className="bg-[var(--store-bg)] min-h-screen">
-            {/* Inyección de Schema.org en el <head> a través del body */}
+        <>
+            {/* Inyección de Schema.org */}
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
             />
 
-            <div className="container mx-auto px-4 py-8">
-                {/* Navegación y Título */}
-                <header className="mb-8">
-                    <Breadcrumbs 
-                        items={[
-                            { label: "Inicio", href: "/" },
-                            ...breadcrumbSegments
-                        ]}
-                    />
-                    <h1 className="text-3xl md:text-4xl font-bold text-[var(--store-text)] mt-4 tracking-tight">
-                        {params.q ? `Resultados para "${params.q}"` : "Ver Catálogo"}
-                    </h1>
-                    {data.totalProducts > 0 && (
-                        <p className="text-sm text-[var(--store-text-muted)] mt-2 font-medium">
-                            {data.totalProducts} productos encontrados
-                        </p>
-                    )}
-                </header>
+            <StoreSection className="min-h-[60vh]">
+                <PageHeader
+                    breadcrumbs={breadcrumbs}
+                    title={params.q ? `Resultados para "${params.q}"` : "Ver catálogo"}
+                    meta={data.totalProducts > 0 ? `${data.totalProducts} productos encontrados` : undefined}
+                />
 
-                <div className="flex flex-col lg:flex-row gap-8">
-                    {/* COLUMNA IZQUIERDA: Filtros (Client Component) */}
-                    {/* <aside className="w-full lg:w-64 shrink-0">
-                        <div className="sticky top-24">
-                            {data.filters && data.filters.length > 0 ? (
-                                <FilterSidebar filters={data.filters[0]} />
-                            ) : (
-                                <div className="p-4 border border-[var(--store-border)] rounded-xl bg-[var(--store-surface)]">
-                                    <p className="text-xs text-[var(--store-text-muted)] text-center">
-                                        No hay filtros disponibles para esta búsqueda.
-                                    </p>
-                                </div>
-                            )}
+                {data.products.length > 0 ? (
+                    <div className="flex flex-col gap-12">
+                        <ProductGrid>
+                            {data.products.map((product) => (
+                                <ProductCard key={product._id} product={product} />
+                            ))}
+                        </ProductGrid>
+
+                        {/* Paginación con links reales (SEO) */}
+                        <div className="flex justify-center border-t border-[var(--color-border-subtle)] pt-8">
+                            <Pagination
+                                pathname="/search"
+                                currentPage={data.currentPage}
+                                totalPages={data.totalPages}
+                                limit={24}
+                            />
                         </div>
-                    </aside> */}
-
-                    {/* COLUMNA DERECHA: Resultados */}
-                    <main className="flex-1">
-                        {data.products.length > 0 ? (
-                            <div className="space-y-12">
-                                <ProductGrid products={data.products} />
-
-                                {/* Paginación con soporte para SEO (links reales) */}
-                                <div className="flex justify-center  pt-8">
-                                    <Pagination
-                                        pathname="/search"
-                                        currentPage={data.currentPage}
-                                        totalPages={data.totalPages}
-                                        limit={24}
-                                    />
-                                </div>
-                            </div>
-                        ) : (
-                            <div className="flex flex-col items-center justify-center py-32 px-4 border border-[var(--store-border)] border-dashed rounded-3xl bg-[var(--store-surface)] text-center">
-                                
-                                <h3 className="text-xl font-semibold text-[var(--store-text)]">
-                                    No encontramos lo que buscas
-                                </h3>
-                                <p className="text-[var(--store-text-muted)] max-w-xs mt-2">
-                                    Prueba ajustando los filtros o revisando la ortografía de tu búsqueda.
-                                </p>
-                            </div>
-                        )}
-                    </main>
-                </div>
-            </div>
-        </div>
+                    </div>
+                ) : (
+                    <EmptyState
+                        icon={<SearchX className="h-6 w-6" />}
+                        title="No encontramos lo que buscas"
+                        description="Prueba ajustando los filtros o revisando la ortografía de tu búsqueda."
+                    />
+                )}
+            </StoreSection>
+        </>
     );
 }

@@ -1,6 +1,6 @@
-// File: frontend/components/admin/collections/AssignedProductsList.tsx
-
 "use client";
+
+// File: frontend/components/admin/collections/AssignedProductsList.tsx
 
 import { useState } from "react";
 import { removeProductFromCollectionAction } from "@/src/actions/collection-action";
@@ -10,7 +10,7 @@ import Image from "next/image";
 import { toast } from "sonner";
 import { Loader2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Pagination from "@/components/ui/Pagination";
+import Pagination from "@/components/ui/data-pagination";
 
 interface Props {
     products: CollectionProduct[];

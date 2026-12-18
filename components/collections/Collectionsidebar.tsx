@@ -1,7 +1,8 @@
-// File: frontend/components/collections/CollectionSidebar.tsx
-
 "use client";
 
+// File: frontend/components/collections/CollectionSidebar.tsx
+
+import { Button } from "@/components/ui/button";
 import { useMemo } from "react";
 import { useCollectionNav } from "./hooks/useCollectionNav";
 import type { CatalogFilters } from "@/src/schemas/catalog";
@@ -45,15 +46,15 @@ export default function CollectionSidebar({ filters }: Props) {
     }), [filters]);
 
     const triggerClass =
-        "text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground " +
-        "hover:no-underline py-3 px-0 border-b border-border hover:text-foreground transition-colors";
+        "text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-tertiary)] " +
+        "hover:no-underline py-3 px-0 border-b border-[var(--color-border-subtle)] hover:text-[var(--color-text-primary)] transition-colors";
 
     const row =
         "flex items-center gap-2.5 px-2 py-2 rounded-sm cursor-pointer " +
-        "transition-colors hover:bg-background-secondary hover:text-foreground";
+        "transition-colors hover:bg-[var(--color-bg-primary)]-secondary hover:text-[var(--color-text-primary)]";
 
     const checkboxClass =
-        "w-3.5 h-3.5 rounded-sm border-border " +
+        "w-3.5 h-3.5 rounded-sm border-[var(--color-border-subtle)] " +
         "data-[state=checked]:bg-action-cta " +
         "data-[state=checked]:border-action-cta " +
         "data-[state=checked]:text-primary-foreground " +
@@ -61,7 +62,7 @@ export default function CollectionSidebar({ filters }: Props) {
         "transition-colors duration-150";
 
     return (
-        <div className="w-full pb-20 select-none bg-background text-foreground">
+        <div className="w-full pb-20 select-none bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
 
             <ActiveFiltersCollection />
 
@@ -81,17 +82,17 @@ export default function CollectionSidebar({ filters }: Props) {
                                     const active = isCategoryActive(cat.slug);
                                     return (
                                         <li key={cat.id}>
-                                            <button
+                                            <Button variant="menu"
                                                 onClick={() => setCategory(cat.slug)}
                                                 className={cn(
                                                     "w-full text-left px-2 py-2 text-[13px] rounded-sm transition-colors duration-150 outline-none font-medium",
                                                     active
-                                                        ? "bg-background-secondary text-action-cta font-bold"
-                                                        : "text-muted-foreground hover:bg-background-secondary/60 hover:text-foreground"
+                                                        ? "bg-[var(--color-bg-primary)]-secondary text-action-cta font-bold"
+                                                        : "text-[var(--color-text-tertiary)] hover:bg-[var(--color-bg-primary)]-secondary/60 hover:text-[var(--color-text-primary)]"
                                                 )}
                                             >
                                                 {cat.nombre}
-                                            </button>
+                                            </Button>
                                         </li>
                                     );
                                 })}
@@ -112,12 +113,12 @@ export default function CollectionSidebar({ filters }: Props) {
                                         <div
                                             key={brand.id}
                                             onClick={() => setBrand(brand.slug)}
-                                            className={cn(row, active && "bg-background-secondary text-foreground font-semibold")}
+                                            className={cn(row, active && "bg-[var(--color-bg-primary)]-secondary text-[var(--color-text-primary)] font-semibold")}
                                         >
                                             <Checkbox checked={active} className={checkboxClass} />
                                             <span className={cn(
                                                 "text-[13px] font-medium transition-colors duration-150",
-                                                active ? "text-foreground" : "text-muted-foreground"
+                                                active ? "text-[var(--color-text-primary)]" : "text-[var(--color-text-tertiary)]"
                                             )}>
                                                 {brand.nombre}
                                             </span>
@@ -141,12 +142,12 @@ export default function CollectionSidebar({ filters }: Props) {
                                         <div
                                             key={line.id}
                                             onClick={() => setLine(line.slug)}
-                                            className={cn(row, active && "bg-background-secondary text-foreground font-semibold")}
+                                            className={cn(row, active && "bg-[var(--color-bg-primary)]-secondary text-[var(--color-text-primary)] font-semibold")}
                                         >
                                             <Checkbox checked={active} className={checkboxClass} />
                                             <span className={cn(
                                                 "text-[13px] font-medium transition-colors duration-150",
-                                                active ? "text-foreground" : "text-muted-foreground"
+                                                active ? "text-[var(--color-text-primary)]" : "text-[var(--color-text-tertiary)]"
                                             )}>
                                                 {line.nombre}
                                             </span>
@@ -172,14 +173,14 @@ export default function CollectionSidebar({ filters }: Props) {
                                             <div
                                                 key={val}
                                                 onClick={() => updateFilter(attr.name, val)}
-                                                className={cn(row, checked && "bg-background-secondary text-foreground font-semibold")}
+                                                className={cn(row, checked && "bg-[var(--color-bg-primary)]-secondary text-[var(--color-text-primary)] font-semibold")}
                                             >
                                                 <Checkbox checked={checked} className={checkboxClass} />
                                                 <div className="flex items-center gap-2">
                                                     {isColorAttr && <ColorCircle color={val} size={12} />}
                                                     <span className={cn(
                                                         "text-[13px] font-medium capitalize transition-colors duration-150",
-                                                        checked ? "text-foreground" : "text-muted-foreground"
+                                                        checked ? "text-[var(--color-text-primary)]" : "text-[var(--color-text-tertiary)]"
                                                     )}>
                                                         {val}
                                                     </span>

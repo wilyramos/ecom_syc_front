@@ -4,8 +4,8 @@ import { useState } from "react";
 import { createMPPreferenceWithOrderId } from "@/actions/checkout/create-mp-preference-orderid.ts";
 import { Button } from "@/components/ui/button";
 import SpinnerLoading from "@/components/ui/SpinnerLoading";
-import ErrorMessage from "@/components/ui/ErrorMessage";
-import { GoLinkExternal } from "react-icons/go";
+import { FieldError } from "@/components/ui/field";
+import { ExternalLink } from "lucide-react";
 
 export default function CheckoutProMP({ orderId }: { orderId: string }) {
   const [loading, setLoading] = useState(false);
@@ -45,13 +45,13 @@ export default function CheckoutProMP({ orderId }: { orderId: string }) {
           </>
         ) : (
           <>
-            <GoLinkExternal size={18} />
+            <ExternalLink size={18} />
             <span>Pagar Ahora</span>
           </>
         )}
       </Button>
 
-      {error && <ErrorMessage>{error}</ErrorMessage>}
+      {error && <FieldError>{error}</FieldError>}
     </div>
   );
 }

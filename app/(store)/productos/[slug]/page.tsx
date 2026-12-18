@@ -3,7 +3,7 @@
 import { GetProductsBySlug } from '@/src/services/products';
 import ProductPageServer from '@/components/home/product/ProductPageServer';
 import { Suspense } from 'react';
-import SpinnerLoading from '@/components/ui/SpinnerLoading';
+import ProductDetailSkeleton from "@/components/skeletons/product-detail-skeleton";
 import type { Metadata } from "next";
 import { notFound } from 'next/navigation';
 import ProductJsonLd from '@/components/seo/ProductJsonLd';
@@ -86,11 +86,11 @@ export default async function pageProduct({ params }: { params: Params }) {
     const producto = await GetProductsBySlug(slug);
 
     return (
-        <main className='md:max-w-screen-2xl mx-auto'>
+        <div>
             <ProductJsonLd producto={producto} />
-            <Suspense fallback={<SpinnerLoading />}>
+            <Suspense fallback={<ProductDetailSkeleton />}>
                 <ProductPageServer producto={producto} />
             </Suspense>
-        </main>
+        </div>
     );
 }

@@ -6,9 +6,9 @@ import { CheckCircle2, Clock, MessageSquare, Cpu, Smartphone } from "lucide-reac
 
 export default function SoporteTecnicoPage() {
   return (
-    <div className="min-h-screen text-foreground">
+    <div className="min-h-screen text-[var(--color-text-primary)]">
       {/* --- HERO SECTION --- */}
-      <section className="relative border-b border-border py-16 bg-card">
+      <section className="relative border-b border-[var(--color-border-subtle)] py-16 bg-card">
         <div className="max-w-5xl mx-auto px-6">
           <div className="flex flex-col md:flex-row gap-12 items-center">
             <div className="space-y-6 flex-1">
@@ -19,7 +19,7 @@ export default function SoporteTecnicoPage() {
                 Soporte Técnico <br />
                 <span style={{ color: "var(--color-accent)" }}>Especialista Apple.</span>
               </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-lg text-[var(--color-text-tertiary)] leading-relaxed">
                 Tu iPhone, iPad o Mac en las mejores manos. Diagnóstico preciso, tecnología de vanguardia y el cuidado que tu equipo Apple merece.
               </p>
               <Link href="/hc/contacto-y-soporte" className="inline-flex items-center gap-2 text-white px-8 py-4 rounded-lg font-bold transition-opacity hover:opacity-90" style={{ backgroundColor: "var(--color-accent)" }}>
@@ -47,10 +47,10 @@ export default function SoporteTecnicoPage() {
             { icon: Smartphone, title: "Software & Diagnóstico", desc: "Solucionamos errores de sistema, actualizaciones y seguridad." },
             { icon: CheckCircle2, title: "Garantía", desc: "Respaldamos cada intervención con garantía escrita." }
           ].map((feat, i) => (
-            <div key={i} className="p-8 rounded-2xl border border-border bg-card">
+            <div key={i} className="p-8 rounded-2xl border border-[var(--color-border-subtle)] bg-card">
               <feat.icon className="mb-4" size={20} style={{ color: "var(--color-accent)" }} />
               <h3 className="text-lg font-bold mb-2">{feat.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{feat.desc}</p>
+              <p className="text-sm text-[var(--color-text-tertiary)] leading-relaxed">{feat.desc}</p>
             </div>
           ))}
         </div>
@@ -63,10 +63,10 @@ export default function SoporteTecnicoPage() {
             <Clock size={32} style={{ color: "var(--color-accent)" }} />
             <div>
               <h3 className="text-xl font-bold">Tiempo de entrega</h3>
-              <p className="text-muted-foreground text-sm">Tu equipo listo entre 48h y 72h hábiles.</p>
+              <p className="text-[var(--color-text-tertiary)] text-sm">Tu equipo listo entre 48h y 72h hábiles.</p>
             </div>
           </div>
-          <p className="text-xs italic text-muted-foreground max-w-sm">
+          <p className="text-xs italic text-[var(--color-text-tertiary)] max-w-sm">
             *Los tiempos varían según la complejidad de la reparación y disponibilidad de repuestos.
           </p>
         </div>

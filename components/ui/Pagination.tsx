@@ -1,95 +1,127 @@
-"use client";
+import * as React from "react"
+import { cn } from "@/lib/utils"
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MoreHorizontalIcon,
+} from "lucide-react"
 
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { buttonVariants, type Button } from "@/components/ui/button"
 
-type PaginationProps = {
-    currentPage: number;
-    totalPages: number;
-    limit?: number;
-    pathname: string;
-};
+function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
+  return (
+    <nav
+      role="navigation"
+      aria-label="pagination"
+      data-slot="pagination"
+      className={cn("mx-auto flex w-full justify-center", className)}
+      {...props}
+    />
+  )
+}
 
-export default function Pagination({
-    currentPage,
-    totalPages,
-    limit = 10,
-    pathname,
-}: PaginationProps) {
-    const searchParams = useSearchParams();
+function PaginationContent({
+  className,
+  ...props
+}: React.ComponentProps<"ul">) {
+  return (
+    <ul
+      data-slot="pagination-content"
+      className={cn("flex flex-row items-center gap-1", className)}
+      {...props}
+    />
+  )
+}
 
-    const getPageLink = (page: number) => {
-        const params = new URLSearchParams(searchParams.toString());
-        params.set("page", page.toString());
-        params.set("limit", limit.toString());
-        return `${pathname}?${params.toString()}`;
-    };
+function PaginationItem({ ...props }: React.ComponentProps<"li">) {
+  return <li data-slot="pagination-item" {...props} />
+}
 
-    const createPages = () => {
-        const pages = [];
-        const sidePages = 1;
+type PaginationLinkProps = {
+  isActive?: boolean
+} & Pick<React.ComponentProps<typeof Button>, "size"> &
+  React.ComponentProps<"a">
 
-        if (currentPage > sidePages + 2) {
-            pages.push(1, "...");
-        } else {
-            for (let i = 1; i <= Math.min(sidePages + 2, totalPages); i++) {
-                pages.push(i);
-            }
-        }
+function PaginationLink({
+  className,
+  isActive,
+  size = "icon",
+  ...props
+}: PaginationLinkProps) {
+  return (
+    <a
+      aria-current={isActive ? "page" : undefined}
+      data-slot="pagination-link"
+      data-active={isActive}
+      className={cn(
+        buttonVariants({
+          variant: isActive ? "outline" : "ghost",
+          size,
+        }),
+        className
+      )}
+      {...props}
+    />
+  )
+}
 
-        const startPage = Math.max(2, currentPage - 1);
-        const endPage = Math.min(totalPages - 1, currentPage + 1);
+function PaginationPrevious({
+  className,
+  ...props
+}: React.ComponentProps<typeof PaginationLink>) {
+  return (
+    <PaginationLink
+      aria-label="Go to previous page"
+      size="default"
+      className={cn("gap-1 px-2.5 sm:pl-2.5", className)}
+      {...props}
+    >
+      <ChevronLeftIcon />
+      <span className="hidden sm:block">Previous</span>
+    </PaginationLink>
+  )
+}
 
-        for (let i = startPage; i <= endPage; i++) {
-            if (!pages.includes(i)) {
-                pages.push(i);
-            }
-        }
+function PaginationNext({
+  className,
+  ...props
+}: React.ComponentProps<typeof PaginationLink>) {
+  return (
+    <PaginationLink
+      aria-label="Go to next page"
+      size="default"
+      className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
+      {...props}
+    >
+      <span className="hidden sm:block">Next</span>
+      <ChevronRightIcon />
+    </PaginationLink>
+  )
+}
 
-        if (currentPage < totalPages - (sidePages + 1)) {
-            pages.push("...", totalPages);
-        } else {
-            for (
-                let i = Math.max(totalPages - (sidePages + 1), 2);
-                i <= totalPages;
-                i++
-            ) {
-                if (!pages.includes(i)) {
-                    pages.push(i);
-                }
-            }
-        }
+function PaginationEllipsis({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      aria-hidden
+      data-slot="pagination-ellipsis"
+      className={cn("flex size-9 items-center justify-center", className)}
+      {...props}
+    >
+      <MoreHorizontalIcon className="size-4" />
+      <span className="sr-only">More pages</span>
+    </span>
+  )
+}
 
-        return pages;
-    };
-
-    const pages = createPages();
-
-    return (
-        <div className="flex justify-center items-center mt-2">
-            <nav className="inline-flex items-center space-x-2 p-2">
-                {pages.map((page, index) =>
-                    typeof page === "number" ? (
-                        <Link
-                            key={page}
-                            href={getPageLink(page)}
-                            className={`flex items-center justify-center w-8 h-8 text-sm font-medium rounded transition-colors ${page === currentPage
-                                    ? "bg-black text-white shadow"
-                                    : "text-gray-600 hover:bg-gray-100 hover:text-blue-800"
-                                }`}
-                        >
-                            {page}
-                        </Link>
-                    ) : (
-                        <span
-                            key={`ellipsis-${index}`}
-                            className="flex items-center justify-center w-9 h-9 text-sm text-gray-400"
-                        >
-                            ...
-                        </span>
-                    )
-                )}
-            </nav>
-        </div>
-    );
+export {
+  Pagination,
+  PaginationContent,
+  PaginationLink,
+  PaginationItem,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationEllipsis,
 }

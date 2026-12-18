@@ -1,4 +1,6 @@
 import { getActiveCollections } from "@/src/services/collection-service";
+import StoreSection from "@/components/store/StoreSection";
+import SectionHeader from "@/components/store/SectionHeader";
 import ColleccionesCarousel from "./ColleccionesCarousel";
 
 export default async function ColleccionesSection() {
@@ -6,11 +8,9 @@ export default async function ColleccionesSection() {
     if (!collections || collections.length === 0) return null;
 
     return (
-        <section className="w-full max-w-screen-2xl mx-auto px-4 md:px-12 my-5">
-          
-            <div className="mt-4">
-                <ColleccionesCarousel collections={collections} />
-            </div>
-        </section>
+        <StoreSection tone="muted">
+            <SectionHeader title="Colecciones" actionHref="/colecciones" />
+            <ColleccionesCarousel collections={collections} />
+        </StoreSection>
     );
 }

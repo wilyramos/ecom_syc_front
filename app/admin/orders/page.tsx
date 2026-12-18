@@ -1,9 +1,10 @@
 import { getOrders } from "@/src/services/orders";
 import OrdersTable from "@/components/admin/orders/OrdersTable";
-import Pagination from "@/components/ui/Pagination";
+import DataPagination from "@/components/ui/data-pagination";
 import AddOrderButton from "@/components/admin/orders/AddOrderButton";
 import OrdersTableFilters from "@/components/admin/orders/OrdersTableFilters";
 import AdminPageWrapper from "@/components/admin/AdminPageWrapper";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 
 type PageOrdersProps = {
     searchParams: Promise<{
@@ -25,7 +26,6 @@ export default async function pageOrders({ searchParams }: PageOrdersProps) {
     const page = Number(params.page) || 1;
     const limit = Number(params.limit) || 25;
 
-    // Get orders from the backend
     const data = await getOrders({
         page,
         limit,
@@ -43,35 +43,27 @@ export default async function pageOrders({ searchParams }: PageOrdersProps) {
     const totalPages = Math.ceil(totalOrders / limit);
 
     return (
-        <AdminPageWrapper
-            title="Pedidos"
-            showBackButton={false}
-            actions={<AddOrderButton />}
-        >
-            <div className="space-y-4">
+        <AdminPageWrapper title="Pedidos" showBackButton={false} actions={<AddOrderButton />}>
+            <div className="flex flex-col gap-4">
                 <OrdersTableFilters />
 
                 {!orders ? (
-                    <div className="flex flex-col">
-                        <h2 className="text-lg sm:text-xlpy-10">
-                            No hay pedidos disponibles.
-                        </h2>
-                    </div>
+                    <Empty>
+                        <EmptyHeader>
+                            <EmptyTitle>No hay pedidos disponibles</EmptyTitle>
+                        </EmptyHeader>
+                    </Empty>
                 ) : orders.length === 0 ? (
-                    <div className="flex justify-center">
-                        <h2 className="text-base sm:text-lg">
-                            No se encontraron pedidos con los filtros aplicados.
-                        </h2>
-                    </div>
+                    <Empty>
+                        <EmptyHeader>
+                            <EmptyTitle>Sin resultados</EmptyTitle>
+                            <EmptyDescription>No se encontraron pedidos con los filtros aplicados.</EmptyDescription>
+                        </EmptyHeader>
+                    </Empty>
                 ) : (
                     <>
                         <OrdersTable orders={orders} />
-                        <Pagination
-                            currentPage={page}
-                            totalPages={totalPages}
-                            limit={limit}
-                            pathname="/admin/orders"
-                        />
+                        <DataPagination currentPage={page} totalPages={totalPages} limit={limit} pathname="/admin/orders" />
                     </>
                 )}
             </div>

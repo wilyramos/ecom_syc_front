@@ -2,31 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-    HiUser, HiOutlineUser,
-    HiArchiveBox, HiOutlineArchiveBox,
-    HiLockClosed, HiOutlineLockClosed
-} from "react-icons/hi2";
 import { cn } from "@/lib/utils";
+import { Archive, Lock, User } from "lucide-react";
 
 const links = [
     {
         href: '/profile',
         label: 'Datos personales',
-        iconActive: HiUser,
-        iconInactive: HiOutlineUser
+        iconActive: User,
+        iconInactive: User
     },
     {
         href: '/profile/orders',
         label: 'Mis pedidos',
-        iconActive: HiArchiveBox,
-        iconInactive: HiOutlineArchiveBox
+        iconActive: Archive,
+        iconInactive: Archive
     },
     {
         href: '/profile/password',
         label: 'Seguridad',
-        iconActive: HiLockClosed,
-        iconInactive: HiOutlineLockClosed
+        iconActive: Lock,
+        iconInactive: Lock
     },
 ];
 

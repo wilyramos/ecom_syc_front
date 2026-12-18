@@ -3,7 +3,7 @@ import type { CategoryResponse } from "@/src/schemas/category.schema"
 import CategoryForm from "./CategoryForm"
 import { editCategoryAction, type ActionStateType } from "@/actions/category/category-action";
 import { useActionState, useEffect } from "react"
-import { toast } from "react-toastify"
+import { toast } from "sonner"
 import { useRouter } from "next/navigation";
 
 

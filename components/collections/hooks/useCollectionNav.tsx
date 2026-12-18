@@ -1,6 +1,6 @@
-// File: frontend/components/collections/hooks/useCollectionNav.ts
 "use client";
 
+// File: frontend/components/collections/hooks/useCollectionNav.ts
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
 

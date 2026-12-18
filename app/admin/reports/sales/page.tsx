@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import SalesReportsResultsAdmin from '@/components/admin/reports/SalesReportsResultsAdmin';
-import SpinnerLoading from '@/components/ui/SpinnerLoading';
+import { ReportContentSkeleton } from "@/components/skeletons/admin-page-skeleton";
 
 type SalesReportsPageProps = {
     searchParams: Promise<{
@@ -16,7 +16,7 @@ export default async function SalesReportsPage({ searchParams }: SalesReportsPag
         <div className="space-y-6">
             <Suspense fallback={
                 <div className="flex justify-center py-20">
-                    <SpinnerLoading />
+                    <ReportContentSkeleton />
                 </div>
             }>
                 <SalesReportsResultsAdmin 

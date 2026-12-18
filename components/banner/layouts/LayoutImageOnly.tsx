@@ -1,6 +1,6 @@
-// File: frontend/components/banner/layouts/LayoutImageOnly.tsx
 "use client";
 
+// File: frontend/components/banner/layouts/LayoutImageOnly.tsx
 import Link from "next/link";
 import Image from "next/image";
 import { useRef } from "react";
@@ -13,7 +13,7 @@ export default function LayoutImageOnly({ banner }: { banner: SliderBanner }) {
     const isVideo = Boolean(media?.videoUrl);
 
     const content = (
-        <div className="banner-slot relative w-full overflow-hidden border border-border">
+        <div className="banner-slot relative w-full overflow-hidden border border-[var(--color-border-subtle)]">
             {/* ── Media ─────────────────────────────────────────── */}
             {isVideo ? (
                 <video

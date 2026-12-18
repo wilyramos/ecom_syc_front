@@ -120,7 +120,7 @@ export default async function Page({ params, searchParams }: Props) {
             "itemListElement": data.products.map((product, index) => ({
                 "@type": "ListItem",
                 "position": index + 1,
-                "url": `${baseUrl}/producto/${product.slug}`,
+                "url": `${baseUrl}/productos/${product.slug}`,
                 "name": product.nombre
             }))
         }

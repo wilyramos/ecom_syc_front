@@ -8,8 +8,8 @@ import DeleteProductButton from "@/components/admin/products/DeleteProductButton
 import AdminPageWrapper from "@/components/admin/AdminPageWrapper";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { IoDuplicate } from "react-icons/io5";
 import { cn } from "@/lib/utils";
+import { Copy } from "lucide-react";
 
 type Params = Promise<{
     id: string;
@@ -56,7 +56,7 @@ export default async function ProductDetailsPage({ params }: { params: Params })
                         href={`/admin/products/new?duplicate=${product._id}`}
                         className={cn(buttonVariants({ variant: "outline", size: "default" }))}
                     >
-                        <IoDuplicate className="w-4 h-4" />
+                        <Copy className="w-4 h-4" />
                         <span>Duplicar</span>
                     </Link>
                     <DeleteProductButton productId={product._id} />

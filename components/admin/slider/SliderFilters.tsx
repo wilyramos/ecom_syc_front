@@ -1,6 +1,6 @@
-// File: src/components/admin/slider/SliderFilters.tsx
 "use client";
 
+// File: src/components/admin/slider/SliderFilters.tsx
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useState, useTransition }    from "react";
 import { useDebouncedCallback }                    from "use-debounce";

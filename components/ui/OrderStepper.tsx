@@ -1,9 +1,9 @@
-// components/ui/OrderStepper.tsx
 "use client";
 
+// components/ui/OrderStepper.tsx
 import { cn } from "@/lib/utils";
-import { BsCheckCircleFill } from "react-icons/bs";
 import type { TOrderStatus } from "@/src/schemas/index"
+import { CircleCheck } from "lucide-react";
 
 const steps = [
     { label: "Esperando pago", value: "awaiting_payment" },
@@ -17,7 +17,7 @@ export default function OrderStepper({ status }: { status: TOrderStatus }) {
     if (status === "canceled") {
         return (
             <div className="flex items-center gap-2 text-red-600 text-sm font-semibold">
-                <BsCheckCircleFill className="text-red-500" />
+                <CircleCheck className="text-red-500" />
                 Pedido cancelado
             </div>
         );
@@ -40,7 +40,7 @@ export default function OrderStepper({ status }: { status: TOrderStatus }) {
                                         : "border-gray-300 text-gray-400"
                                 )}
                             >
-                                {isCompleted ? <BsCheckCircleFill className="text-white w-4 h-4" /> : i + 1}
+                                {isCompleted ? <CircleCheck className="text-white w-4 h-4" /> : i + 1}
                             </div>
                             <span
                                 className={cn(

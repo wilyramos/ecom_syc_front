@@ -1,9 +1,8 @@
 import { verifySession } from "@/src/auth/dal";
 import AdminSidebar from "@/components/admin/AdminSidebar";
-import MobileSidebar from "@/components/admin/MobileSidebar";
-import ToastNotification from "@/components/ui/ToastNotification";
 import { redirect } from "next/navigation";
-import Logo from "@/components/ui/Logo";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Separator } from "@/components/ui/separator";
 
 export default async function AdminLayout({
     children,
@@ -17,49 +16,17 @@ export default async function AdminLayout({
     }
 
     return (
-        <>
-            {/* Mobile Top Bar */}
-            <div
-                className="
-                    md:hidden fixed top-0 inset-x-0 z-40
-                    h-14 bg-[var(--color-bg-inverse)]
-                    border-b border-[var(--sl-border)]
-                "
-            >
-                <div className="flex h-full items-center justify-between gap-3 px-4">
-                    <MobileSidebar user={user} />
-
-                    <div className="flex flex-1 items-center justify-center overflow-hidden">
-                        <Logo
-                            size="sm"
-                            color="white"
-                            className="h-8 max-w-[120px]"
-                        />
-                    </div>
-
-                    {/* spacer */}
-                    <div className="w-9 shrink-0" />
-                </div>
-            </div>
-
-            {/* Desktop Layout */}
-            <div className="hidden md:grid grid-cols-[256px_1fr]">
-                <div className="sticky top-0 h-screen">
-                    <AdminSidebar user={user} />
-                </div>
-
-                {/* El layout principal maneja el scroll y el fondo general */}
-                <main className="overflow-y-auto min-h-screen bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)]">
+        <SidebarProvider>
+            <AdminSidebar user={user} />
+            <SidebarInset className="min-w-0 bg-muted/40">
+                <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+                    <SidebarTrigger className="-ml-1" />
+                    <Separator orientation="vertical" className="mr-2 h-4" />
+                </header>
+                <main className="mx-auto flex w-full min-w-0 max-w-7xl flex-1 flex-col gap-6 p-4 md:p-6 lg:p-8">
                     {children}
                 </main>
-            </div>
-
-            {/* Mobile Content Grid */}
-            <div className="md:hidden mt-14 min-h-[calc(100vh-3.5rem)] bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)]">
-                {children}
-            </div>
-
-            <ToastNotification />
-        </>
+            </SidebarInset>
+        </SidebarProvider>
     );
 }

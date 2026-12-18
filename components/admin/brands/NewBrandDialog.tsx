@@ -11,7 +11,7 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import ErrorMessage from "@/components/ui/ErrorMessage";
+import { FieldError } from "@/components/ui/field";
 
 
 import React, { useActionState, useEffect, useState } from 'react'
@@ -47,7 +47,7 @@ export default function NewBrandDialog({ trigger }: { trigger: React.ReactNode }
 
                 <form action={dispatch} className="space-y-4">
                     {state.errors && state.errors.map((error, index) => (
-                        <ErrorMessage key={index}>{error}</ErrorMessage>
+                        <FieldError key={index}>{error}</FieldError>
                     ))}
                     <Input name="nombre" placeholder="Nombre" />
                     <Input name="descripcion" placeholder="Descripción" />

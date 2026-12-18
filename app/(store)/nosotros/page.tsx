@@ -46,7 +46,7 @@ const steps = [
 
 export default function NosotrosPage() {
   return (
-    <main className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-[var(--color-bg-primary)] text-slate-900">
 
       {/* ── HERO ── */}
       <header className="bg-[#000000] px-6 sm:px-20 py-20 sm:py-28">
@@ -67,7 +67,7 @@ export default function NosotrosPage() {
           </div>
 
           {/* Firma */}
-          <p className="text-sm text-slate-500 mt-10 border-t border-white/10 pt-6">
+          <p className="text-sm text-slate-500 mt-10 border-t border-[var(--color-border-subtle)]/10 pt-6">
             S&C Mobile.
           </p>
 
@@ -100,7 +100,7 @@ export default function NosotrosPage() {
       {steps.map((step) => (
         <div
           key={step.num}
-          className="flex flex-col md:flex-row md:items-center gap-4 md:gap-12 py-7 border-b border-white/5 last:border-0"
+          className="flex flex-col md:flex-row md:items-center gap-4 md:gap-12 py-7 border-b border-[var(--color-border-subtle)]/5 last:border-0"
         >
           {/* Cabecera del paso en móviles (Número + Icono + Título) */}
           <div className="flex items-center gap-4 md:gap-6 min-w-0 md:shrink-0">
@@ -114,10 +114,10 @@ export default function NosotrosPage() {
           </div>
 
           {/* Línea divisoria decorativa (Solo visible en pantallas grandes) */}
-          <div className="hidden md:block h-px flex-1 bg-white/5" />
+          <div className="hidden md:block h-px flex-1 bg-[var(--color-bg-primary)]/5" />
 
           {/* Contenido principal (Descripción + Badge) */}
-          <div className="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto md:shrink-0">
+          <div className="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto md:shrink min-w-0">
             <p className="text-slate-500 text-md md:text-xl leading-relaxed md:w-80">
               {step.desc}
             </p>
@@ -163,6 +163,6 @@ export default function NosotrosPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

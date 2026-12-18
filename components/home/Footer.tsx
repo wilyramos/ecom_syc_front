@@ -32,7 +32,7 @@ export default function Footer() {
             {/* Línea de acento sutil en la parte superior */}
             <div className="h-px w-full bg-gradient-to-r from-[var(--color-accent)] to-transparent opacity-60" />
 
-            <div className="max-w-screen-2xl mx-auto px-4 md:px-12 py-12 space-y-8">
+            <div className="max-w-screen-2xl mx-auto px-4 md:px-8 xl:px-12 py-12 space-y-8">
 
                 {/* ── FILA 1: logo · dirección · redes ── */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">

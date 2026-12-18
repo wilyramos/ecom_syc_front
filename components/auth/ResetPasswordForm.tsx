@@ -1,9 +1,11 @@
-'use client'
+"use client";
 
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 import { useActionState } from "react"
 import { resetPassword } from "@/actions/reset-password-action"
 import { useEffect } from "react"
-import { toast } from "react-toastify"
+import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 
 export default function ResetPasswordForm({ token }: { token: string }) {
@@ -21,51 +23,45 @@ export default function ResetPasswordForm({ token }: { token: string }) {
     }
     if (state.success) {
       toast.success(state.success, {
-        onClose: () => router.push('/auth/login'),
-        onClick: () => router.push('/auth/login')
+        onDismiss: () => router.push('/auth/login'),
       })
     }
   }, [state, router])
 
   return (
-    <div className="w-full max-w-md bg-white p-8 rounded-3xl shadow-md">
+    <div className="w-full max-w-md bg-[var(--color-bg-primary)] p-8 rounded-3xl shadow-md">
       <div className="text-center mb-6">
-        <p className="text-gray-500 mt-2">Ingresa tu nueva contraseña</p>
+        <p className="text-[var(--color-text-secondary)] mt-2">Ingresa tu nueva contraseña</p>
       </div>
 
       <form className="space-y-6" noValidate action={dispatch}>
         <div className="flex flex-col gap-1">
-          <label htmlFor="password" className="font-medium text-sm text-gray-700">
+          <Label htmlFor="password" className="font-medium text-sm text-[var(--color-text-secondary)]">
             Nueva contraseña
-          </label>
+          </Label>
           <input
             id="password"
             name="password"
             type="password"
             placeholder="********"
-            className="w-full border border-gray-300 p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-600"
+            className="w-full border border-[var(--color-border-default)] p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-600"
           />
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="password_confirmation" className="font-medium text-sm text-gray-700">
+          <Label htmlFor="password_confirmation" className="font-medium text-sm text-[var(--color-text-secondary)]">
             Repetir contraseña
-          </label>
+          </Label>
           <input
             id="password_confirmation"
             name="password_confirmation"
             type="password"
             placeholder="********"
-            className="w-full border border-gray-300 p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-600"
+            className="w-full border border-[var(--color-border-default)] p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-600"
           />
         </div>
 
-        <button
-          type="submit"
-          className="w-full bg-indigo-800 hover:bg-indigo-900 text-white font-semibold py-3 rounded-full transition-colors"
-        >
-          Guardar contraseña
-        </button>
+        <Button type="submit" variant="primary" size="lg" className="w-full">Guardar contraseña</Button>
       </form>
     </div>
   )

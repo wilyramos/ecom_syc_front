@@ -3,7 +3,7 @@
 import { useCartStore } from "@/src/store/cartStore";
 import Image from "next/image";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { MdOutlineImageNotSupported } from "react-icons/md";
+import { ImageOff } from "lucide-react";
 
 export default function ResumenFinalCarrito() {
     const { cart } = useCartStore();
@@ -15,7 +15,7 @@ export default function ResumenFinalCarrito() {
         <section className="p-5 border-l md:border-l border-[var(--color-border-subtle)] bg-transparent h-full">
             <Accordion type="single" collapsible defaultValue="resumen">
                 <AccordionItem value="resumen" className="border-b-0">
-                    <AccordionTrigger className="text-foreground font-semibold text-sm md:text-base pb-1 hover:no-underline">
+                    <AccordionTrigger className="text-[var(--color-text-primary)] font-semibold text-sm md:text-base pb-1 hover:no-underline">
                         Resumen del carrito
                     </AccordionTrigger>
 
@@ -45,30 +45,30 @@ export default function ResumenFinalCarrito() {
                                                     />
                                                 ) : (
                                                     <div className="flex items-center justify-center w-12 h-12 bg-[var(--color-bg-secondary)] rounded-lg border border-[var(--color-border-subtle)]">
-                                                        <MdOutlineImageNotSupported size={18} className="text-muted-foreground" />
+                                                        <ImageOff size={18} className="text-[var(--color-text-tertiary)]" />
                                                     </div>
                                                 )}
 
                                                 <div className="flex flex-col min-w-0">
-                                                    <p className="font-medium text-foreground text-sm break-words max-w-[150px]">
+                                                    <p className="font-medium text-[var(--color-text-primary)] text-sm break-words max-w-[150px]">
                                                         {item.nombre}
                                                     </p>
 
                                                     {attrs && (
-                                                        <p className="text-[11px] text-muted-foreground break-words max-w-[150px]">
+                                                        <p className="text-[11px] text-[var(--color-text-tertiary)] break-words max-w-[150px]">
                                                             {Object.entries(attrs)
                                                                 .map(([k, v]) => `${k}: ${v}`)
                                                                 .join(" • ")}
                                                         </p>
                                                     )}
 
-                                                    <p className="text-xs text-muted-foreground mt-0.5">
+                                                    <p className="text-xs text-[var(--color-text-tertiary)] mt-0.5">
                                                         x{item.cantidad} • S/ {price.toFixed(2)}
                                                     </p>
                                                 </div>
                                             </div>
 
-                                            <span className="text-sm font-semibold text-foreground whitespace-nowrap">
+                                            <span className="text-sm font-semibold text-[var(--color-text-primary)] whitespace-nowrap">
                                                 S/ {item.subtotal.toFixed(2)}
                                             </span>
                                         </li>
@@ -77,10 +77,10 @@ export default function ResumenFinalCarrito() {
                             </ul>
 
                             {/* Sección de Totales */}
-                            <div className="border-t border-[var(--color-border-subtle)] mt-6 pt-4 text-sm text-muted-foreground space-y-2">
+                            <div className="border-t border-[var(--color-border-subtle)] mt-6 pt-4 text-sm text-[var(--color-text-tertiary)] space-y-2">
                                 <div className="flex justify-between">
                                     <span>Subtotal</span>
-                                    <span className="font-medium text-foreground">S/ {subtotal.toFixed(2)}</span>
+                                    <span className="font-medium text-[var(--color-text-primary)]">S/ {subtotal.toFixed(2)}</span>
                                 </div>
 
                                 <div className="flex justify-between items-center">
@@ -92,7 +92,7 @@ export default function ResumenFinalCarrito() {
 
                                 <hr className="border-[var(--color-border-subtle)] my-4" />
 
-                                <div className="flex justify-between font-bold text-base text-foreground">
+                                <div className="flex justify-between font-bold text-base text-[var(--color-text-primary)]">
                                     <span>Total</span>
                                     <span className="text-lg">S/ {total.toFixed(2)}</span>
                                 </div>

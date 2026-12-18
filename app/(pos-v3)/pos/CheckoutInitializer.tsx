@@ -1,9 +1,9 @@
+"use client";
+
 /* File: app/(pos-v3)/terminaltres/CheckoutInitializer.tsx 
     @Author: whramos 
     @Description: Client-side bridge to hydrate CheckoutStore.
 */
-
-"use client";
 
 import { useEffect } from "react";
 import { useCheckoutStore } from "@/src/store/useCheckoutStore";

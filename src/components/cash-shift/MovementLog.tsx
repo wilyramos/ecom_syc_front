@@ -1,10 +1,12 @@
-/* File: src/components/cash-shift/MovementLog.tsx 
-    @Author: whramos 
-    @Description: Tabla de auditoría para movimientos manuales de caja con arquitectura de color estricta.
+/* File: src/components/cash-shift/MovementLog.tsx
+    Tabla de auditoría para movimientos manuales de caja. Usa Table y Empty de shadcn/ui.
 */
 
-import { ArrowUpRight, ArrowDownLeft, ReceiptText } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, ReceiptText } from "lucide-react";
 import { format } from "date-fns";
+import { Badge } from "@/components/ui/badge";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 interface Movement {
     _id: string;
@@ -21,61 +23,50 @@ interface Props {
 export function MovementLog({ movements }: Props) {
     if (!movements || movements.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center py-20 text-center bg-[var(--color-text-inverse)]">
-                <div className="w-12 h-12 bg-[var(--color-accent-warm-light)] flex items-center justify-center text-[var(--color-text-tertiary)] mb-3 border border-dashed border-[var(--color-accent-warm)]">
-                    <ReceiptText size={20} />
-                </div>
-                <p className="text-[10px] font-black text-[var(--color-text-tertiary)] uppercase tracking-[0.2em]">
-                    Sin registros manuales en este turno
-                </p>
-            </div>
+            <Empty>
+                <EmptyHeader>
+                    <EmptyMedia variant="icon">
+                        <ReceiptText />
+                    </EmptyMedia>
+                    <EmptyTitle>Sin registros manuales</EmptyTitle>
+                    <EmptyDescription>No hay movimientos manuales en este turno.</EmptyDescription>
+                </EmptyHeader>
+            </Empty>
         );
     }
 
     return (
-        <div className="overflow-x-auto bg-[var(--color-text-inverse)]">
-            <table className="w-full border-collapse">
-                <thead>
-                    <tr className="bg-[var(--color-accent-warm-light)] border-b border-[var(--color-accent-warm-light)]">
-                        <th className="px-6 py-3 text-left text-[9px] font-black text-[var(--color-text-secondary)] uppercase tracking-widest">Hora</th>
-                        <th className="px-6 py-3 text-left text-[9px] font-black text-[var(--color-text-secondary)] uppercase tracking-widest">Operación</th>
-                        <th className="px-6 py-3 text-left text-[9px] font-black text-[var(--color-text-secondary)] uppercase tracking-widest">Concepto / Motivo</th>
-                        <th className="px-6 py-3 text-right text-[9px] font-black text-[var(--color-text-secondary)] uppercase tracking-widest">Monto</th>
-                    </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--color-accent-warm-light)]">
+        <div className="overflow-x-auto rounded-md border">
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Hora</TableHead>
+                        <TableHead>Operación</TableHead>
+                        <TableHead>Concepto / motivo</TableHead>
+                        <TableHead className="text-right">Monto</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
                     {movements.map((m) => {
                         const isIncome = m.type === "INCOME";
-                        
                         return (
-                            <tr key={m._id} className="hover:bg-[var(--color-accent-warm-light)] transition-colors">
-                                <td className="px-6 py-4 text-[10px] font-mono font-bold text-[var(--color-text-tertiary)]">
-                                    {format(new Date(m.createdAt), "HH:mm:ss")}
-                                </td>
-                                <td className="px-6 py-4">
-                                    <div className={`flex items-center gap-1.5 text-[9px] font-black uppercase tracking-tighter ${
-                                        isIncome ? "text-[var(--color-accent-warm)]" : "text-[var(--color-text-primary)]"
-                                    }`}>
-                                        {isIncome ? 
-                                            <ArrowUpRight size={12} strokeWidth={3} className="text-[var(--color-accent-warm)]" /> : 
-                                            <ArrowDownLeft size={12} strokeWidth={3} className="text-[var(--color-text-secondary)]" />
-                                        }
+                            <TableRow key={m._id}>
+                                <TableCell className="font-mono text-muted-foreground">{format(new Date(m.createdAt), "HH:mm:ss")}</TableCell>
+                                <TableCell>
+                                    <Badge variant={isIncome ? "default" : "secondary"} className="gap-1">
+                                        {isIncome ? <ArrowUpRight /> : <ArrowDownLeft />}
                                         {isIncome ? "Entrada" : "Salida"}
-                                    </div>
-                                </td>
-                                <td className="px-6 py-4 text-[10px] text-[var(--color-text-secondary)] font-bold uppercase tracking-tight max-w-[300px] truncate">
-                                    {m.reason}
-                                </td>
-                                <td className={`px-6 py-4 text-right text-[11px] font-black ${
-                                    isIncome ? "text-[var(--color-accent-warm-hover)]" : "text-[var(--color-text-primary)]"
-                                }`}>
+                                    </Badge>
+                                </TableCell>
+                                <TableCell className="max-w-[300px] truncate">{m.reason}</TableCell>
+                                <TableCell className="text-right font-semibold tabular-nums">
                                     {isIncome ? "+" : "-"} S/ {m.amount.toFixed(2)}
-                                </td>
-                            </tr>
+                                </TableCell>
+                            </TableRow>
                         );
                     })}
-                </tbody>
-            </table>
+                </TableBody>
+            </Table>
         </div>
     );
 }

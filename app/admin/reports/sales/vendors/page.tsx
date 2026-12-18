@@ -1,4 +1,4 @@
-import SpinnerLoading from "@/components/ui/SpinnerLoading";
+import { ReportContentSkeleton } from "@/components/skeletons/admin-page-skeleton";
 import { Suspense } from "react";
 import ReportByVenderosAdmin from "@/components/admin/reports/ReportByVenderosAdmin";
 
@@ -16,7 +16,7 @@ export default async function VendorsPage({ searchParams }: SalesReportsPageProp
 
     return (
         <div className="">
-            <Suspense fallback={<SpinnerLoading />}>
+            <Suspense fallback={<ReportContentSkeleton />}>
                 <ReportByVenderosAdmin
                     startDate={startDate}
                     endDate={endDate}

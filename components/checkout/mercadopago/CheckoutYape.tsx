@@ -1,5 +1,7 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { loadMercadoPago } from "@mercadopago/sdk-js";
 import { createMPYapePayment } from "@/actions/checkout/create-mp-yape-payment";
@@ -104,20 +106,20 @@ export default function CheckoutYape({ order }: { order: TOrderPopulated }) {
         <div className="space-y-6">
             {/* Input Celular - Estilo Yape */}
             <div className="flex flex-col gap-2">
-                <label className="text-xs md:text-sm font-semibold text-gray-700 ml-1">
+                <Label className="text-xs md:text-sm font-semibold text-[var(--color-text-secondary)] ml-1">
                     Número de celular
-                </label>
+                </Label>
                 <div className="relative">
                     <input
                         type="tel"
-                        className="w-full pl-4 pr-10 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#742284] focus:border-transparent text-gray-900 placeholder-gray-400"
+                        className="w-full pl-4 pr-10 py-3 border border-[var(--color-border-default)] rounded-md focus:outline-none focus:ring-2 focus:ring-[#742284] focus:border-transparent text-[var(--color-text-primary)] placeholder-gray-400"
                         placeholder="Ej: 987 654 321"
                         maxLength={9}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value.replace(/\D+/g, ""))}
                     />
                     {/* Icono de celular */}
-                    <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-gray-400">
+                    <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-[var(--color-text-tertiary)]">
                         <Smartphone className="h-5 w-5" />
                     </div>
                 </div>
@@ -126,9 +128,9 @@ export default function CheckoutYape({ order }: { order: TOrderPopulated }) {
             {/* Input OTP (Shadcn UI) */}
             <div className="flex flex-col gap-3 items-center">
                 <div className="flex w-full justify-between items-center px-1">
-                    <label className="text-xs md:text-sm font-semibold text-gray-700">
+                    <Label className="text-xs md:text-sm font-semibold text-[var(--color-text-secondary)]">
                         Código de aprobación
-                    </label>
+                    </Label>
                     <span className="text-[10px] font-bold text-[#742284] bg-purple-100 px-2 py-1 rounded-full uppercase tracking-wider">
                         Ver en App
                     </span>
@@ -143,15 +145,15 @@ export default function CheckoutYape({ order }: { order: TOrderPopulated }) {
                     <InputOTPGroup className="gap-2 space-x-2"> {/* gap-2 separa cada cajita individualmente */}
                         <InputOTPSlot
                             index={0}
-                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-gray-300 border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
+                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-[var(--color-border-default)] border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
 />
                         <InputOTPSlot
                             index={1}
-                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-gray-300 border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
+                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-[var(--color-border-default)] border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
                         />
                         <InputOTPSlot
                             index={2}
-                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-gray-300 border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
+                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-[var(--color-border-default)] border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
                         />
                     </InputOTPGroup>
 
@@ -161,29 +163,29 @@ export default function CheckoutYape({ order }: { order: TOrderPopulated }) {
                     <InputOTPGroup className="gap-2">
                         <InputOTPSlot
                             index={3}
-                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-gray-300 border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
+                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-[var(--color-border-default)] border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
                         />
                         <InputOTPSlot
                             index={4}
-                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-gray-300 border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
+                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-[var(--color-border-default)] border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
                         />
                         <InputOTPSlot
                             index={5}
-                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-gray-300 border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
+                            className="h-10 w-8 sm:h-12 sm:w-10 text-lg border-[var(--color-border-default)] border-2 rounded-md data-[active=true]:border-[#742284] data-[active=true]:ring-2 data-[active=true]:ring-[#742284]/20"
                         />
                     </InputOTPGroup>
                 </InputOTP>
 
-                <p className="text-xs text-gray-500 text-center">
+                <p className="text-xs text-[var(--color-text-secondary)] text-center">
                     Ingresa el código de 6 dígitos
                 </p>
             </div>
 
             {/* Botón de Pago */}
-            <button
+            <Button variant="primary"
                 onClick={handleYapePayment}
                 disabled={loading || otp.length < 6 || phone.length < 9}
-                className={`w-full bg-[#742284] text-white font-semibold py-3 rounded-lg hover:bg-[#5a1866] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer
+                className={`w-full disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer
         `}
             >
                 {loading ? (
@@ -193,7 +195,7 @@ export default function CheckoutYape({ order }: { order: TOrderPopulated }) {
                 ) : (
                     `Yapear S/ ${Number(totalAmount).toFixed(2)}`
                 )}
-            </button>
+            </Button>
         </div>
     );
 }

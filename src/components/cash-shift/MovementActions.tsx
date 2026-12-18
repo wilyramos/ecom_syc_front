@@ -1,6 +1,6 @@
-/* File: src/components/cash-shift/MovementActions.tsx */
 "use client";
 
+/* File: src/components/cash-shift/MovementActions.tsx */
 import { useState, useTransition } from "react";
 import { PlusCircle, MinusCircle, Loader2 } from "lucide-react";
 import { toast } from "sonner";

@@ -1,5 +1,6 @@
-'use client'
+"use client";
 
+import { Label } from "@/components/ui/label";
 import { useEffect } from "react"
 import { useActionState } from "react"
 import { toast } from "sonner"
@@ -45,7 +46,7 @@ export default function RegisterForm() {
     // }
 
     return (
-        <div className="mt-4 space-y-4 text-gray-700 text-sm">
+        <div className="mt-4 space-y-4 text-[var(--color-text-secondary)] text-sm">
             
             {/* Google Login */}
             {/* <div className="flex justify-center">
@@ -57,19 +58,12 @@ export default function RegisterForm() {
                 />
             </div> */}
 
-            {/* Divider */}
-            <div className="relative text-center text-sm text-black my-6">
-                <hr className="border-gray-300 mb-2" />
-                <span className="bg-gray-100 px-2 absolute -top-3 left-1/2 -translate-x-1/2">
-                    O bien
-                </span>
-            </div>
-
+          
             {/* Formulario */}
             <form action={dispatch}>
                 
                 {/* Email */}
-                <label htmlFor="email" className="text-sm">
+                <Label htmlFor="email" className="text-sm">
                     Email
                     <Input
                         id="email"
@@ -79,12 +73,12 @@ export default function RegisterForm() {
                         placeholder="tu@email.com"
                         className="mt-1"
                     />
-                </label>
+                </Label>
 
                 {/* Nombre */}
-                <label htmlFor="nombre" className="text-sm block mt-4">
+                <Label htmlFor="nombre" className="text-sm block mt-4">
                     Nombre
-                </label>
+                </Label>
                 <Input
                     id="nombre"
                     type="text"
@@ -95,9 +89,9 @@ export default function RegisterForm() {
                 />
 
                 {/* Password */}
-                <label htmlFor="password" className="text-sm block mt-4">
+                <Label htmlFor="password" className="text-sm block mt-4">
                     Contraseña
-                </label>
+                </Label>
                 <Input
                     id="password"
                     type="password"
@@ -112,14 +106,14 @@ export default function RegisterForm() {
                     type="submit"
                     value="Crear cuenta"
                     // disabled={state.isRunning}
-                    className="w-full bg-black hover:bg-gray-700 text-white font-semibold py-2 rounded transition-colors cursor-pointer mt-4"
+                    className="w-full bg-[var(--color-bg-inverse)] hover:bg-[var(--color-action-primary-hover)] text-white font-semibold py-2 rounded transition-colors cursor-pointer mt-4"
                 />
 
                 <input type="hidden" name="redirect" value={redirectTo} />
             </form>
 
             {/* Link a login */}
-            <nav className="text-xs text-gray-600 my-5 text-center">
+            <nav className="text-xs text-[var(--color-text-secondary)] my-5 text-center">
                 <p>
                     ¿Ya tienes una cuenta?{" "}
                     <Link
@@ -128,7 +122,7 @@ export default function RegisterForm() {
                                 ? `/auth/login?redirect=${searchParams.get("redirect")}`
                                 : "/auth/login"
                         }
-                        className="text-black font-semibold hover:underline"
+                        className="text-[var(--color-text-primary)] font-semibold hover:underline"
                     >
                         Inicia sesión
                     </Link>

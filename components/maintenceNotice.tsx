@@ -1,25 +1,38 @@
 "use client";
 
-import { MdBuild } from "react-icons/md";
 import Link from "next/link";
+import { Wrench } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 
+type MaintenanceNoticeProps = {
+    title?: string;
+    message?: string;
+    showHomeButton?: boolean;
+};
+
+/** Aviso de sección en mantenimiento o próximamente disponible. */
 export default function MaintenanceNotice({
     title = "Funcionalidad en mantenimiento",
     message = "Estamos mejorando esta sección para brindarte una mejor experiencia.",
     showHomeButton = true,
-}) {
+}: MaintenanceNoticeProps) {
     return (
-        <div className="flex flex-col items-center px-6 py-12">
-            <div className="bg-gray-100 text-gray-500 p-4 rounded-full mb-6">
-                <MdBuild className="text-2xl" />
-            </div>
-            <h2 className="text-lg sm:text-2xl font-bold text-gray-800 mb-2">{title}</h2>
-            <p className="text-gray-600 max-w-xl mb-6">{message}</p>
+        <Empty>
+            <EmptyHeader>
+                <EmptyMedia variant="icon">
+                    <Wrench />
+                </EmptyMedia>
+                <EmptyTitle>{title}</EmptyTitle>
+                <EmptyDescription>{message}</EmptyDescription>
+            </EmptyHeader>
             {showHomeButton && (
-                <Link href="/" className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-700 transition-colors">
-                    Volver al inicio
-                </Link>
+                <EmptyContent>
+                    <Button asChild variant="outline">
+                        <Link href="/">Volver al inicio</Link>
+                    </Button>
+                </EmptyContent>
             )}
-        </div>
+        </Empty>
     );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import {
     Sheet,
     SheetContent,
@@ -8,12 +9,11 @@ import {
     SheetTrigger,
 } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { PiCaretRightBold } from "react-icons/pi";
-import { RiMenu2Line } from "react-icons/ri";
 import Link from "next/link";
 import { useState } from "react";
 import type { CategoryListResponse, CategoryResponse } from "@/src/schemas/category.schema";
 import Logo from "../ui/Logo";
+import { ChevronRight, Menu } from "lucide-react";
 
 export default function ClientCategorias({ categories }: { categories: CategoryResponse[] }) {
     const [open, setOpen] = useState(false);
@@ -37,10 +37,10 @@ export default function ClientCategorias({ categories }: { categories: CategoryR
     return (
         <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-                <button className="flex items-center gap-1 transition px-2 py-1 cursor-pointer font-semibold text-black">
-                    <RiMenu2Line size={20} />
+                <Button variant="ghost" className="flex items-center gap-1 transition px-2 py-1 cursor-pointer font-semibold text-[var(--color-text-primary)]">
+                    <Menu size={20} />
                     Categorías
-                </button>
+                </Button>
             </SheetTrigger>
 
             <SheetContent
@@ -66,11 +66,11 @@ export default function ClientCategorias({ categories }: { categories: CategoryR
                             return (
                                 <div key={cat._id}>
                                     <details className="group">
-                                        <summary className="cursor-pointer list-none flex items-center justify-between px-3 py-2 rounded-lg font-medium text-gray-800 transition hover:bg-gray-100">
+                                        <summary className="cursor-pointer list-none flex items-center justify-between px-3 py-2 rounded-lg font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-bg-secondary)]">
                                             <span>{cat.nombre}</span>
-                                            <PiCaretRightBold
+                                            <ChevronRight
                                                 size={18}
-                                                className="text-gray-400 transition-transform group-open:rotate-90 group-hover:text-gray-600"
+                                                className="text-[var(--color-text-tertiary)] transition-transform group-open:rotate-90 group-hover:text-[var(--color-text-secondary)]"
                                             />
                                         </summary>
 
@@ -79,7 +79,7 @@ export default function ClientCategorias({ categories }: { categories: CategoryR
                                                 <li key={sub._id}>
                                                     <Link
                                                         href={`/productos?category=${sub.slug}`}
-                                                        className="block px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-black transition"
+                                                        className="block px-3 py-2 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)] transition"
                                                         onClick={handleToggle}
                                                     >
                                                         {sub.nombre}

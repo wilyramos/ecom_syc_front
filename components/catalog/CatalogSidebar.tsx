@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useMemo } from "react";
 import { useCatalogNav } from "./hooks/useCatalogNav";
 import type { CatalogFilters } from "@/src/schemas/catalog";
@@ -74,7 +75,7 @@ export default function CatalogSidebar({ filters }: Props) {
                                     const active = isCategoryActive(cat.slug);
                                     return (
                                         <li key={cat.id}>
-                                            <button
+                                            <Button variant="menu"
                                                 onClick={() => setCategory(cat.slug)}
                                                 className={cn(
                                                     "w-full text-left px-1 py-[5px] text-[13px] transition-all duration-200",
@@ -84,7 +85,7 @@ export default function CatalogSidebar({ filters }: Props) {
                                                 )}
                                             >
                                                 {cat.nombre}
-                                            </button>
+                                            </Button>
                                         </li>
                                     );
                                 })}
@@ -160,7 +161,7 @@ export default function CatalogSidebar({ filters }: Props) {
 
                                         if (isColorAttr) {
                                             return (
-                                                <button
+                                                <Button variant="ghost"
                                                     key={val}
                                                     onClick={() => updateFilter(attr.name, val)}
                                                     className={cn(
@@ -169,7 +170,7 @@ export default function CatalogSidebar({ filters }: Props) {
                                                     )}
                                                 >
                                                     <ColorCircle color={val} size={16} />
-                                                </button>
+                                                </Button>
                                             );
                                         }
 

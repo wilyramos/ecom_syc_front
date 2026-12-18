@@ -1,116 +1,68 @@
 import { Sale } from "@/src/schemas";
 import { formatDate } from "@/lib/utils";
 import ActionsButtonsVentas from "./ActionsButtonsVentas";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default function VentasTable({ ventas }: { ventas: Sale[] }) {
     const employeeName = (venta: Sale) => {
-        if (!venta.employee || typeof venta.employee !== "object") {
-            return "No asignado";
-        }
+        if (!venta.employee || typeof venta.employee !== "object") return "No asignado";
         return venta.employee.nombre || "No asignado";
     };
 
     return (
-        <div className="overflow-hidden ">
-            {/* Header */}
-            <div className="flex justify-between items-center px-4 py-3 border-b bg-gray-50">
-                <h2 className="text-sm font-semibold text-gray-700">Ventas</h2>
-                <span className="text-xs text-gray-500">
-                    {ventas.length} registradas
-                </span>
-            </div>
+        <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <CardTitle>Ventas</CardTitle>
+                <span className="text-sm text-muted-foreground">{ventas.length} registradas</span>
+            </CardHeader>
 
-            {/* Table */}
-            <div className="overflow-x-auto">
-                <table className="min-w-full text-sm">
-                    <thead className="text-xs font-medium text-gray-500 uppercase tracking-wide bg-gray-50">
-                        <tr>
-                            <th className="px-4 py-3 text-left">N° Comprobante</th>
-                            <th className="px-4 py-3 text-left">Cliente</th>
-                            <th className="px-4 py-3 text-left">Vendedor</th>
-                            <th className="px-4 py-3 text-left">Fecha</th>
-                            <th className="px-4 py-3 text-left">Estado de venta</th>
-                            <th className="px-4 py-3 text-right">Productos</th>
-                            <th className="px-4 py-3 text-right">Total</th>
-                            <th className="px-4 py-3 text-right">Acciones</th>
-                        </tr>
-                    </thead>
+            <CardContent className="px-0">
+                <div className="overflow-x-auto">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>N° comprobante</TableHead>
+                                <TableHead>Cliente</TableHead>
+                                <TableHead>Vendedor</TableHead>
+                                <TableHead>Fecha</TableHead>
+                                <TableHead>Estado</TableHead>
+                                <TableHead className="text-right">Productos</TableHead>
+                                <TableHead className="text-right">Total</TableHead>
+                                <TableHead className="text-right">Acciones</TableHead>
+                            </TableRow>
+                        </TableHeader>
 
-                    <tbody className="divide-y divide-gray-100 text-gray-700">
-                        {ventas.length === 0 ? (
-                            <tr>
-                                <td
-                                    colSpan={8}
-                                    className="text-center py-10 text-gray-400 text-sm"
-                                >
-                                    No se encontraron ventas
-                                </td>
-                            </tr>
-                        ) : (
-                            ventas.map((venta) => (
-                                <tr
-                                    key={venta._id}
-                                    className="hover:bg-gray-50 transition-colors"
-                                >
-                                    {/* N° Comprobante */}
-                                    <td className="px-4 py-3 whitespace-nowrap">
-                                        {venta.receiptNumber || "N/A"}
-                                    </td>
-
-                                    {/* Cliente */}
-                                    <td className="px-4 py-3 whitespace-nowrap">
-                                        {venta.customerDNI || "N/A"}
-                                    </td>
-
-                                    {/* Vendedor */}
-                                    <td className="px-4 py-3 whitespace-nowrap">
-                                        {employeeName(venta)}
-                                    </td>
-
-                                    {/* Fecha */}
-                                    <td className="px-4 py-3 whitespace-nowrap">
-                                        {venta.createdAt ? (
-                                            <span className="text-gray-800">
-                                                {formatDate(venta.createdAt)}
-                                            </span>
-                                        ) : (
-                                            "—"
-                                        )}
-                                    </td>
-
-                                    {/* Estado de venta */}
-                                    <td className="px-4 py-3">
-                                        <span
-                                            className={`px-2 py-1 rounded-full text-xs font-semibold ${venta.status === "COMPLETED"
-                                                    ? "bg-green-100 text-green-700"
-                                                    : "bg-yellow-100 text-yellow-700"
-                                                }`}
-                                        >
-                                            {venta.status}
-                                        </span>
-                                    </td>
-
-                                    {/* Productos */}
-                                    <td className="px-4 py-3 text-right">
-                                        {venta.items.length}
-                                    </td>
-
-                                    {/* Total */}
-                                    <td className="px-4 py-3 font-semibold text-gray-900 text-right">
-                                        S/ {venta.totalPrice.toFixed(2)}
-                                    </td>
-
-                                    {/* Acciones */}
-                                    <td className="px-4 py-3 text-right">
-                                        <ActionsButtonsVentas venta={venta} />
-                                    </td>
-                                </tr>
-                            ))
-                        )}
-                    </tbody>
-
-                </table>
-            </div>
-        </div>
+                        <TableBody>
+                            {ventas.length === 0 ? (
+                                <TableRow>
+                                    <TableCell colSpan={8} className="py-10 text-center text-muted-foreground">
+                                        No se encontraron ventas
+                                    </TableCell>
+                                </TableRow>
+                            ) : (
+                                ventas.map((venta) => (
+                                    <TableRow key={venta._id}>
+                                        <TableCell className="whitespace-nowrap">{venta.receiptNumber || "N/A"}</TableCell>
+                                        <TableCell className="whitespace-nowrap">{venta.customerDNI || "N/A"}</TableCell>
+                                        <TableCell className="whitespace-nowrap">{employeeName(venta)}</TableCell>
+                                        <TableCell className="whitespace-nowrap">{venta.createdAt ? formatDate(venta.createdAt) : "—"}</TableCell>
+                                        <TableCell>
+                                            <Badge variant={venta.status === "COMPLETED" ? "default" : "secondary"}>{venta.status}</Badge>
+                                        </TableCell>
+                                        <TableCell className="text-right">{venta.items.length}</TableCell>
+                                        <TableCell className="text-right font-semibold tabular-nums">S/ {venta.totalPrice.toFixed(2)}</TableCell>
+                                        <TableCell className="text-right">
+                                            <ActionsButtonsVentas venta={venta} />
+                                        </TableCell>
+                                    </TableRow>
+                                ))
+                            )}
+                        </TableBody>
+                    </Table>
+                </div>
+            </CardContent>
+        </Card>
     );
 }

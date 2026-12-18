@@ -1,6 +1,7 @@
-/* File: src/components/pos/ProductCard.tsx */
 "use client";
 
+import { Button } from "@/components/ui/button";
+/* File: src/components/pos/ProductCard.tsx */
 import { useState } from 'react';
 import { Product, ProductVariant } from "@/src/schemas/product.schema";
 import { usePosStore } from '@/src/store/usePosStore';
@@ -86,9 +87,9 @@ export const ProductCard = ({ product }: { product: Product }) => {
                 <div className="absolute inset-0 z-10 bg-white/95 backdrop-blur-sm  p-4 flex flex-col animate-in fade-in zoom-in duration-200 border-2 border-black">
                     <div className="flex items-center justify-between mb-3">
                         <span className="text-[10px] font-black uppercase">Seleccionar Variante</span>
-                        <button onClick={() => setShowVariants(false)} className="p-1 hover:bg-slate-100 rounded-full">
-                            <X size={14} />
-                        </button>
+                        <Button variant="ghost" size="icon-sm" onClick={() => setShowVariants(false)} aria-label="Cerrar variantes">
+                            <X />
+                        </Button>
                     </div>
                     
                     <div className="flex-1 overflow-y-auto space-y-2 pr-1 custom-scrollbar">

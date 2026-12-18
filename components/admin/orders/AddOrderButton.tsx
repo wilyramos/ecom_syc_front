@@ -1,8 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { FiPlus } from 'react-icons/fi';
 import { Button } from '@/components/ui/button';
+import { Plus } from "lucide-react";
 
 
 export default function AddOrderButton() {
@@ -16,7 +16,7 @@ export default function AddOrderButton() {
             size="sm"
             onClick={() => router.push('/admin/orders/add')}
         >
-            <FiPlus className="mr-2" />
+            <Plus className="mr-2" />
             Añadir Pedido
         </Button>
     )

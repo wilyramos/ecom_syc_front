@@ -5,11 +5,11 @@ export default function pageForgotPassword() {
     return (
         <div className="w-full max-w-md p-6">
             <h1 className="text-3xl font-semibold text-center">Recuperar Contraseña</h1>
-            <p className="text-gray-600  py-2">Ingresa tu correo electrónico para recibir el enlace</p>
+            <p className="text-[var(--color-text-secondary)]  py-2">Ingresa tu correo electrónico para recibir el enlace</p>
 
             <ForgotPasswordForm />
 
-            <nav className="text-sm text-gray-600 mt-4 text-center space-y-2">
+            <nav className="text-sm text-[var(--color-text-secondary)] mt-4 text-center space-y-2">
                 <p>
                     ¿Ya tienes una cuenta?{" "}
                     <Link

@@ -1,82 +1,84 @@
 "use client";
 
-import { ColumnDef } from "@tanstack/react-table";
+import type { ColumnDef } from "@tanstack/react-table";
+import { Pencil, Trash2 } from "lucide-react";
 import { ProductLine } from "@/src/schemas/line.schema";
 import { Button } from "@/components/ui/button";
-import { ArrowUpDown, Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import type { ExportColumn } from "@/components/data-table";
 
-// Definimos las props que necesitamos recibir desde el componente padre
-// para ejecutar las acciones (ya que las columnas no tienen acceso directo al estado)
 interface ColumnActions {
     onEdit: (line: ProductLine) => void;
     onDelete: (id: string) => void;
 }
 
-// Función creadora de columnas (para poder pasarle las acciones)
+/** Columnas de líneas de producto. Las acciones se inyectan desde el padre. */
 export const getColumns = ({ onEdit, onDelete }: ColumnActions): ColumnDef<ProductLine>[] => [
     {
         accessorKey: "nombre",
-        header: ({ column }) => {
-            return (
-                <Button
-                    variant="ghost"
-                    onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-                >
-                    Nombre
-                    <ArrowUpDown className="ml-2 h-4 w-4" />
-                </Button>
-            );
-        },
+        header: "Nombre",
+        meta: { label: "Nombre" },
+        cell: ({ row }) => <span className="font-medium">{row.original.nombre}</span>,
     },
     {
         accessorKey: "slug",
         header: "Slug",
-        cell: ({ row }) => <span className="text-muted-foreground">{row.getValue("slug")}</span>,
+        meta: { label: "Slug" },
+        enableSorting: false,
+        cell: ({ row }) => <span className="text-muted-foreground">{row.original.slug}</span>,
     },
     {
-        accessorKey: "brand",
+        id: "brand",
+        accessorFn: (row) => row.brand?.nombre ?? "",
         header: "Marca",
-        cell: ({ row }) => {
-            // Como brand viene populado, accedemos al objeto
-            const brand = row.original.brand;
-            return <span>{brand.nombre}</span>;
-        },
+        meta: { label: "Marca" },
+        cell: ({ row }) => <span>{row.original.brand?.nombre ?? "—"}</span>,
     },
     {
-        accessorKey: "category",
+        id: "category",
+        accessorFn: (row) => row.category?.nombre ?? "",
         header: "Categoría",
-        cell: ({ row }) => {
-            const category = row.original.category;
-            return <span>{category?.nombre || "-"}</span>;
-        },
+        meta: { label: "Categoría" },
+        cell: ({ row }) => <span>{row.original.category?.nombre || "—"}</span>,
     },
     {
-        accessorKey: "isActive",
+        id: "estado",
+        accessorFn: (row) => (row.isActive ? "activo" : "inactivo"),
         header: "Estado",
-        cell: ({ row }) => {
-            const active = row.getValue("isActive") as boolean;
-            return (
-                <Badge variant={active ? "default" : "destructive"}>
-                    {active ? "Activo" : "Inactivo"}
-                </Badge>
-            );
-        },
+        meta: { label: "Estado" },
+        cell: ({ row }) => (
+            <Badge variant={row.original.isActive ? "default" : "destructive"}>
+                {row.original.isActive ? "Activo" : "Inactivo"}
+            </Badge>
+        ),
     },
     {
         id: "actions",
+        enableHiding: false,
+        enableSorting: false,
+        meta: { label: "Acciones", align: "right" },
+        header: () => <span className="sr-only">Acciones</span>,
         cell: ({ row }) => {
             const line = row.original;
             return (
-                <div className="flex justify-end gap-2">
-                    <Button variant="ghost" size="icon" onClick={() => onEdit(line)}>
-                        <Pencil className="h-4 w-4 text-blue-500" />
+                <div className="flex justify-end gap-1">
+                    <Button variant="ghost" size="icon-sm" aria-label={`Editar ${line.nombre}`} onClick={() => onEdit(line)}>
+                        <Pencil />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={() => onDelete(line._id)}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
+                    <Button variant="ghost" size="icon-sm" aria-label={`Eliminar ${line.nombre}`} onClick={() => onDelete(line._id)}>
+                        <Trash2 className="text-destructive" />
                     </Button>
                 </div>
             );
         },
     },
+];
+
+/** Columnas exportables (sin acciones). */
+export const lineExportColumns: ExportColumn<ProductLine>[] = [
+    { header: "Nombre", accessor: (l) => l.nombre },
+    { header: "Slug", accessor: (l) => l.slug },
+    { header: "Marca", accessor: (l) => l.brand?.nombre ?? "" },
+    { header: "Categoría", accessor: (l) => l.category?.nombre ?? "" },
+    { header: "Activo", accessor: (l) => (l.isActive ? "Sí" : "No") },
 ];

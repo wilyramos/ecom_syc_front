@@ -1,80 +1,38 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { DateRange, Range, RangeKeyDict } from "react-date-range";
-import "react-date-range/dist/styles.css";
-import "react-date-range/dist/theme/default.css";
-import { es } from "date-fns/locale";
 import { format } from "date-fns";
+import type { DateRange } from "react-day-picker";
+import { DateRangePicker } from "@/components/ui/date-range-picker";
 
+/** Convierte "yyyy-MM-dd" a Date en hora local (evita el desfase de zona horaria). */
+function parseDate(value: string | null): Date | undefined {
+    if (!value) return undefined;
+    const date = new Date(`${value}T00:00:00`);
+    return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+/** Filtro de fechas de los reportes del admin: el rango vive en startDate/endDate de la URL. */
 export default function DateRangeDropdown() {
     const router = useRouter();
-    const searchParams = useSearchParams();
     const pathname = usePathname();
+    const searchParams = useSearchParams();
 
-    const start = searchParams.get("startDate");
-    const end = searchParams.get("endDate");
+    const [range, setRange] = useState<DateRange | undefined>(() => ({
+        from: parseDate(searchParams.get("startDate")) ?? new Date(),
+        to: parseDate(searchParams.get("endDate")) ?? new Date(),
+    }));
 
-    const [range, setRange] = useState<Range[]>([
-        {
-            startDate: start ? new Date(start) : new Date(),
-            endDate: end ? new Date(end) : new Date(),
-            key: "selection",
-        },
-    ]);
+    const applyRange = (next: DateRange | undefined) => {
+        setRange(next);
+        if (!next?.from || !next?.to) return;
 
-    const [open, setOpen] = useState(false);
-    const dropdownRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-                setOpen(false);
-            }
-        };
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
-    }, []);
-
-    const handleRangeChange = (ranges: RangeKeyDict) => {
-        const { startDate, endDate } = ranges.selection;
-        if (!startDate || !endDate) return;
-
-        setRange([{ startDate, endDate, key: "selection" }]);
-
-        const params = new URLSearchParams();
-        params.set("startDate", startDate.toISOString().split("T")[0]);
-        params.set("endDate", endDate.toISOString().split("T")[0]);
+        const params = new URLSearchParams(searchParams.toString());
+        params.set("startDate", format(next.from, "yyyy-MM-dd"));
+        params.set("endDate", format(next.to, "yyyy-MM-dd"));
         router.push(`${pathname}?${params.toString()}`);
     };
 
-    const startDate = range[0].startDate ? format(range[0].startDate, "dd MMM yyyy", { locale: es }) : "";
-    const endDate = range[0].endDate ? format(range[0].endDate, "dd MMM yyyy", { locale: es }) : "";
-
-    return (
-        <div className="relative inline-block" ref={dropdownRef}>
-            <span className="text-xs font-semibold">Filtros:</span>
-            <button
-                onClick={() => setOpen(!open)}
-                className="px-4 py-1 text-xs font-bold rounded-2xl hover:bg-gray-200 border cursor-pointer mx-2"
-            >
-                {startDate} - {endDate}
-            </button>
-
-            {open && (
-                <div className="absolute mt-2 bg-white shadow-lg rounded-lg p-1 border z-50 right-0 max-w-[95vw]">
-                    <DateRange
-                        ranges={range}
-                        onChange={handleRangeChange}
-                        moveRangeOnFirstSelection={false}
-                        months={1}
-                        direction="horizontal"
-                        locale={es}
-                        showDateDisplay={false}
-                    />
-                </div>
-            )}
-        </div>
-    );
+    return <DateRangePicker value={range} onChange={applyRange} />;
 }

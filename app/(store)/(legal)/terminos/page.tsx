@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function TerminosPage() {
     return (
-        <main className=" px-4 py-8 text-sm text-muted-foreground bg-background">
+        <div className=" px-4 py-8 text-sm text-[var(--color-text-tertiary)] bg-[var(--color-bg-primary)]">
             <h1 className="text-xl font-bold text-primary mb-1">Términos y Condiciones</h1>
             <p className="text-xs mb-6">Actualizado: 1 de mayo de 2026</p>
 
@@ -22,6 +22,6 @@ export default function TerminosPage() {
                     Los plazos de entrega y costos de envío se calculan al finalizar la compra y quedan sujetos a disponibilidad y cobertura logística.
                 </p>
             </div>
-        </main>
+        </div>
     );
 }

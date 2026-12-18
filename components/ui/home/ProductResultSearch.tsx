@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { TProductListSchema } from "@/src/schemas";
-import { MdOutlineImageNotSupported } from "react-icons/md";
+import { ImageOff } from "lucide-react";
 
 interface Props {
     item: TProductListSchema;
@@ -34,7 +34,7 @@ export default function ProductResultSearch({ item }: Props) {
                     />
                 ) : (
                     <div className="flex items-center justify-center w-full h-full text-[var(--store-text-muted)]">
-                        <MdOutlineImageNotSupported size={20} />
+                        <ImageOff size={20} />
                     </div>
                 )}
             </div>

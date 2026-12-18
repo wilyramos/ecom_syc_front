@@ -1,23 +1,19 @@
-import { HeadingH2 } from '@/components/ui/Heading'
 import SalesReportsCards from '@/components/admin/reports/SalesReportsCards'
 import GeneralView from '@/components/admin/reports/GeneralView'
 import { Suspense } from 'react'
-import SpinnerLoading from '@/components/ui/SpinnerLoading'
+import { ReportContentSkeleton } from "@/components/skeletons/admin-page-skeleton";
 
 export default function ReportsAdminPage() {
 
 
     return (
         <>
-            <HeadingH2>Reportes</HeadingH2>
+            <div className="grid grid-cols-1 gap-6">
 
-            <div className="grid grid-cols-1 
-             gap-6 mt-6 p-2">
-
-                <Suspense fallback={<SpinnerLoading />}>
+                <Suspense fallback={<ReportContentSkeleton />}>
                     <SalesReportsCards />
                 </Suspense>
-                <Suspense fallback={<SpinnerLoading />}>
+                <Suspense fallback={<ReportContentSkeleton />}>
                     <GeneralView />
                 </Suspense>
                 {/*<BestSellingProducts />      Productos más vendidos 

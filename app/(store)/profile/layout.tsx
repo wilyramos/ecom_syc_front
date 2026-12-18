@@ -1,8 +1,9 @@
+import { Button } from "@/components/ui/button";
 import { verifySession } from '@/src/auth/dal';
 import { redirect } from 'next/navigation';
 import { logout } from '@/actions/logout-user-action';
-import { FiLogOut } from 'react-icons/fi';
 import SidebarProfileNav from '@/components/profile/SidebarProfileNav';
+import { LogOut } from "lucide-react";
 
 export default async function ProfileLayout({ children }: { children: React.ReactNode }) {
     const { user } = await verifySession();
@@ -34,13 +35,10 @@ export default async function ProfileLayout({ children }: { children: React.Reac
 
                         {/* Botón Cerrar Sesión */}
                         <form action={logout}>
-                            <button
-                                type="submit"
-                                className="flex items-center gap-2 text-[var(--color-error)] text-xs font-bold uppercase tracking-widest hover:text-[var(--color-error)] hover:opacity-80 transition-all cursor-pointer group"
-                            >
-                                <FiLogOut className="text-base transition-transform group-hover:-translate-x-1" />
+                            <Button type="submit" variant="link" size="sm" className="h-auto gap-2 p-0 text-[var(--color-error)] text-xs font-bold uppercase tracking-widest hover:opacity-80 group">
+                                <LogOut className="text-base transition-transform group-hover:-translate-x-1" />
                                 <span>Cerrar sesión</span>
-                            </button>
+                            </Button>
                         </form>
                     </div>
 
@@ -55,11 +53,11 @@ export default async function ProfileLayout({ children }: { children: React.Reac
             </aside>
 
             {/* Contenido principal */}
-            <main className="flex-1 p-6 md:p-12 lg:p-16 min-h-screen bg-[var(--color-bg-primary)]">
+            <div className="flex-1 p-6 md:p-12 lg:p-16 min-h-screen bg-[var(--color-bg-primary)]">
                 <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700">
                     {children}
                 </div>
-            </main>
+            </div>
         </div>
     );
 }

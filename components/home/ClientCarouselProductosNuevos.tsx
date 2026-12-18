@@ -4,50 +4,42 @@ import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import ProductCard from "@/components/home/product/ProductCard";
 import type { ProductResponse } from "@/src/schemas";
-import HeaderConTituloConControles from "../ui/HeaderConTituloConControles";
+import SectionHeader from "@/components/store/SectionHeader";
 
 interface Props {
     products: ProductResponse[];
 }
 
-export default function ClientCarouselProductosNuevos({ products }: Props) {
-    const responsive = {
-        desktop: { breakpoint: { max: 3000, min: 1280 }, items: 4 },
-        laptop: { breakpoint: { max: 1280, min: 1024 }, items: 4 },
-        tablet: { breakpoint: { max: 1024, min: 640 }, items: 3 },
-        mobile: { breakpoint: { max: 640, min: 0 }, items: 2 },
-    };
+const responsive = {
+    desktop: { breakpoint: { max: 3000, min: 1280 }, items: 4 },
+    laptop: { breakpoint: { max: 1280, min: 1024 }, items: 4 },
+    tablet: { breakpoint: { max: 1024, min: 640 }, items: 3 },
+    mobile: { breakpoint: { max: 640, min: 0 }, items: 2 },
+};
 
+export default function ClientCarouselProductosNuevos({ products }: Props) {
     return (
-        <section className="w-full max-w-screen-2xl mx-auto relative px-4 md:px-12">
-            {/* Encabezado simple sin controles de flechas */}
-            <HeaderConTituloConControles
-                title={
-                    <>
-                        Nuevos productos
-                    </>
-                }
-                viewAllHref="/novedades"
-            />
+        <>
+            <SectionHeader title="Nuevos productos" actionHref="/novedades" />
 
             <Carousel
                 responsive={responsive}
                 infinite
                 autoPlay
                 autoPlaySpeed={5000}
-                arrows={false} // Aseguramos que no haya flechas nativas
-                itemClass="px-2 md:px-3"
-                containerClass="pb-4"
+                arrows={false}
+                itemClass="px-1.5 md:px-3"
+                containerClass="pb-4 -mx-1.5 md:-mx-3"
                 partialVisible
                 draggable
                 swipeable
             >
                 {products.map((product) => (
-                    <div key={product._id} className="h-full transition-all duration-500 hover:translate-y-[-4px]">
+                    <div key={product._id} className="h-full">
                         <ProductCard product={product} />
                     </div>
                 ))}
             </Carousel>
-        </section>
+        </>
     );
 }

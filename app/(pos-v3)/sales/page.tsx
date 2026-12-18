@@ -1,7 +1,7 @@
 import { SaleService, SaleFilters } from "@/src/services/sale-service";
 import { SalesTable } from "@/src/components/sales/sales-table";
 import { SalesFilters } from "@/src/components/sales/sales-filters";
-import Pagination from "@/components/ui/Pagination";
+import Pagination from "@/components/ui/data-pagination";
 
 /**
  * Tipamos los searchParams para evitar 'any'

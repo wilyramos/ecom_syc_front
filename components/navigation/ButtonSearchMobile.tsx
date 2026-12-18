@@ -1,6 +1,7 @@
-// frontend/components/navigation/ButtonSearchMobile.tsx
 "use client";
 
+// frontend/components/navigation/ButtonSearchMobile.tsx
+import { Button } from "@/components/ui/button";
 import { Search, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import ButtonSearchFormStore from "../ui/ButtonSearchFormStore";
@@ -38,13 +39,13 @@ export default function ButtonSearchMobile() {
 
     return (
         <>
-            <button
+            <Button variant="ghost"
                 onClick={() => setOpenSearch(!openSearch)}
                 className="md:hidden p-2 rounded-full text-[var(--color-text-primary)] hover:bg-[var(--color-text-secondary)] transition-colors active:scale-95"
                 aria-label="Buscar productos"
             >
                 {openSearch ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
-            </button>
+            </Button>
 
             {openSearch && (
                 <div
@@ -64,7 +65,7 @@ export default function ButtonSearchMobile() {
 
             {openSearch && (
                 <div
-                    className="fixed inset-0 bg-black/40 z-[40] md:hidden"
+                    className="fixed inset-0 bg-[var(--color-bg-inverse)]/40 z-[40] md:hidden"
                     style={{
                         top: headerHeight,
                         height: `calc(100vh - ${headerHeight}px)`

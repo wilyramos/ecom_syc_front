@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useState, useEffect, useMemo } from 'react';
 import AddProductToCart from './AddProductToCart';
 import ImagenesProductoCarousel from './ImagenesProductoCarousel';
@@ -127,9 +128,9 @@ export default function ProductDetails({ producto }: Props) {
     const colorAtributo = !producto.variants?.length && (producto.atributos?.color || producto.atributos?.Color || producto.atributos?.COLOR || null);
 
     return (
-        <div className="w-full max-w-screen-2xl mx-auto px-4 md:px-12 py-6 md:py-10 bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
+        <div className="w-full py-2 md:py-4 bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
             {/* El contenedor principal de las columnas */}
-            <article className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-16 items-start relative">
+            <article className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 items-start relative">
 
                 {/* Columna Izquierda: Galería Sticky */}
                 <div className="md:col-span-6 w-full md:sticky md:top-32">
@@ -229,7 +230,7 @@ export default function ProductDetails({ producto }: Props) {
                                                 const variantForValue = producto.variants?.find(v => v.atributos[key] === val);
 
                                                 return (
-                                                    <button
+                                                    <Button variant="ghost"
                                                         type="button"
                                                         key={val}
                                                         onClick={() => !outOfStock && updateSelectedVariant(key, val)}
@@ -255,7 +256,7 @@ export default function ProductDetails({ producto }: Props) {
                                                         <span className={cn("text-xs truncate capitalize", selected ? "text-[var(--color-accent)] font-semibold" : "text-[var(--color-text-primary)]")}>
                                                             {val}
                                                         </span>
-                                                    </button>
+                                                    </Button>
                                                 );
                                             })}
                                         </div>
@@ -292,7 +293,7 @@ export default function ProductDetails({ producto }: Props) {
                                                 const outOfStock = isOptionOutOfStock(key, val);
                                                 const selected = selectedAttributes[key] === val;
                                                 return (
-                                                    <button
+                                                    <Button variant="ghost"
                                                         type="button"
                                                         key={val}
                                                         onClick={() => !outOfStock && updateSelectedVariant(key, val)}
@@ -304,7 +305,7 @@ export default function ProductDetails({ producto }: Props) {
                                                         )}
                                                     >
                                                         <span>{val}</span>
-                                                    </button>
+                                                    </Button>
                                                 );
                                             })}
                                         </div>
@@ -352,13 +353,13 @@ export default function ProductDetails({ producto }: Props) {
             </article>
 
             {/* Acordeones de Detalles Extendidos */}
-            <div className="mt-12 md:mt-16">
+            <div className="mt-6 md:mt-6">
                 {/* <ProductExpandableSections producto={producto} /> */}
             </div>
 
             {/* Productos Complementarios */}
             {producto.complementarios && producto.complementarios.length > 0 && (
-                <section className="mt-16 border-t border-[var(--color-border-subtle)] pt-10 space-y-6">
+                <section className="mt-6 border-t border-[var(--color-border-subtle)] pt-5 space-y-6">
                     <h3 className="text-xl font-bold tracking-tight text-[var(--color-text-primary)]">
                         Completa tu compra:
                     </h3>
@@ -373,7 +374,7 @@ export default function ProductDetails({ producto }: Props) {
                                     href={`/productos/${comp.slug}`}
                                     className="group flex flex-col gap-3 p-3.5 border border-[var(--color-border-subtle)] rounded-2xl bg-[var(--color-bg-primary)] transition-all duration-300 hover:shadow-sm hover:border-[var(--color-border-strong)]"
                                 >
-                                    <div className="relative aspect-square w-full overflow-hidden bg-white rounded-xl border border-[var(--color-border-subtle)]">
+                                    <div className="relative aspect-square w-full overflow-hidden bg-[var(--color-bg-primary)] rounded-xl border border-[var(--color-border-subtle)]">
                                         <Image
                                             src={comp.imagenes?.[0] || "/logo.png"}
                                             alt={comp.nombre}

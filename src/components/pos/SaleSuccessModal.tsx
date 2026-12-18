@@ -1,6 +1,6 @@
-/* File: src/components/pos/SaleSuccessModal.tsx */
 "use client";
 
+/* File: src/components/pos/SaleSuccessModal.tsx */
 import { useCheckoutStore } from "@/src/store/useCheckoutStore";
 import { CheckCircle2, Printer, ArrowRight, FileText, Download } from "lucide-react";
 import { cn } from "@/lib/utils";

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { TFilter } from "@/src/schemas";
 import {
@@ -9,12 +10,12 @@ import {
     AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Slider } from "@/components/ui/slider";
-import { RiDeleteBinLine } from "react-icons/ri";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import ColorCircle from "@/components/ui/ColorCircle";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { Trash2 } from "lucide-react";
 
 type ProductsFiltersProps = {
     filters: TFilter | null | undefined;
@@ -129,7 +130,7 @@ export default function ProductsFiltersMain({ filters }: ProductsFiltersProps) {
                         className="
                             data-[state=checked]:bg-[var(--store-primary)] 
                             data-[state=checked]:border-[var(--store-primary)]
-                            border-gray-300 w-4 h-4 rounded-sm
+                            border-[var(--color-border-default)] w-4 h-4 rounded-sm
                         "
                     />
                     <Label
@@ -149,7 +150,7 @@ export default function ProductsFiltersMain({ filters }: ProductsFiltersProps) {
     const ColorFilterItem = ({ label, checked, onChange }: { label: string, checked: boolean, onChange: () => void }) => {
         return (
             <li className="flex justify-center">
-                <button
+                <Button variant="ghost"
                     onClick={onChange}
                     className="group flex flex-col items-center justify-center gap-1.5 outline-none"
                     title={label}
@@ -173,7 +174,7 @@ export default function ProductsFiltersMain({ filters }: ProductsFiltersProps) {
                     )}>
                         {label}
                     </span>
-                </button>
+                </Button>
             </li>
         );
     };
@@ -185,12 +186,12 @@ export default function ProductsFiltersMain({ filters }: ProductsFiltersProps) {
                     Filtros
                 </h2>
                 {hasActiveFilters && (
-                    <button
+                    <Button variant="ghost"
                         onClick={clearFilters}
                         className="text-[10px] font-medium text-[var(--store-primary)] hover:underline flex items-center gap-1 transition-all"
                     >
-                        Limpiar <RiDeleteBinLine size={12} />
-                    </button>
+                        Limpiar <Trash2 size={12} />
+                    </Button>
                 )}
             </div>
 

@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 
 import ProductResults from "@/components/home/product/ProductResults";
-import SpinnerLoading from "@/components/ui/SpinnerLoading";
+import ProductGridSkeleton from "@/components/store/ProductGridSkeleton";
 
 type SearchParams = Promise<{
     category?: string;
@@ -25,19 +25,18 @@ export default async function PageProducts({
 
     const limitNumber = limit ? parseInt(limit) : 24;
 
+    // El contenedor y el espaciado los gestiona ProductResults (StoreContainer)
     return (
-        <main className="md:max-w-screen-2xl mx-auto p-2 md:px-4">
-            <Suspense fallback={<SpinnerLoading />}>
-                <ProductResults
-                    category={category}
-                    priceRange={priceRange}
-                    page={page}
-                    limit={limitNumber}
-                    sort={sort}
-                    query={query}
-                    {...rest}
-                />
-            </Suspense>
-        </main>
+        <Suspense fallback={<ProductGridSkeleton />}>
+            <ProductResults
+                category={category}
+                priceRange={priceRange}
+                page={page}
+                limit={limitNumber}
+                sort={sort}
+                query={query}
+                {...rest}
+            />
+        </Suspense>
     );
 }

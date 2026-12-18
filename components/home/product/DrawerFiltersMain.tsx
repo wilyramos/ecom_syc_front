@@ -1,9 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
-import { LuListFilter, LuX } from "react-icons/lu";
-import { RiDeleteBinLine } from "react-icons/ri";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Slider } from "@/components/ui/slider";
 import {
@@ -25,6 +24,7 @@ import ColorCircle from "@/components/ui/ColorCircle";
 import { Checkbox } from "@/components/ui/checkbox"; // ✅ Checkbox de shadcn
 import { Label } from "@/components/ui/label"; // ✅ Label de shadcn
 import type { TFilter } from "@/src/schemas";
+import { ListFilter, Trash2, X } from "lucide-react";
 
 type Props = {
     filters: TFilter | null | undefined;
@@ -137,7 +137,7 @@ export default function DrawerFiltersMain({ filters }: Props) {
                         checked={checked}
                         onCheckedChange={onChange}
                         className="
-                            w-5 h-5 rounded-md border-gray-300
+                            w-5 h-5 rounded-md border-[var(--color-border-default)]
                             data-[state=checked]:bg-[var(--store-primary)] 
                             data-[state=checked]:border-[var(--store-primary)]
                         "
@@ -160,7 +160,7 @@ export default function DrawerFiltersMain({ filters }: Props) {
     const ColorFilterItem = ({ label, checked, onChange }: { label: string, checked: boolean, onChange: () => void }) => {
         return (
             <li className="flex justify-center">
-                <button
+                <Button variant="ghost"
                     onClick={onChange}
                     className="group flex flex-col items-center justify-center gap-1.5 outline-none"
                     title={label}
@@ -184,7 +184,7 @@ export default function DrawerFiltersMain({ filters }: Props) {
                     )}>
                         {label}
                     </span>
-                </button>
+                </Button>
             </li>
         );
     };
@@ -192,10 +192,10 @@ export default function DrawerFiltersMain({ filters }: Props) {
     return (
         <Drawer open={open} onOpenChange={setOpen}>
             <DrawerTrigger asChild>
-                <button className="lg:hidden flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold uppercase tracking-wider text-[var(--store-text)] bg-[var(--store-surface)] hover:bg-[var(--store-surface-hover)] active:scale-95 transition-all w-full">
-                    <LuListFilter size={18} />
+                <Button variant="ghost" className="lg:hidden flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold uppercase tracking-wider text-[var(--store-text)] bg-[var(--store-surface)] hover:bg-[var(--store-surface-hover)] active:scale-95 transition-all w-full">
+                    <ListFilter size={18} />
                     Filtros {hasActiveFilters}
-                </button>
+                </Button>
             </DrawerTrigger>
 
             <DrawerContent className="max-h-[92vh] bg-[var(--store-surface)] rounded-t-[24px]">
@@ -207,15 +207,15 @@ export default function DrawerFiltersMain({ filters }: Props) {
 
                     <div className="flex items-center gap-5">
                         {hasActiveFilters && (
-                            <button
+                            <Button variant="ghost"
                                 onClick={clearFilters}
                                 className="text-xs font-bold text-[var(--store-primary)] uppercase tracking-wider flex items-center gap-1 active:opacity-60"
                             >
-                                Limpiar <RiDeleteBinLine size={16} />
-                            </button>
+                                Limpiar <Trash2 size={16} />
+                            </Button>
                         )}
-                        <DrawerClose className="p-2 -mr-3 text-[var(--store-text-muted)] active:text-[var(--store-text)] bg-gray-100 rounded-full">
-                            <LuX size={20} />
+                        <DrawerClose className="p-2 -mr-3 text-[var(--store-text-muted)] active:text-[var(--store-text)] bg-[var(--color-bg-secondary)] rounded-full">
+                            <X size={20} />
                         </DrawerClose>
                     </div>
                 </DrawerHeader>
@@ -339,12 +339,12 @@ export default function DrawerFiltersMain({ filters }: Props) {
 
                 {/* Footer Fijo con Sombra */}
                 <div className="absolute bottom-0 left-0 right-0 p-6 bg-[var(--store-surface)]  shadow-[0_-4px_20px_rgba(0,0,0,0.05)] pb-safe">
-                    <button
+                    <Button variant="ghost"
                         onClick={() => setOpen(false)}
                         className="w-full bg-[var(--store-text)] text-[var(--store-surface)] font-bold py-4 rounded-2xl active:scale-[0.98] transition-transform text-base tracking-wide"
                     >
                         Ver Resultados
-                    </button>
+                    </Button>
                 </div>
             </DrawerContent>
         </Drawer>

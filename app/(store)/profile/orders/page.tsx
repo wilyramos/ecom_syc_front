@@ -5,7 +5,7 @@ import { formatDate } from "@/lib/utils";
 import Link from "next/link";
 import OrderStatusBadge from "@/components/ui/OrderStatusBadge";
 import PaymentStatusBadge from "@/components/ui/PaymentStatusBadge";
-import Pagination from "@/components/ui/Pagination";
+import Pagination from "@/components/ui/data-pagination";
 
 type PageOrdersProps = {
     searchParams: Promise<{ page?: string; limit?: string }>;
@@ -21,7 +21,7 @@ export default async function OrdersProfilePage({ searchParams }: PageOrdersProp
             <div className="flex flex-col items-center justify-center py-20 px-4">
                 <p className="text-[var(--color-text-secondary)] mb-6">Aún no tienes pedidos.</p>
                 <Link 
-                    href="/productos" 
+                    href="/catalogo" 
                     className="text-sm font-medium text-[var(--color-action-primary)] hover:underline"
                 >
                     Ver productos

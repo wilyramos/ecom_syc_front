@@ -1,6 +1,6 @@
-/* File: frontend/src/components/sales/sales-table.tsx */
 "use client";
 
+/* File: frontend/src/components/sales/sales-table.tsx */
 import { Sale, SaleItem } from "@/src/schemas/sale.schema";
 import { SaleDetailsModal } from "./sale-details-modal";
 import { cn } from "@/lib/utils";

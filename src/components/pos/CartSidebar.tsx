@@ -1,9 +1,10 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
 /* File: src/components/pos/CartSidebar.tsx 
     @Description: Panel de resumen de orden y checkout con variables de diseño estandarizadas. 
     Maneja flujos de Venta Real e impresión, y Proforma.
 */
-
-"use client";
 
 import {
     Trash2, Plus, Minus, CreditCard, Banknote,
@@ -87,9 +88,9 @@ export const CartSidebar = ({ onClose }: CartSidebarProps) => {
                         </div>
                     </div>
                     {onClose && (
-                        <button onClick={onClose} className="lg:hidden p-2 hover:bg-[var(--color-bg-tertiary)] rounded-full transition-colors text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer">
-                            <X size={20} />
-                        </button>
+                        <Button variant="ghost" size="icon" className="lg:hidden" onClick={onClose} aria-label="Cerrar carrito">
+                            <X />
+                        </Button>
                     )}
                 </div>
             </header>

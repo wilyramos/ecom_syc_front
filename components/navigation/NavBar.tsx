@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { User } from "lucide-react";
 import Logo from "../ui/Logo";
 import ButtonShowCart from "../ui/ButtonShowCart";
 import ButtonSearchFormStore from "../ui/ButtonSearchFormStore";
@@ -6,85 +7,79 @@ import ServerCategorias from "./ServerCategorias";
 import NavBarClient from "./NavBarClient";
 import ServerSheetMobile from "./ServerSheetMobile";
 import ButtonSearchMobile from "./ButtonSearchMobile";
-import { HiOutlineUser } from "react-icons/hi";
+
+/* Estilo único para todos los elementos de acción (links + iconos) */
+const actionBase =
+    "inline-flex h-10 items-center justify-center rounded-full text-[var(--color-text-primary)] transition-colors duration-200 hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-accent)]";
+
+const navLinks = [
+    { href: "/nosotros", label: "Nosotros" },
+    { href: "/soporte-tecnico", label: "Soporte técnico" },
+];
 
 export default function NavBar() {
     return (
         <NavBarClient>
-            <header className="sticky top-0 z-50 h-20 flex flex-col justify-center text-[var(--color-text-secondary)] transition-colors duration-300">
-                <div className="max-w-screen-2xl w-full mx-auto grid grid-cols-3 items-center px-4 md:px-8 relative">
-
-                    {/* Left column: Logo + Enlaces */}
-                    <div className="flex justify-start items-center gap-3">
-                        {/* Móvil: Menús */}
-                        <div className="md:hidden flex items-center gap-1">
-                            <ServerSheetMobile />
-                            <ButtonSearchMobile />
-                        </div>
-
-                        {/* Escritorio: Logo siempre visible al inicio */}
-                        <Link href="/" className="hidden md:flex w-48 h-20 ">
-                            <Logo color="black" />
-                        </Link>
-
-                        {/* Escritorio: Enlaces de navegación */}
-                        <Link
-                            href="/nosotros"
-                            className="hidden md:block text-sm font-medium hover:text-[var(--color-accent)] transition-colors duration-200"
-                        >
-                            Nosotros
-                        </Link>
-                        <Link
-                            href="/soporte-tecnico"
-                            className="hidden md:block text-sm font-medium hover:text-[var(--color-accent)] transition-colors duration-200"
-                        >
-                            Soporte Técnico
-                        </Link>
+            <div className="relative mx-auto w-full max-w-screen-2xl px-4 md:px-8 xl:px-12">
+                {/* ───────── MÓVIL: una sola fila ───────── */}
+                <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center md:hidden">
+                    <div className="flex items-center gap-1">
+                        <ServerSheetMobile />
+                        <ButtonSearchMobile />
                     </div>
 
-                    {/* Center column */}
-                    <div className="flex items-center justify-center">
-                        {/* LOGO MÓVIL: Solo visible en pantallas pequeñas */}
-                        <div className="md:hidden absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10">
-                            <Link href="/" className="h-19 w-[140px] flex items-center justify-center">
-                                <Logo color="black" size="fill" />
-                            </Link>
-                        </div>
+                    <Link href="/" aria-label="Inicio" className="flex h-12 w-32 items-center justify-center">
+                        <Logo color="black" size="fill" />
+                    </Link>
 
-                        {/* Buscador de escritorio */}
-                        <div className="hidden md:flex flex-1 w-full max-w-xl justify-center">
+                    <div className="flex items-center justify-end">
+                        <ButtonShowCart />
+                    </div>
+                </div>
+
+                {/* ───────── ESCRITORIO: logo ocupa las 2 filas ───────── */}
+                <div className="hidden md:grid md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[4rem_3rem]">
+                    {/* Logo (row-span-2) */}
+                    <Link
+                        href="/"
+                        aria-label="Inicio"
+                        className="row-span-2 flex h-28 w-40 items-center py-3 pr-6 lg:w-48"
+                    >
+                        <Logo color="black" size="fill" />
+                    </Link>
+
+                    {/* Fila 1: buscador + enlaces + acciones */}
+                    <div className="flex items-center gap-4">
+                        <div className="min-w-0 max-w-2xl flex-1">
                             <ButtonSearchFormStore />
                         </div>
-                    </div>
 
-                    {/* Right column */}
-                    <div className="flex items-center justify-end gap-2">
-                        <div className="hidden md:flex items-center gap-1">
-                            <Link
-                                href="/auth/login"
-                                className="flex items-center gap-1 text-[var(--color-text-primary)] rounded-full transition-colors duration-200 hover:text-[var(--color-accent)]"
-                                aria-label="Cuenta"
-                            >
-                                <div className="hover:bg-[var(--color-surface-hover)] rounded-full p-2 transition-colors duration-200">
-                                    <HiOutlineUser className="h-5 w-5" />
-                                </div>
+                        <nav className="ml-auto flex items-center gap-1" aria-label="Principal">
+                            {navLinks.map(({ href, label }) => (
+                                <Link
+                                    key={href}
+                                    href={href}
+                                    className={`${actionBase} px-4 text-sm font-medium`}
+                                >
+                                    {label}
+                                </Link>
+                            ))}
+
+                            <span className="mx-2 h-5 w-px bg-[var(--color-border-subtle)]" aria-hidden />
+
+                            <Link href="/auth/login" aria-label="Cuenta" className={`${actionBase} w-10`}>
+                                <User className="h-5 w-5" />
                             </Link>
                             <ButtonShowCart />
-                        </div>
+                        </nav>
+                    </div>
 
-                        <div className="md:hidden flex items-center gap-2">
-                            <ButtonShowCart />
-                        </div>
+                    {/* Fila 2: categorías */}
+                    <div className="flex min-w-0 items-center border-t border-[var(--color-border-subtle)]">
+                        <ServerCategorias />
                     </div>
                 </div>
-            </header>
-
-            <div className="hidden md:block sticky z-40 w-full border-b-2 border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)] transition-colors duration-300">
-                <div className="max-w-screen-2xl mx-auto flex items-center px-4 md:px-8">
-                    <ServerCategorias />
-                </div>
             </div>
-
         </NavBarClient>
     );
 }

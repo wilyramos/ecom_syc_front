@@ -1,6 +1,6 @@
-// File: src/components/cash-shift/CashStoreSync.tsx
 "use client";
 
+// File: src/components/cash-shift/CashStoreSync.tsx
 import { useEffect } from "react";
 import { useCashStore } from "@/src/store/useCashStore";
 

@@ -1,6 +1,6 @@
-// File: frontend/components/banner/layouts/LayoutBackgroundMedia.tsx
 "use client";
 
+// File: frontend/components/banner/layouts/LayoutBackgroundMedia.tsx
 import Link from "next/link";
 import Image from "next/image";
 import { useRef } from "react";
@@ -19,7 +19,7 @@ export default function LayoutBackgroundMedia({ banner }: { banner: SliderBanner
 
     const content = (
         <div
-            className="banner-slot relative w-full overflow-hidden flex items-end justify-center text-center border border-border"
+            className="banner-slot relative w-full overflow-hidden flex items-end justify-center text-center border border-[var(--color-border-subtle)]"
             style={{ backgroundColor: bg }}
         >
             {/* ── Media de fondo ────────────────────────────────────── */}

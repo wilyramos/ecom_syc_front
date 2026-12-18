@@ -1,9 +1,10 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
 /* File: src/components/shared/Header.tsx 
     @Author: whramos 
     @Description: Header simplificado con mapeo estricto a variables CSS institucionales.
 */
-
-"use client";
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
@@ -44,24 +45,17 @@ export const Header = ({ user }: { user: User }) => {
                 {/* Right: Gestión de Cajas */}
                 <div className="flex items-center gap-2">
                     {!isOpen ? (
-                        <button 
-                            onClick={() => toggleModal(true)}
-                            className="flex items-center gap-2 px-4 py-2 rounded-md border transition-all duration-300 active:scale-95 group bg-[var(--color-accent)] border-[var(--color-accent-hover)] text-[var(--color-text-inverse)] hover:bg-[var(--color-accent-hover)]"
-                        >
-                            <span className="text-[9px] font-black uppercase tracking-widest hidden sm:inline">Abrir Caja</span>
-                        </button>
+                        <Button onClick={() => toggleModal(true)}>
+                            <span className="hidden text-xs font-semibold uppercase tracking-wide sm:inline">Abrir caja</span>
+                        </Button>
                     ) : (
                         <div className="flex items-center gap-1.5 bg-[var(--color-accent-light)] border border-[var(--color-accent)] px-3 py-1.5 rounded-md">
                             <div className="flex items-center gap-1.5 text-[var(--color-accent-hover)]">
                                 <span className="text-[9px] font-black uppercase tracking-widest hidden sm:inline">Caja abierta</span>
                             </div>
-                            <button 
-                                onClick={() => setShowClosingModal(true)}
-                                className="flex items-center justify-center h-6 w-6 rounded-md bg-[var(--color-bg-primary)] border border-[var(--color-accent)] text-[var(--color-accent-hover)] hover:bg-[var(--color-error)] hover:text-[var(--color-text-inverse)] hover:border-[var(--color-error)] transition-all duration-300"
-                                title="Cerrar caja"
-                            >
-                                <Power size={12} strokeWidth={3} />
-                            </button>
+                            <Button variant="outline" size="icon-sm" onClick={() => setShowClosingModal(true)} title="Cerrar caja" aria-label="Cerrar caja">
+                                <Power />
+                            </Button>
                         </div>
                     )}
                 </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useCatalogNav } from "./hooks/useCatalogNav";
 import { X, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -25,13 +26,13 @@ export default function ActiveFiltersSidebar() {
                     Filtros Activos
                 </span>
 
-                <button
+                <Button variant="ghost"
                     onClick={clearFilters}
                     className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors duration-200 group"
                 >
                     <RotateCcw className="w-3 h-3 transition-transform group-hover:-rotate-45" />
                     Limpiar
-                </button>
+                </Button>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -71,7 +72,7 @@ export default function ActiveFiltersSidebar() {
 
 function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
     return (
-        <button
+        <Button variant="ghost"
             onClick={onRemove}
             className={cn(
                 "group inline-flex items-center gap-2 pl-3 pr-2 py-1.5",
@@ -86,6 +87,6 @@ function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
             <div className="flex items-center justify-center w-4 h-4 rounded-full bg-[var(--color-text-tertiary)]/10 group-hover:bg-[var(--color-text-primary)] group-hover:text-white transition-all">
                 <X className="w-2.5 h-2.5" strokeWidth={3} />
             </div>
-        </button>
+        </Button>
     );
 }

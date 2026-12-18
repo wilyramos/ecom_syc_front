@@ -61,13 +61,10 @@ export default function SEOProduct({ product }: SEOProductProps) {
 
                 <Dialog open={isOpen} onOpenChange={setIsOpen}>
                     <DialogTrigger asChild>
-                        <button 
-                            type="button"
-                            className="flex items-center gap-1.5 text-xs font-semibold text-[var(--color-action-primary)] hover:text-[var(--color-action-primary-hover)] transition-colors"
-                        >
-                            <Edit3 className="w-3.5 h-3.5" />
+                        <Button type="button" variant="ghost" size="sm">
+                            <Edit3 />
                             Editar
-                        </button>
+                        </Button>
                     </DialogTrigger>
 
                     <DialogContent className="sm:max-w-2xl bg-[var(--color-bg-primary)] border-[var(--color-border-default)]">

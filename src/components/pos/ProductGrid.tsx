@@ -1,9 +1,9 @@
+"use client";
+
 /* File: src/components/pos/ProductGrid.tsx 
     @Author: whramos 
     @Description: Responsive grid for products. Zero-Any implementation.
 */
-
-"use client";
 
 import React from 'react';
 import { Product } from "@/src/schemas/product.schema";

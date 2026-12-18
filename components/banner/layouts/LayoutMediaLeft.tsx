@@ -1,6 +1,6 @@
-// File: frontend/components/banner/layouts/LayoutMediaLeft.tsx
 "use client";
 
+// File: frontend/components/banner/layouts/LayoutMediaLeft.tsx
 import Link from "next/link";
 import Image from "next/image";
 import SliderPrice from "../ui/SliderPrice";
@@ -16,7 +16,7 @@ export default function LayoutMediaLeft({ banner }: { banner: SliderBanner }) {
 
     const content = (
         <div
-            className="banner-slot relative w-full h-full overflow-hidden flex items-center border border-border"
+            className="banner-slot relative w-full h-full overflow-hidden flex items-center border border-[var(--color-border-subtle)]"
             style={{ backgroundColor: bg }}
         >
             <div className="relative z-10 w-full h-full max-w-[1920px] mx-auto flex flex-row items-center px-4 sm:px-8 md:px-12 lg:px-20">
@@ -45,7 +45,7 @@ export default function LayoutMediaLeft({ banner }: { banner: SliderBanner }) {
                     {subtitle && (
                         <div>
                             <span
-                                className="inline-block text-[clamp(0.5rem,1vw,1rem)] font-bold uppercase px-2 py-0.5 sm:py-1 leading-none bg-black/5 dark:bg-white/5"
+                                className="inline-block text-[clamp(0.5rem,1vw,1rem)] font-bold uppercase px-2 py-0.5 sm:py-1 leading-none bg-[var(--color-bg-inverse)]/5 dark:bg-[var(--color-bg-primary)]/5"
                                 style={{ borderLeft: `3px solid ${accent}` }}
                             >
                                 {subtitle}

@@ -1,24 +1,18 @@
-/* File: frontend/src/components/sales/sales-filters.tsx */
 "use client";
 
+/* File: frontend/src/components/sales/sales-filters.tsx */
 import * as React from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { format, isValid, parseISO } from "date-fns";
-import { es } from "date-fns/locale";
-import { Calendar as CalendarIcon, Search, X } from "lucide-react";
-import { DateRange, Range, RangeKeyDict } from "react-date-range";
+import { Search, X } from "lucide-react";
+type Range = { startDate?: Date; endDate?: Date; key: string };
+type RangeKeyDict = { selection?: Range };
+import { DateRangePicker } from "@/components/ui/date-range-picker";
 
-import "react-date-range/dist/styles.css";
-import "react-date-range/dist/theme/default.css";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ExportButton } from "./export-button";
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from "@/components/ui/popover";
 
 const getInitialDate = (param: string | null, defaultDate: Date): Date => {
     if (!param) return defaultDate;
@@ -97,37 +91,19 @@ export function SalesFilters() {
 
             {/* Selector de Rango de Fechas */}
             <div className="flex flex-wrap items-center gap-2">
-                <Popover>
-                    <PopoverTrigger asChild>
-                        <Button
-                            variant="outline"
-                            className="h-10 justify-start text-left font-bold text-xs px-3 border-[var(--color-border-default)] bg-[var(--color-bg-primary)] rounded-xl text-[var(--color-text-primary)] min-w-[210px]"
-                        >
-                            <CalendarIcon className="mr-2 size-3.5 text-[var(--color-accent)]" />
-                            {searchParams.get("startDate") ? (
-                                <span>
-                                    {format(dateRange[0].startDate!, "dd MMM", { locale: es })} -{" "}
-                                    {format(dateRange[0].endDate!, "dd MMM, yyyy", { locale: es })}
-                                </span>
-                            ) : (
-                                <span className="text-[var(--color-text-tertiary)] font-medium">Filtrar por fecha</span>
-                            )}
-                        </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0 border-[var(--color-border-default)] shadow-2xl rounded-2xl overflow-hidden" align="end">
-                        <DateRange
-                            ranges={dateRange}
-                            onChange={handleDateChange}
-                            moveRangeOnFirstSelection={false}
-                            months={1}
-                            direction="vertical"
-                            locale={es}
-                            rangeColors={["#3098b3"]}
-                            className="text-xs"
-                            editableDateInputs={true}
-                        />
-                    </PopoverContent>
-                </Popover>
+                <DateRangePicker
+                    value={
+                        searchParams.get("startDate") && dateRange[0].startDate && dateRange[0].endDate
+                            ? { from: dateRange[0].startDate, to: dateRange[0].endDate }
+                            : undefined
+                    }
+                    onChange={(range) => {
+                        if (!range?.from || !range?.to) return;
+                        handleDateChange({ selection: { startDate: range.from, endDate: range.to, key: "selection" } } as RangeKeyDict);
+                    }}
+                    placeholder="Filtrar por fecha"
+                    className="h-10 min-w-[210px] rounded-xl"
+                />
 
                 {hasFilters && (
                     <Button

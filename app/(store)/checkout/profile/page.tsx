@@ -1,7 +1,7 @@
-import { FiUser } from "react-icons/fi";
 import IdentificacionForm from "@/components/checkout/IdentificacionForm";
 import { getCurrentUser } from "@/src/auth/currentUser";
 import { redirect } from "next/navigation";
+import { User } from "lucide-react";
 
 export default async function ProfilePageCheckout() {
     const user = await getCurrentUser();
@@ -17,7 +17,7 @@ export default async function ProfilePageCheckout() {
                 
                 <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-[var(--color-bg-secondary)] flex items-center justify-center text-[var(--color-text-primary)]">
-                        <FiUser size={16} strokeWidth={1.5} />
+                        <User size={16} strokeWidth={1.5} />
                     </div>
                     <h2 className="text-xl font-bold tracking-tight text-[var(--color-accent-warm)]">
                         Información personal

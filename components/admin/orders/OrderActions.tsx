@@ -134,7 +134,7 @@ export default function OrderActions({ orderId, currentStatus }: OrderActionsPro
                         variant="outline"
                         size="sm"
                         onClick={() => setPendingStatus('shipped')}
-                        className="bg-blue-600 text-white hover:bg-blue-700 hover:text-white"
+                        className="w-auto"
                     >
                         Marcar como enviado
                     </Button>
@@ -146,7 +146,7 @@ export default function OrderActions({ orderId, currentStatus }: OrderActionsPro
                         variant="outline"
                         size="sm"
                         onClick={() => setPendingStatus('delivered')}
-                        className="bg-green-600 text-white hover:bg-green-700 hover:text-white"
+                        className="w-auto"
                     >
                         Confirmar entrega
                     </Button>
@@ -158,7 +158,7 @@ export default function OrderActions({ orderId, currentStatus }: OrderActionsPro
                         variant="outline"
                         size="sm"
                         onClick={() => setPendingStatus('processing')}
-                        className="bg-orange-500 text-white hover:bg-orange-600 hover:text-white"
+                        className="w-auto"
                     >
                         Re-intentar procesar
                     </Button>

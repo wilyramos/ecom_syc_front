@@ -1,9 +1,9 @@
-// File: frontend/components/ui/PaginationBanner.tsx
 "use client";
 
+// File: frontend/components/ui/PaginationBanner.tsx
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTransition } from "react";
-import Pagination from "./Pagination";
+import Pagination from "./data-pagination";
 import {
     Select,
     SelectContent,
@@ -54,14 +54,14 @@ export default function PaginationBanner({
 
     return (
         <div 
-            className={`flex flex-col md:flex-row items-center justify-between gap-4 pt-4 border-t border-border w-full transition-opacity ${
+            className={`flex flex-col md:flex-row items-center justify-between gap-4 pt-4 border-t border-[var(--color-border-subtle)] w-full transition-opacity ${
                 isPending ? "opacity-50 pointer-events-none" : "opacity-100"
             }`}
         >
             {/* Metadata y Selector Custom de Filas */}
-            <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-gray-600 w-full md:w-auto justify-between md:justify-start">
+            <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--color-text-secondary)] w-full md:w-auto justify-between md:justify-start">
                 <div className="flex items-center gap-2">
-                    <span className="text-gray-500 font-normal">Mostrar</span>
+                    <span className="text-[var(--color-text-secondary)] font-normal">Mostrar</span>
                     
                     <Select value={limit.toString()} onValueChange={handleLimitChange}>
                         <SelectTrigger size="sm" className="w-[70px]">
@@ -76,15 +76,15 @@ export default function PaginationBanner({
                         </SelectContent>
                     </Select>
 
-                    <span className="text-gray-500 font-normal">por página</span>
+                    <span className="text-[var(--color-text-secondary)] font-normal">por página</span>
                 </div>
                 
                 {/* Divisor vertical */}
-                <span className="hidden sm:block h-4 w-px bg-gray-300" />
+                <span className="hidden sm:block h-4 w-px bg-[var(--color-bg-tertiary)]" />
 
                 {/* Contador de elementos */}
-                <p className="text-xs text-gray-500 font-normal tracking-wide">
-                    <span className="font-semibold text-gray-900">{fromItem}</span> – <span className="font-semibold text-gray-900">{toItem}</span> de <span className="font-semibold text-gray-900">{totalItems}</span> resultados
+                <p className="text-xs text-[var(--color-text-secondary)] font-normal tracking-wide">
+                    <span className="font-semibold text-[var(--color-text-primary)]">{fromItem}</span> – <span className="font-semibold text-[var(--color-text-primary)]">{toItem}</span> de <span className="font-semibold text-[var(--color-text-primary)]">{totalItems}</span> resultados
                 </p>
             </div>
 

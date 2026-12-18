@@ -7,7 +7,7 @@ import { useCheckoutStore } from '@/src/store/checkoutStore'
 import { useCartStore } from '@/src/store/cartStore'
 import { createOrderAction } from '@/actions/order/create-order-action'
 import { locations } from '@/src/data/locations'
-import ErrorMessage from '../ui/ErrorMessage'
+import { FieldError } from '@/components/ui/field'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
@@ -139,7 +139,7 @@ export default function ShippingForm() {
                         )}
                     />
                     <div className="h-6">
-                        {errors.departamento && <ErrorMessage>Requerido</ErrorMessage>}
+                        {errors.departamento && <FieldError>Requerido</FieldError>}
                     </div>
                 </div>
 
@@ -171,7 +171,7 @@ export default function ShippingForm() {
                         )}
                     />
                     <div className="h-6">
-                        {errors.provincia && <ErrorMessage>Requerido</ErrorMessage>}
+                        {errors.provincia && <FieldError>Requerido</FieldError>}
                     </div>
                 </div>
 
@@ -202,7 +202,7 @@ export default function ShippingForm() {
                         )}
                     />
                     <div className="h-6">
-                        {errors.distrito && <ErrorMessage>Requerido</ErrorMessage>}
+                        {errors.distrito && <FieldError>Requerido</FieldError>}
                     </div>
                 </div>
             </div>
@@ -216,7 +216,7 @@ export default function ShippingForm() {
                     placeholder="Ej. Av. Principal 123, Urb. Las Flores..."
                 />
                 <div className="h-6">
-                    {errors.direccion && <ErrorMessage>La dirección es obligatoria</ErrorMessage>}
+                    {errors.direccion && <FieldError>La dirección es obligatoria</FieldError>}
                 </div>
             </div>
 
@@ -243,7 +243,7 @@ export default function ShippingForm() {
                     placeholder="Ej. Frente al parque, casa color verde..."
                 />
                 <div className="h-6">
-                    {errors.referencia && <ErrorMessage>La referencia es obligatoria</ErrorMessage>}
+                    {errors.referencia && <FieldError>La referencia es obligatoria</FieldError>}
                 </div>
             </div>
 

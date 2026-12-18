@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { FiAlertCircle, FiShoppingCart, FiHome } from "react-icons/fi";
+import CtaLink from "@/components/store/CtaLink";
+import { CircleAlert, House, ShoppingCart } from "lucide-react";
 
 type ErrorClientProps = {
     errorMessage?: string;
@@ -10,7 +10,7 @@ export default function ErrorClient({ errorMessage, orderId }: ErrorClientProps)
     return (
         <div className="flex items-center justify-center px-4 py-20 min-h-screen bg-[var(--color-bg-primary)]">
             <div className="w-full max-w-lg bg-[var(--color-bg-tertiary)] shadow-sm rounded-3xl p-10 text-center border border-[var(--color-error)]/20">
-                <FiAlertCircle className="text-[var(--color-error)] text-7xl mx-auto mb-6 animate-pulse" />
+                <CircleAlert className="text-[var(--color-error)] text-7xl mx-auto mb-6 animate-pulse" />
                 
                 <h1 className="text-3xl font-semibold text-[var(--color-text-primary)] mb-2 flex items-center justify-center gap-2">
                     ¡Algo salió mal!
@@ -30,20 +30,8 @@ export default function ErrorClient({ errorMessage, orderId }: ErrorClientProps)
 
                 {/* Acciones */}
                 <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-                    <Link
-                        href="/carrito"
-                        className="w-full sm:w-auto bg-[var(--color-error)] text-[var(--color-text-inverse)] py-2.5 px-6 rounded-full text-sm font-medium tracking-wide hover:bg-[var(--color-error)]/90 transition flex items-center justify-center gap-2 shadow-md"
-                    >
-                        <FiShoppingCart className="text-lg" />
-                        Volver al Carrito
-                    </Link>
-                    <Link
-                        href="/"
-                        className="w-full sm:w-auto border border-[var(--color-border-strong)] text-[var(--color-text-primary)] py-2.5 px-6 rounded-full text-sm tracking-wide hover:bg-[var(--color-surface-hover)] transition flex items-center justify-center gap-2"
-                    >
-                        <FiHome className="text-lg" />
-                        Ir al Inicio
-                    </Link>
+                    <CtaLink href="/carrito" icon={<ShoppingCart className="text-lg" />}>Volver al Carrito</CtaLink>
+                    <CtaLink href="/" variant="outline" icon={<House className="text-lg" />}>Ir al Inicio</CtaLink>
                 </div>
 
                 <div className="mt-10 pt-6 border-t border-[var(--color-border-subtle)] text-xs text-[var(--color-text-tertiary)]">
