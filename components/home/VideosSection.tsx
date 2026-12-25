@@ -5,15 +5,15 @@ import { Play } from 'lucide-react';
 import StoreSection from '@/components/store/StoreSection';
 
 export default function VideosSection() {
-  const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+  const CLOUD_NAME = "oh3uzoar";
 
   const videos = [
     {
-      id: '03_video_kdxhwn',
+      id: '03-video-kdxhwn_8faDeBuC_2',
       title: 'Tu iPhone como parte de pago',
     },
     {
-      id: '04_Video_1_zl1bfm',
+      id: 'clideo_editor_724e9b072d1c43e69c624bf657ae9884_3',
       title: 'Plan Acumulativo',
     },
   ];
